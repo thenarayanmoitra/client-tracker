@@ -4,7 +4,48 @@ One self contained HTML file. No build step, no framework, no dependencies beyon
 
 This file is the single source of truth. If an older copy is floating around from an earlier download, replace it with this one.
 
-## What changed in this version (v10)
+## What changed in this version (v13)
+
+**The look is the red pen brand now.** Nothing about how the app works has changed, and no data is touched. Only the styling moved, to match the brand guidelines of November 2026.
+
+- A white page, charcoal type and hairline rules. Every colour in the interface is one of the eleven in the guidelines, in light and in dark mode. The only exceptions are your own client and label colours, soft shadows under things that float, and the dimmed backdrop behind a sheet. Dark mode is the brand's dark band turned into a page.
+- Newsreader for titles and big numbers, Google Sans Flex for everything else, Caveat for the one handwritten note. All three load from Google Fonts.
+- One corner radius, 4 px, on every card, button, chip, field and sheet. No gradients, no glows and no coloured card edges. Shadows are left only on things that float, such as sheets, menus and the tab bar.
+- Red is the pen. It is the main button on a screen, links, and whatever is late. A screen carries at most three pen marks: the underline under your name in the Board's title, the highlighter behind the overdue notice, and the handwritten Up next note.
+- Statuses and priorities read by words and position. P1 is red, P2 is ink and P3 is grey. Ticks are square boxes that fill with ink. In the week chart, days that met the goal are ink, the rest are grey and today is red.
+- Client colours stay as you picked them, as small dots. The coloured edge on cards and time blocks is gone.
+- The banner's landscape and the forest in Focus are gone. The banner is the day set as a title, and Focus, the karma card, the Away banner and the toast are the dark band.
+- A new icon: a tick with the pen underline on an ink tile.
+- Your data is untouched. The only script changes are drawings, colours and wording. As with every version before it, the app keeps one untouched copy of the board from just before v13 first ran, on the device when the board is small enough and in the cloud on the first sync, listed with the other copies as Before v13. A board made in v12 opens in v13 byte for byte the same, and a board saved by v13 opens in v12 the same way.
+
+## v12
+
+**The Calendar is fixed.** v11 gave the meeting cards a name the month calendar already used, which squeezed the month into a narrow strip with its dots spilling over. The meeting cards have their own name now, and the running-time chip on cards, hit the same way, is back to normal too. The Calendar now always opens on today, in Month and Week alike.
+
+**Projects work like a task's checklist.** Each project has a checklist, nested four levels deep: Return adds a step, Tab indents, Backspace on an empty step outdents or removes it, Alt and the arrows move a step, and pasting a list adds every line. Tick steps off, fold a step's sub-steps away, hide ticked ones, and give any step a priority (p1 to p4 as you type, or from its menu) and a date. Any step goes onto the board by dragging it onto To do or In progress, or with its arrow. It becomes a task with the project's client, the step's priority and date, and its sub-steps as the task's checklist. Drag any task from To do, In progress or Done back into the checklist (on the project page, or onto a project in the Board's Projects column) and it becomes a step again, its own checklist turned back into sub-steps. Its description, labels, comments and logged time are kept with it and return when it goes back on the board.
+
+**Launch dates count down.** A project's date is its launch date. The sidebar shows the days left beside each project, coloured as it nears (two weeks, a week, three days). The project page has a large countdown you can tap to change, project cards show it, the Board's Projects column shows it per project, and the Board banner flags the next launch within two weeks.
+
+**Your order.** Drag projects in the sidebar, or drag a project card by its handle (press and hold on a phone), to set their order; the Board's Projects column follows it. Every project's menu also has Move up and Move down, and Duplicate as a template, which copies the checklist unticked.
+
+**New project is laid out like New task.** Name, brief, client and launch date as chips, and the first checklist with the same keys.
+
+**Your data (v12).** No storage key changed. Checklist steps are the project's existing items with three more fields (`depth`, `done`, `due`), and a step that was a task keeps that task under `keep`. A v11 device still syncs projects but shows every step as a flat list. Before v12 first runs it keeps one untouched local copy and, on its first sync, one untouched cloud copy (Settings, Earlier copies, Before v12).
+
+## v11
+
+**Life is gone, Projects take its place.** The Life tab, its sidebar section (Overview, Weight, Workouts, Journal), its editors and its Settings section are removed. Nothing is deleted: the entries stay stored, synced and in every backup, so an older copy can still show them.
+
+**Projects.** The sidebar's Projects section lists every live project, with All projects at the top and New project at the bottom. On a phone, Projects is a tab. A project belongs to a client and has a name, an optional due date and notes. Its tasks wait in the project until you are ready: on the Board a Projects column sits left of To do, grouped by project (or narrowed to one), and you drag a task onto To do or In progress, or tap its arrow. It becomes an ordinary task with the project's client and its priority, no date (so it shows on today's board), and a purple chip naming its project. Undo puts it back. Each project also has its own page: Waiting, To do, In progress and Done side by side, an add box (p1 to p4 set priority), Edit, Export, Archive and Delete. The Board toolbar can hide the Projects column. Search finds projects and their waiting tasks.
+
+**Export tasks.** On the Board toolbar, on each project, on Projects, and in Settings, Your data. Pick the board as shown, open tasks, done tasks, everything, one client or one project. Download a spreadsheet (CSV, now with Status, Project and Completed columns) or a plain checklist grouped by status, or copy either.
+
+**Recurring meetings.** Settings, Recurring meetings: name, client, start time, length, weekly on any days (every 1 to 4 weeks), monthly (same date, or say the last Tuesday), or just once, an optional end date, a call link, notes, and a pop-up from the start to 30 minutes before. The Board gets a Meetings today strip: upcoming first, On now with a pulse, In 25m, Finished, and Join when there is a link. The banner gets a chip for the next one. Tap a meeting to see it, skip today, or edit it. The pop-up comes before each meeting while the board is open (with a notification where the browser allows), and once each morning a pop-up lists the day's meetings (it can be switched off). The Calendar's day panel lists meetings too.
+
+**Your data (v11).** No existing storage key changed. Projects live under a new key, `pn_tb2_projects`, and merge across devices project by project like notes (tombstones `pj:`+id). Meetings use the `meetings` list every build since v5 already carries, so a device still on v10 keeps them. Tasks gain one field, `project`, which older builds keep. Update every device: an older build drops projects from the cloud copy when it writes, and any v11 device puts them back on its next sync. Before v11 first runs it keeps one untouched local copy and, on its first sync, one untouched cloud copy (Settings, Earlier copies, Before v11).
+
+## v10
+
 
 **Post ready till.** A new option on every task, next to Today, Time, P1, the client, Repeat and Reminder, and in quick add. Pick the last date your posts are prepared up to, or tap +3 days, +1 week, +2 weeks or End of month to add to what is already ready. The date shows on the card and the row. The Board gets a Posts ready strip with one card per client: how many days ahead you are, and the date, turning gold, orange and red as the runway shortens. Tap a card to update it. The Calendar marks the date with a gold line and names the client in the day panel. On a repeating task the date stays with the series, and it is in the CSV export.
 
@@ -165,11 +206,14 @@ pn_tb2_x               goals, streak settings, tab order, tombstones
 pn_tb2_ui              view, filters, last tab and the tab to open on (this device only)
 pn_tb2_notes           written notes (new in v6)
 pn_tb2_time            the time log, one record per stretch in progress (new in v7)
-pn_tb2_life            weigh-ins, workouts and journal entries (new in v8)
+pn_tb2_life            weigh-ins, workouts and journal entries (new in v8, no screens since v11)
+pn_tb2_projects        projects and their waiting tasks (new in v11)
 pn_tb2_preupgrade_v6   one untouched local copy taken before v6 first ran
 pn_tb2_preupgrade_v7   one untouched local copy taken before v7 first ran
 pn_tb2_preupgrade_v8   one untouched local copy taken before v8 first ran
 pn_tb2_preupgrade_v10  one untouched local copy taken before v10 first ran
+pn_tb2_preupgrade_v11  one untouched local copy taken before v11 first ran
+pn_tb2_preupgrade_v12  one untouched local copy taken before v12 first ran
 ```
 
 Data never leaves the device. Backup downloads a JSON file, Restore reads one back, CSV downloads an Excel friendly copy. Small file attachments are stored inside the board as base64, capped at 400 KB each, with a warning when storage is tight. Use links for anything larger.
@@ -180,4 +224,4 @@ All logic sits in one script block at the bottom of index.html. Config constants
 
 Every read and write goes through the small `store` wrapper, never localStorage directly. That wrapper is the single seam for adding sync. Swapping its two functions for Supabase calls turns this into a synced app across devices without touching the rest of the code. Pratim already runs a Supabase project for his finance tracker, so the same setup applies. File attachments should move to Supabase Storage at that point rather than base64 in a row.
 
-Brand tokens are CSS variables in the `:root` block. Urbanist for display, the system face (Inter where there is none) for everything else. The v10 layer at the end of the stylesheet holds the new components, the spring curves and the phone layout.
+Brand tokens are CSS variables in the `:root` block, and since v13 they hold the eleven colours of the red pen guidelines. The older token names are kept so the rest of the sheet still works: `--brand` now means ink, and `--accent` is the red. Newsreader for display, Google Sans Flex for everything else, Caveat for pen notes. The v10 layer holds the spring curves and the phone layout, and the v13 layer at the very end of the stylesheet holds everything the brand changed. To check a new colour, compare it with the list at the top of the `:root` block. Nothing outside that list should be added.
