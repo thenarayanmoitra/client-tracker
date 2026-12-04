@@ -4,7 +4,27 @@ One self contained HTML file. No build step, no framework, no dependencies beyon
 
 This file is the single source of truth. If an older copy is floating around from an earlier download, replace it with this one.
 
-## What changed in this version (v13)
+## What changed in this version (v14)
+
+**The clock starts again every month.** The time on a card or a row now counts the calendar month you are in. On the 1st it goes back to nothing, so the number you see is always what you gave that task this month. Nothing is deleted. Every earlier month stays in the log on Progress, task by task and client by client, and the task sheet has a This month and All time switch above its stretches.
+
+The Board has one new line above its columns: the month so far, with the total and each client's hours beside it. Tap a client to see only that client's tasks, tap the total to open the full log on Progress. The client filter's menu shows the same hours. Estimates against actual still use a task's whole history, since an estimate is for the task and not for the month.
+
+**The navigation is on top.** The sidebar is gone. On a computer the sections (Board, Calendar, Projects, Notes, Progress, Away) sit in one bar across the top with search, Focus, Settings and New task, and the page uses the full width, up to 1480 px. Drag a tab sideways to reorder it, or press 1 to 6. Projects is a tab like the others, so the list of projects that lived in the sidebar is now the Projects page. The saved or syncing dot is on the Settings button, and on a wide screen the words sit beside search. A phone keeps its tab bar at the bottom, in reach of the thumb.
+
+**Hide for now.** Any open task can be set aside. It keeps its date, its client and everything in it, and it leaves the Board, the Calendar, the count in the bar, the banner and the overdue notice until you bring it back. Four ways to hide one: the eye on a card (it appears when you point at the card), Hide for now in a row's menu or the task sheet's menu, or Select, pick several, Hide.
+
+When anything is hidden the Board and the Calendar show a small button, for example 2 hidden. Tap it, or press H, and the hidden tasks come back faint with a dashed edge, each with an eye to bring it back for good. Every visit starts with them out of sight again. Search always finds them and marks them Hidden.
+
+Three things happen by themselves so nothing runs unseen: hiding a task that is In progress stops its clock and moves it to To do, starting a hidden task brings it back, and so does completing it. Reminders you set on a hidden task still fire. A hidden repeating task stays hidden on every date until you bring it back.
+
+The old Hide in the Select bar, which removed tasks from every list for good, is now called Archive, so the two are not confused.
+
+**Smaller fixes.** The line above the page title on a phone no longer wraps and gets cut mid-phrase. The top bar is slimmer than the old one, so there is a little more height as well as width. Each tab's tooltip gives its number key.
+
+**Your data.** No storage key changed and nothing is converted. Only a task you hide stores one new field, so every other task saves byte for byte as before, and an older copy of the app still opens the board (it shows hidden tasks as normal ones). As with every version, the app keeps one untouched copy from just before v14 first ran, listed with the other copies as Before v14.
+
+## v13
 
 **The look is the red pen brand now.** Nothing about how the app works has changed, and no data is touched. Only the styling moved, to match the brand guidelines of November 2026.
 
