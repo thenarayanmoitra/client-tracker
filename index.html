@@ -2551,6 +2551,36 @@ body.bulk .bc-eye{visibility:hidden}
 .pknote .lnkbtn{padding:2px;white-space:nowrap;font-size:13.5px}
 .tool.parktog{font-variant-numeric:lining-nums tabular-nums;gap:6px}
 .tool.parktog b{font-weight:600}
+/* ================================================================ v15 · the Posts ready strip is yours to arrange,
+   it says so when a client is down to three days, and a repeating task's checklist starts clean each time */
+.runway .rw-h{align-items:center}
+.runway .rw-h span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rw-add{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;border-radius:4px;background:var(--surface);color:var(--ink);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:inset 0 0 0 1px var(--line)}
+.rw-add svg{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round}
+@media(hover:hover){.rw-add:hover{box-shadow:inset 0 0 0 1px var(--ink-3)}}
+.rw-empty{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:4px;border:1px dashed var(--line-2);color:var(--ink-3);font-size:13.5px}
+.rw.none b{color:var(--ink-3)}
+.rw.warn b{color:var(--notice-ink)}
+.rw-w{font-size:11.5px;font-weight:600;color:var(--notice-ink);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.notice.rdy{align-items:flex-start}
+.notice.rdy>svg{margin-top:2px}
+.notice.rdy>span{min-width:0;display:flex;flex-direction:column;gap:2px}
+.notice.rdy b{font-weight:600}
+.notice.rdy small{font-size:12.5px;font-weight:500;line-height:1.45}
+.notice.rdy u{cursor:pointer;text-underline-offset:2px;font-weight:600}
+.notice.rdy button{align-self:center}
+.rs-warn{display:flex;align-items:flex-start;gap:8px;margin:0 0 12px;padding:9px 11px;border-radius:4px;background:var(--accent-tint);color:#222222;font-size:13.5px;font-weight:600;line-height:1.35}
+.rs-warn svg{width:16px;height:16px;flex:0 0 auto;margin-top:1px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rs-days{display:flex;align-items:center;gap:12px;margin-top:10px;font-size:13.5px;color:var(--ink-2)}
+.rs-days span{flex:1;min-width:0}
+.rs-days .inp{width:96px;flex:0 0 auto;text-align:center}
+.rs-rm{width:100%;margin-top:18px;justify-content:center;gap:7px;color:var(--ink-2)}
+.rs-rm svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.mp-li.rdyli b{min-width:44px;color:var(--notice-ink)}
+@media(max-width:699px){
+  .rw-w{grid-column:1 / -1}
+  .rw-add{height:28px;padding:0 9px;font-size:12.5px}
+}
 </style>
 </head>
 <body>
@@ -3367,6 +3397,7 @@ function loadAll(){
   if(!Array.isArray(routines))routines=[];
   if(!Array.isArray(templates))templates=[];
   tasks.forEach(t=>{if(t.routineId)t.routineId=null;});
+  freshenChecklists();
   writeAllRaw();
   rebaseline();
 }
@@ -3959,6 +3990,7 @@ function applyMerged(m,before){
   X=normX(m.x);
   fired=Array.isArray(m.fired)?m.fired.slice():[];
   countEndMemo.clear();
+  freshenChecklists();
   writeAllRaw();rebaseline();dataVer++;dedupeTime();
   if(before&&canon(before)!==canon(m))onRemoteChange();
 }
@@ -4050,7 +4082,7 @@ async function sbInsertOnce(id,data){
 /* an untouched copy of the cloud board, kept once per upgrade in a row of its own */
 async function preUpgradeCloudCopy(row){
   if(!row||!row.data||taskCount(row.data)===0)return;
-  for(const v of ['v5','v6','v7','v8','v10','v11','v12','v13','v14']){
+  for(const v of ['v5','v6','v7','v8','v10','v11','v12','v13','v14','v15']){
     if(store.get('pn_tb2_cloud_preupgrade_'+v)==='1')continue;
     try{if(await sbInsertOnce(SB_ROW+'_preupgrade_'+v,{...row.data,_backupOf:row.updated_at}))store.set('pn_tb2_cloud_preupgrade_'+v,'1');}catch(e){}
   }
@@ -4124,6 +4156,7 @@ function replaceAll(b){
   // remove tombstones that would hide the restored records
   tasks.forEach(t=>{delete X.tomb['t:'+t.id]});exceptions.forEach(e=>{delete X.tomb['e:'+e.id]});notebook.forEach(n=>{delete X.tomb['n:'+n.id]});life.forEach(r=>{delete X.tomb['lf:'+r.id]});projects.forEach(p=>{delete X.tomb['pj:'+p.id]});
   X._sec.cfg=now;X._sec.x=now;
+  freshenChecklists();
   writeAllRaw();rebaseline();dataVer++;
   SYNC.force=true;SYNC.paused=null;markDirty();
 }
@@ -4131,7 +4164,7 @@ async function openEarlierCopies(){
   openSheet('<div class="sh-head"><span class="st">Earlier copies</span><button class="sh-x" data-close>Close</button></div><div class="sh-body last"><p class="hint" id="ecMsg" style="margin-top:0">Loading…</p><div id="ecList"></div></div>',{kind:'copies',narrow:true});
   try{
     const rows=(await sbGet('?id=like.'+SB_ROW+'_*')).filter(x=>x.data).sort((a,b)=>(b.data._backupOf||b.updated_at||0)-(a.data._backupOf||a.updated_at||0));
-    const lab=x=>/_wk\d+$/.test(x.id)?'Weekly copy':/_preupgrade_v14$/.test(x.id)?'Before v14 (top bar, month clocks, hide for now)':/_preupgrade_v13$/.test(x.id)?'Before v13 (red pen look)':/_preupgrade_v12$/.test(x.id)?'Before v12 (project checklists update)':/_preupgrade_v11$/.test(x.id)?'Before v11 (projects and meetings update)':/_preupgrade_v10$/.test(x.id)?'Before v10 (post ready and time editing update)':/_preupgrade_v8$/.test(x.id)?'Before v8 (life tracker update)':/_preupgrade_v7$/.test(x.id)?'Before v7 (time and away update)':/_preupgrade_v6$/.test(x.id)?'Before v6 (notes update)':/_preupgrade_v5$/.test(x.id)?'Before v5':/_preupgrade_v4$/.test(x.id)?'Before v4':/_bak_before_restore$/.test(x.id)?'Before last restore':'Daily copy';
+    const lab=x=>/_wk\d+$/.test(x.id)?'Weekly copy':/_preupgrade_v15$/.test(x.id)?'Before v15 (posts ready clients, clean repeating checklists)':/_preupgrade_v14$/.test(x.id)?'Before v14 (top bar, month clocks, hide for now)':/_preupgrade_v13$/.test(x.id)?'Before v13 (red pen look)':/_preupgrade_v12$/.test(x.id)?'Before v12 (project checklists update)':/_preupgrade_v11$/.test(x.id)?'Before v11 (projects and meetings update)':/_preupgrade_v10$/.test(x.id)?'Before v10 (post ready and time editing update)':/_preupgrade_v8$/.test(x.id)?'Before v8 (life tracker update)':/_preupgrade_v7$/.test(x.id)?'Before v7 (time and away update)':/_preupgrade_v6$/.test(x.id)?'Before v6 (notes update)':/_preupgrade_v5$/.test(x.id)?'Before v5':/_preupgrade_v4$/.test(x.id)?'Before v4':/_bak_before_restore$/.test(x.id)?'Before last restore':'Daily copy';
     $('#ecMsg').textContent=rows.length?'Tap a copy to bring it back. Your current board is saved as an earlier copy first.':'No earlier copies yet. One is saved automatically each day.';
     $('#ecList').innerHTML=rows.map((x,i)=>'<div class="row-link" data-ec="'+i+'"><span>'+esc(new Date(Number(x.data._backupOf||x.updated_at)).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))
       +'<span class="sub">'+lab(x)+'</span></span><span class="num" style="font-size:13px;color:var(--ink-3)">'+taskCount(x.data)+' tasks</span></div>').join('');
@@ -4223,6 +4256,30 @@ function applyClientOrder(visibleIds){
 
 /* ============================================================ completing
    Completing sets a state, it never blindly toggles, so a double tap cannot undo itself. */
+/* v15: a repeating task's checklist belongs to the occurrence in front of you. Completing an occurrence clears the
+   ticks, so the next one starts clean. The completion remembers what was ticked (ck: 1 for every step, or the
+   positions that were ticked), so a finished occurrence still reads 5/5 and un-completing it puts the ticks back.
+   ckAt is when the ticks last changed: ticks older than the task's latest completion are left over from it, and
+   are cleared when the board loads. That clearing changes no edit time, so it can never override a newer edit */
+function compTime(c){return Number(c.t)||Date.parse(c.at)||0}
+function ckSnap(t){const on=[];t.subtasks.forEach((s,i)=>{if(s.done)on.push(i)});return on.length===t.subtasks.length?1:on}
+function ckTouched(t){if(t&&t.rrule)t.ckAt=Date.now()}
+function freshenChecklists(){
+  const last=new Map();
+  completions.forEach(c=>{if(!c||!c.taskId)return;const v=compTime(c);if(!(last.get(c.taskId)>=v))last.set(c.taskId,v);});
+  tasks.forEach(t=>{
+    if(!t.rrule||!t.subtasks.some(s=>s.done))return;
+    const lc=last.get(t.id);
+    if(lc&&lc>(Number(t.ckAt)||0))t.subtasks.forEach(s=>{s.done=false});
+  });
+}
+/* the checklist count on a card or a row: a finished occurrence of a repeating task shows what it was finished with */
+function ckStatsFor(t,date,done){
+  if(!done||!t.rrule)return ckStats(t.subtasks);
+  const n=t.subtasks.length;const c=completions.find(x=>x.taskId===t.id&&x.date===date);
+  const d=!c||c.ck===undefined||c.ck===1?n:Math.min(n,Array.isArray(c.ck)?c.ck.length:0);
+  return{n,d,pct:n?Math.round(d/n*100):0};
+}
 function isDoneInst(t,date){return t.rrule?isCompleted(t.id,date):t.status==='done'}
 function setInstDone(t,date,done,opts){
   if(!t||isNote(t))return false;
@@ -4243,13 +4300,22 @@ function setInstDone(t,date,done,opts){
         saveExc();
       }
       const at=opts.at||(target<today&&!opts.smart?target+'T12:00:00':new Date().toISOString());
-      completions.push({id:uid(),taskId:t.id,date:target,at});
+      const rec={id:uid(),taskId:t.id,date:target,at};
+      if(t.subtasks.length)rec.ck=ckSnap(t);
+      completions.push(rec);
       if(t.status==='doing')t.status='todo';
-      if(t.resetSubs&&t.subtasks.some(s=>s.done)){t.subtasks.forEach(s=>s.done=false);logAct(t,'Checklist reset for the next time');}
+      // v15: every repeating checklist starts clean the next time, whatever the old per-task switch said
+      if(t.subtasks.some(s=>s.done)){t.subtasks.forEach(s=>s.done=false);logAct(t,'Checklist reset for the next time');}
       saveComp();saveTasks();
     }else{
       if(!isCompleted(t.id,date))return false;
+      const rec=completions.find(c=>c.taskId===t.id&&c.date===date);
       completions=completions.filter(c=>!(c.taskId===t.id&&c.date===date));saveComp();
+      // un-completing the latest occurrence puts its ticks back, unless something has been ticked since
+      if(rec&&rec.ck!==undefined&&t.subtasks.length&&!t.subtasks.some(s=>s.done)&&!completions.some(c=>c.taskId===t.id&&c.date>date)){
+        t.subtasks.forEach((s,i)=>{s.done=rec.ck===1||(Array.isArray(rec.ck)&&rec.ck.includes(i))});
+        if(t.subtasks.some(s=>s.done)){t.ckAt=Date.now();saveTasks();}
+      }
     }
   }else{
     if(done===(t.status==='done'))return false;
@@ -4349,7 +4415,7 @@ function convertToSubtask(t,parentId){
     const origin=clone(t);delete origin.subtasks;
     const item={id:uid(),text:titleOf(t)||t.title,done:t.rrule?false:t.status==='done',depth:0,origin};
     const kids=(t.subtasks||[]).map(s=>({...s,depth:Math.min(MAX_DEPTH,(s.depth||0)+1)}));
-    parent.subtasks.push(item,...kids);
+    parent.subtasks.push(item,...kids);ckTouched(parent);
     logAct(parent,'Added “'+titleOf(t)+'” as a checklist item');
     tasks=tasks.filter(x=>x.id!==t.id);
     saveTasks();
@@ -4429,7 +4495,7 @@ function quickAdd(){
   const p=parseQuick(raw);if(!p.title)return;
   const nt=normTask({id:uid(),title:p.title,client:p.client||qaClient(),assignee:meName(),priority:p.prio||QA.prio||'None',due:qaDate(),readyTill:QA.ready,
     sortIndex:maxSort()+1,createdAt:new Date().toISOString(),status:'todo'});
-  withUndo('Added · '+titleOf(nt)+(nt.due!==todayStr()?' · '+fmtRel(nt.due):''),()=>{tasks.push(nt);saveTasks();});
+  withUndo('Added · '+titleOf(nt)+(nt.due!==todayStr()?' · '+fmtRel(nt.due):''),()=>{tasks.push(nt);if(nt.readyTill)readyFromTask(nt);saveTasks();});
   QA.text='';QA.ready=null;play('add');haptic(10);markFresh(nt.id);render();
   const q=$('#qaIn');if(q)q.focus({preventScroll:true});
 }
@@ -4501,8 +4567,10 @@ function metaHtml(t,date,ctx,done){
   if(t.remind&&t.remind!=='none')m+='<span class="mt">'+svg('bell')+'</span>';
   if(t.comments&&t.comments.length)m+='<span class="mt">'+svg('chat')+t.comments.length+'</span>';
   if(t.attachments&&t.attachments.length)m+='<span class="mt">'+svg('clip')+t.attachments.length+'</span>';
-  if(t.subtasks.length){const s=ckStats(t.subtasks);
-    m+='<button class="ckp'+(s.d===s.n?' full':'')+(EXPANDED.has(t.id)?' open':'')+'" data-ckexp="'+t.id+'" title="Show checklist">'+svg('chev')+'<span class="tr"><i style="width:'+s.pct+'%"></i></span>'+s.d+'/'+s.n+'</button>';}
+  if(t.subtasks.length){const s=ckStatsFor(t,date,done);
+    // a finished occurrence of a repeat shows its count only: the steps underneath now belong to the next one
+    if(done&&t.rrule)m+='<span class="ckp'+(s.d===s.n?' full':'')+'"><span class="tr"><i style="width:'+s.pct+'%"></i></span>'+s.d+'/'+s.n+'</span>';
+    else m+='<button class="ckp'+(s.d===s.n?' full':'')+(EXPANDED.has(t.id)?' open':'')+'" data-ckexp="'+t.id+'" title="Show checklist">'+svg('chev')+'<span class="tr"><i style="width:'+s.pct+'%"></i></span>'+s.d+'/'+s.n+'</button>';}
   t.labels.forEach(l=>m+='<span class="lbl" style="--c:'+labelColor(l)+'"><i></i>'+esc(l)+'</span>');
   if(t.assignee&&t.assignee!==meName())m+='<span class="mt">'+svg('person')+esc(t.assignee)+'</span>';
   return m;
@@ -4543,7 +4611,7 @@ function rowHtml(o,ctx){
     +'<div class="rb"><div class="rt">'+esc(titleOf(t))+'</div>'
     +(snippet?'<div class="rd">'+esc(snippet)+'</div>':'')
     +'<div class="rm">'+(o.dlOnly?'<span class="mt late">'+svg('flag')+'Deadline</span>':'')+metaHtml(t,date,ctx,done)+'</div>'
-    +(EXPANDED.has(t.id)&&t.subtasks.length?inlineChecklist(t):'')
+    +(EXPANDED.has(t.id)&&t.subtasks.length&&!(done&&t.rrule)?inlineChecklist(t):'')
     +'</div><div class="ra">'+side+'</div></div>';
 }
 
@@ -4683,7 +4751,9 @@ function renderCalendar(){
     if(isNote(t))return;
     occurrences(t,start,end).forEach(d=>{const done=isDoneInst(t,d);if(t.archivedAt&&!done)return;if(!done&&skipParked(t))return;(byDay[d]=byDay[d]||[]).push({task:t,date:d,done});});
   });
-  const readyOn={};tasks.forEach(t=>{if(t.readyTill&&!isNote(t)&&!t.archivedAt)(readyOn[t.readyTill]=readyOn[t.readyTill]||[]).push(t);});
+  const readyOn={};const rdyAdd=(d,cid)=>{const l=readyOn[d]=readyOn[d]||[];if(!l.includes(cid))l.push(cid);};
+  tasks.forEach(t=>{if(t.readyTill&&!isNote(t)&&!t.archivedAt)rdyAdd(t.readyTill,t.client);});
+  CLIENTS.forEach(c=>{if(c.ready&&!c.readyOff)rdyAdd(c.ready,c.id);});
   let monthN=0,monthDone=0;Object.keys(byDay).forEach(d=>{if(d.slice(0,7)===ym){const l=byDay[d].filter(o=>!o.task.habit);monthN+=l.length;monthDone+=l.filter(o=>o.done).length;}});
   let mc='<div class="mcard card"><div class="m-head"><button class="cbtn" data-cal="-1" aria-label="Previous month">'+svg('chevl')+'</button>'
     +'<div class="m-t"><div class="m-name">'+new Date(Date.UTC(y,mo-1,1,12)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})+'</div><div class="m-y">'+y+'</div></div>'
@@ -4710,7 +4780,7 @@ function renderCalendar(){
   let dp='<div class="dpanel card"><div class="dp-h"><div class="dpt"><div class="dpe">'+esc(fmtWd(sel))+(sel===today?' · Today':'')+(onVacation(sel)?' · Away':'')+'</div><div class="dpn">'+esc(parseYmd(sel).toLocaleDateString('en-GB',{day:'numeric',month:'long',timeZone:'UTC'}))+'</div>'+(selHol.length?'<div class="dph">'+svg('sun')+esc(selHol.map(h=>h.name+' · '+h.who.join(', ')).join(' · '))+'</div>':'')+'</div>'
     +'<div class="seg"><button data-calmode="agenda" class="'+(mode==='agenda'?'on':'')+'">Agenda</button><button data-calmode="schedule" class="'+(mode==='schedule'?'on':'')+'">Schedule</button></div>'
     +'<button class="add" data-addon="'+sel+'">'+svg('plus')+'Add</button></div>';
-  if(readyOn[sel])dp+=readyOn[sel].map(t=>'<div class="dprdy" data-readyedit="'+t.id+'">'+svg('ready')+'<span>Posts ready till this day · <b>'+esc(clientOf(t.client).name)+'</b></span></div>').join('');
+  if(readyOn[sel])dp+=readyOn[sel].map(cid=>'<div class="dprdy" data-crdy="'+esc(cid)+'">'+svg('ready')+'<span>Posts ready till this day · <b>'+esc(clientOf(cid).name)+'</b></span></div>').join('');
   dp+=meetsOn(sel).map(m=>'<div class="dpmeet" data-meet="'+m.id+'" data-mdate="'+sel+'" role="button" tabindex="0">'+svg('meet')+'<span><b>'+fmtTime(m.time)+'</b> '+esc(meetTitle(m))+'</span></div>').join('');
   if(mode==='schedule')dp+=timelineHtml(sel,{tray:true});
   else if(list.length)dp+='<div class="rows" data-day="'+sel+'">'+list.map(o=>rowHtml(o,'day')).join('')+'</div><p class="hint" style="margin:10px 4px 0">Drag a task onto any date in the month to move it, or within the day to reorder.</p>';
@@ -4760,7 +4830,7 @@ function cardMeta(t,date,done){
   if(t.deadline&&!done){const d=dayDiff(t.deadline);m+='<span class="mt'+(d<0?' late':d<=1?' soon':'')+'">'+svg('flag')+fmtDM(t.deadline)+'</span>';}
   m+=readyChip(t);
   if(t.project){const p=projOf(t.project);if(p)m+='<span class="mt pjt" data-popen="'+p.id+'" title="Open project">'+svg('projects')+esc(p.name)+'</span>';}
-  if(t.subtasks.length){const s=ckStats(t.subtasks);m+='<span class="ckp'+(s.d===s.n?' full':'')+'"><span class="tr"><i style="width:'+s.pct+'%"></i></span>'+s.d+'/'+s.n+'</span>';}
+  if(t.subtasks.length){const s=ckStatsFor(t,date,done);m+='<span class="ckp'+(s.d===s.n?' full':'')+'"><span class="tr"><i style="width:'+s.pct+'%"></i></span>'+s.d+'/'+s.n+'</span>';}
   if(t.comments&&t.comments.length)m+='<span class="mt">'+svg('chat')+t.comments.length+'</span>';
   m+=timeChip(t);
   t.labels.slice(0,3).forEach(l=>m+='<span class="lbl" style="--c:'+labelColor(l)+'"><i></i>'+esc(l)+'</span>');
@@ -4789,6 +4859,7 @@ function renderBoard(){
   const over=items.filter(o=>o.date<today&&!isNote(o.task)&&matchesFilters(o));
   if(over.length)h+='<div class="notice">'+svg('warn')+'<span>'+plural(over.length,'task')+' overdue</span><button data-act="overdue">Move to today</button></div>';
   h+=runawayNoticeHtml();
+  h+=runwayAlertHtml();
   h+=runwayHtml();
   h+=meetStripHtml();
   h+=monthTimeHtml();
@@ -6292,19 +6363,134 @@ function readyChip(t){
   if(!t.readyTill||isNote(t))return'';
   return'<span class="mt ready '+readyState(t.readyTill)+'" data-readyedit="'+t.id+'" title="Post ready till '+esc(fmtShort(t.readyTill))+'. Tap to update">'+svg('ready')+'Ready till '+fmtDM(t.readyTill)+'</span>';
 }
+/* v15: the strip is yours to arrange. Any client can be put on it with a date of its own, whether or not a task
+   carries one, and taken off again. A client holds two optional fields for this: ready (the date, or null while
+   none is set) and readyOff (taken off the strip). A client with neither still reads its date from its tasks,
+   exactly as before, so every card that was on the strip is still there */
+const READY_WARN=3; // days of posts left at which the board tells you to start creating
+function readyTaskOf(cid){let b=null;tasks.forEach(t=>{if(t.client!==cid||!t.readyTill||isNote(t))return;if(!b||t.readyTill>b.readyTill)b=t;});return b}
+function clientReady(c){if(c.ready!==undefined)return c.ready||null;const b=readyTaskOf(c.id);return b?b.readyTill:null}
+function onRunway(c){
+  if(c.readyOff)return false;
+  if(c.ready!==undefined)return true;
+  const d=clientReady(c);return!!d&&dayDiff(d)>=-21;
+}
 function runwayData(){
-  const best=new Map();
-  tasks.forEach(t=>{if(!t.readyTill||isNote(t))return;const b=best.get(t.client);if(!b||t.readyTill>b.readyTill)best.set(t.client,t);});
-  return[...best.values()].filter(t=>dayDiff(t.readyTill)>=-21).sort((a,b)=>a.readyTill.localeCompare(b.readyTill));
+  return CLIENTS.filter(onRunway).map(c=>({c,date:clientReady(c)}))
+    .sort((a,b)=>a.date&&b.date?a.date.localeCompare(b.date):a.date?-1:b.date?1:0);
+}
+function runwayLow(){return runwayData().filter(r=>r.date&&dayDiff(r.date)<=READY_WARN)}
+function readyWho(){const n=String(meName()||'').trim().split(/\s+/)[0];return!n||n==='Me'?'Pratim':n}
+function readyWarnText(){return readyWho()+', start creating posts now. You are behind the schedule.'}
+function readyLeft(n){return n<0?'ran out '+plural(-n,'day')+' ago':n===0?'runs out today':plural(n,'day')+' left'}
+function runwayAlertHtml(){
+  const low=runwayLow();if(!low.length)return'';
+  const shown=low.slice(0,4);
+  return'<div class="notice rdy">'+svg('warn')+'<span><b>'+esc(readyWarnText())+'</b><small>'
+    +shown.map(r=>'<u data-crdy="'+esc(r.c.id)+'">'+esc(r.c.name)+'</u> '+readyLeft(dayDiff(r.date))).join(' · ')
+    +(low.length>shown.length?' · and '+(low.length-shown.length)+' more':'')+'</small></span>'
+    +'<button data-crdy="'+esc(low[0].c.id)+'">Update</button></div>';
 }
 function runwayHtml(){
-  const fc=UI.view.fClient;const list=runwayData().filter(t=>fc==='all'||t.client===fc);
-  if(!list.length)return'';
-  return'<section class="runway"><div class="rw-h"><h3>Posts ready</h3><span>How far ahead you are</span></div><div class="rw-row">'+list.map(t=>{
-    const c=clientOf(t.client),d=t.readyTill,n=dayDiff(d);
-    return'<button class="rw '+readyState(d)+'" data-readyedit="'+t.id+'" style="--c:'+c.color+';--p:'+Math.max(4,Math.min(100,n/30*100))+'%"><span class="rw-n"><i></i>'+esc(c.name)+'</span>'
-      +'<b>'+(n<0?'Ran out':n===0?'Today':plural(n,'day'))+'</b><span class="rw-d">'+(n<0?'last covered '+esc(fmtDM(d)):'till '+esc(fmtShort(d)))+'</span><span class="rw-bar"><i></i></span></button>';
+  const fc=UI.view.fClient;const list=runwayData().filter(r=>fc==='all'||r.c.id===fc);
+  if(!list.length&&fc!=='all')return'';
+  const head='<div class="rw-h"><h3>Posts ready</h3><span>How far ahead you are</span><button class="rw-add" data-rwadd>'+svg('plus')+'Add client</button></div>';
+  if(!list.length)return'<section class="runway">'+head+'<button class="rw-empty" data-rwadd>No clients here yet. Add one to see how many days of posts it has ready.</button></section>';
+  return'<section class="runway">'+head+'<div class="rw-row">'+list.map(r=>{
+    const c=r.c,d=r.date;
+    if(!d)return'<button class="rw none" data-crdy="'+esc(c.id)+'" style="--c:'+c.color+';--p:0%"><span class="rw-n"><i></i>'+esc(c.name)+'</span>'
+      +'<b>No date</b><span class="rw-d">Tap to set it</span><span class="rw-bar"><i></i></span></button>';
+    const n=dayDiff(d),warn=n<=READY_WARN;
+    return'<button class="rw '+readyState(d)+(warn?' warn':'')+'" data-crdy="'+esc(c.id)+'" style="--c:'+c.color+';--p:'+Math.max(4,Math.min(100,n/30*100))+'%"><span class="rw-n"><i></i>'+esc(c.name)+'</span>'
+      +'<b>'+(n<0?'Ran out':n===0?'Today':plural(n,'day'))+'</b><span class="rw-d">'+(n<0?'last covered '+esc(fmtDM(d)):'till '+esc(fmtShort(d)))+'</span>'
+      +(warn?'<span class="rw-w">Start creating now</span>':'')+'<span class="rw-bar"><i></i></span></button>';
   }).join('')+'</div></section>';
+}
+/* a date set on the strip is the client's date. The tasks that carried it follow, so a card never disagrees with the strip */
+function setClientReady(cid,v){
+  const c=CLIENTS.find(x=>x.id===cid);if(!c)return false;
+  v=v||null;
+  if(clientReady(c)===v&&c.ready!==undefined&&!c.readyOff)return false;
+  withUndo(v?c.name+' · posts ready till '+fmtDM(v):c.name+' · date cleared',()=>{
+    const best=readyTaskOf(cid);let ch=false;
+    tasks.forEach(t=>{if(t.client!==cid||!t.readyTill||isNote(t))return;
+      const nv=!v?null:(t===best||t.readyTill>v)?v:t.readyTill;
+      if(nv!==t.readyTill){t.readyTill=nv;logAct(t,nv?'Post ready till '+fmtDM(nv):'Post ready till removed');ch=true;}});
+    c.ready=v;delete c.readyOff;
+    if(ch)saveTasks();
+    saveCfg();
+  });
+  return true;
+}
+/* and a date set on a task reaches its client's card, when that client keeps a date of its own */
+function readyFromTask(t){
+  const c=CLIENTS.find(x=>x.id===t.client);if(!c||isNote(t))return;
+  let ch=false;
+  if(t.readyTill&&c.readyOff){delete c.readyOff;ch=true;}
+  if(c.ready!==undefined){const b=readyTaskOf(c.id);const v=t.readyTill||(b?b.readyTill:null);if(c.ready!==v){c.ready=v;ch=true;}}
+  if(ch)saveCfg();
+}
+function addToRunway(cid){
+  const c=CLIENTS.find(x=>x.id===cid);if(!c)return;
+  // a date it already had, on the client or on one of its tasks, comes back with it
+  c.ready=clientReady(c);delete c.readyOff;saveCfg();
+  render();openClientReadySheet(cid);
+}
+function removeFromRunway(cid){
+  const c=CLIENTS.find(x=>x.id===cid);if(!c)return;
+  const name=c.name;
+  // only the card goes. The client, its tasks and its date are all kept, so adding it again brings the date back
+  withUndo(name+' taken off Posts ready',()=>{const x=CLIENTS.find(y=>y.id===cid);if(x){x.readyOff=true;saveCfg();}});
+  closeSheet(true);render();
+}
+function openRunwayAdd(anchor){
+  const off=CLIENTS.filter(c=>!onRunway(c));
+  const items=off.map(c=>[c.id,c.name,dotIcon(c.color)]);
+  if(items.length)items.push('-');
+  items.push(['__new','New client…','plus']);
+  openMenu(anchor,items,k=>{
+    if(k==='__new'){askText('New client','Client name').then(n=>{if(n)addToRunway(addClient(n).id);});return;}
+    addToRunway(k);
+  },{title:off.length?'Add to Posts ready':'Every client is already here'});
+}
+function openClientReadySheet(cid){
+  const set=v=>{if(!setClientReady(cid,v))return;runwaySeen([cid]);if(v){play('ready');haptic(10);}render();draw();};
+  const draw=()=>{
+    const c=CLIENTS.find(x=>x.id===cid);if(!c){closeSheet(true);return;}
+    const cur=clientReady(c),n=cur?dayDiff(cur):null;
+    openSheet('<div class="sh-head"><span class="st">Posts ready</span><button class="sh-x" data-close>Done</button></div><div class="sh-body last">'
+      +'<div class="rs-who"><i style="background:'+c.color+'"></i><span>'+esc(c.name)+'</span></div>'
+      +(n!==null&&n<=READY_WARN?'<p class="rs-warn">'+svg('warn')+'<span>'+esc(readyWarnText())+'</span></p>':'')
+      +readyPanelBody(cur,'cready','cReady')
+      +'<label class="rs-days"><span>Or type how many days of posts are ready, counting from today</span><input class="inp" type="number" id="cReadyDays" min="0" max="366" step="1" inputmode="numeric" value="'+(n!==null&&n>=0?n:'')+'" placeholder="0" aria-label="Days of posts ready"></label>'
+      +(onRunway(c)?'<button class="btn ghost rs-rm" id="cReadyRm">'+svg('trash')+'Take '+esc(c.name)+' off Posts ready</button>':'')
+      +'</div>',{kind:'ready',narrow:true});
+    $$('[data-cready]').forEach(b=>b.onclick=()=>set(b.dataset.cready||null));
+    $('#cReady').onchange=e=>set(e.target.value||null);
+    $('#cReadyDays').onchange=e=>{const raw=e.target.value.trim();if(raw==='')return;const k=Math.round(Number(raw));if(!isFinite(k))return;set(addLocalDays(todayStr(),Math.max(0,Math.min(366,k))));};
+    const rm=$('#cReadyRm');if(rm)rm.onclick=()=>removeFromRunway(cid);
+  };
+  draw();
+}
+/* the board says it out loud as well: once a day on each device, and again when another client slips under the line */
+function runwaySeenGet(){let s=null;try{s=JSON.parse(store.get('pn_tb2_rdyflag')||'null')}catch(e){}
+  return s&&s.d===todayStr()&&Array.isArray(s.ids)?s:{d:todayStr(),ids:[]}}
+function runwaySeen(ids){const s=runwaySeenGet();ids.forEach(id=>{if(!s.ids.includes(id))s.ids.push(id)});store.set('pn_tb2_rdyflag',JSON.stringify(s));}
+function checkRunway(){
+  if(MPOP||!initDone)return;
+  if(!$('#focus').hidden||!$('#sheet').hidden||document.querySelector('.ask'))return;
+  const low=runwayLow();if(!low.length)return;
+  const seen=runwaySeenGet();
+  if(!low.some(r=>!seen.ids.includes(r.c.id)))return;
+  runwaySeen(low.map(r=>r.c.id));
+  const inner='<div class="mp-eb"><i></i>Posts ready</div><h3>'+esc(readyWarnText())+'</h3>'
+    +'<div class="mp-list">'+low.map(r=>{const n=dayDiff(r.date);
+      return'<div class="mp-li rdyli" style="--c:'+r.c.color+'"><b>'+(n<0?'Out':n===0?'Today':n+(n===1?' day':' days'))+'</b><span>'+esc(r.c.name)
+        +'<small>'+(n<0?'Ran out '+plural(-n,'day')+' ago, last covered '+esc(fmtDM(r.date)):'Ready till '+esc(fmtShort(r.date)))+'</small></span></div>';}).join('')+'</div>';
+  notify('Start creating posts now',low.map(r=>r.c.name+': '+readyLeft(dayDiff(r.date))).join(', '));play('warn');haptic(20);
+  const one=low.length===1;
+  mpop(inner,one?[{k:'',l:'Later'},{k:'go',l:'Update it',cls:'primary'}]:[{k:'',l:'Got it',cls:'primary'}],'var(--accent)')
+    .then(k=>{if(k==='go')openClientReadySheet(low[0].c.id);});
 }
 /* the picker, in the task sheet and on its own: add to what is already prepared, or pick the date */
 function readyPanelBody(cur,attr,inputId){
@@ -6323,7 +6509,7 @@ function openReadySheet(id){
   const t=tasks.find(x=>x.id===id);if(!t)return;
   const set=v=>{
     if((t.readyTill||null)===(v||null))return;
-    withUndo(v?'Post ready till '+fmtDM(v):'Post ready till cleared',()=>{t.readyTill=v||null;logAct(t,v?'Post ready till '+fmtDM(v):'Post ready till removed');saveTasks();});
+    withUndo(v?'Post ready till '+fmtDM(v):'Post ready till cleared',()=>{t.readyTill=v||null;logAct(t,v?'Post ready till '+fmtDM(v):'Post ready till removed');readyFromTask(t);saveTasks();});
     if(v){play('ready');haptic(10);}
     render();draw();
   };
@@ -7011,7 +7197,7 @@ function propPanelHtml(k){
   if(k==='client')return head('Client')+'<div class="chips">'+CLIENTS.map(c=>'<button class="chip sm'+(d.client===c.id?' on':'')+'" data-dclient="'+esc(c.id)+'"><span class="cd" style="background:'+c.color+'"></span>'+esc(c.name)+'</button>').join('')
     +'<button class="chip sm dash" data-act="newclient">'+svg('plus')+'New client</button></div>';
   if(k==='repeat')return head('Repeat')+repeatEditorHtml()
-    +(d.repeatKey&&d.subtasks.length?'<div class="srow" style="padding-bottom:0"><div><div class="k">Reset checklist when it repeats</div></div><button class="switch'+(d.resetSubs?' on':'')+'" id="dResetSubs" aria-label="Reset checklist"><i></i></button></div>':'')
+    +(d.repeatKey&&d.subtasks.length?'<p class="hint" style="margin:10px 2px 0">The checklist starts clean every time this task comes round.</p>':'')
     +(d.habit?'<div class="srow" style="padding-bottom:0"><div><div class="k">Kept off the board</div><div class="d">This was a habit. Switch off to show it on the Board like any repeat</div></div><button class="switch on" id="dHabit" aria-label="Keep off the board"><i></i></button></div>':'');
   if(k==='remind')return head('Reminder')+'<div class="chips">'+REMIND_PRESETS.map(([kk,lab])=>'<button class="chip sm'+(d.remind===kk?' on':'')+'" data-dremind="'+kk+'">'+lab+'</button>').join('')+'</div>'
     +(d.remind==='custom'?'<input class="inp" type="datetime-local" id="dRemindAt" style="margin-top:10px" value="'+(d.remindAt||'')+'">':'')
@@ -7252,11 +7438,15 @@ function commitDraft(final){
   if(!t){t=normTask({...clone(draftOrig||{}),id:draft.id});tasks.push(t);}
   const f=draftFields();
   const base=draftOrig?origFields(draftOrig):null;
+  const chg=new Set();
   Object.keys(f).forEach(k=>{
     if(base&&JSON.stringify(f[k])===JSON.stringify(base[k]))return;
     if(k==='comments')t.comments=mergeComments(t.comments,draftOrig&&draftOrig.comments,f.comments);
     else t[k]=f[k];
+    chg.add(k);
   });
+  if(chg.has('subtasks'))ckTouched(t);
+  if(chg.has('readyTill')||(chg.has('client')&&t.readyTill))readyFromTask(t);
   if(final){logDiff(t,draftOrig,t);draftOrig=clone(t);draft.comments=clone(t.comments);}
   saveTasks();
   if(final&&draft.remind!=='none')ensureNotifyPermission();
@@ -7269,7 +7459,7 @@ function saveDraft(quiet){
   const f=draftFields();
   const nt=normTask({...f,id:uid(),sortIndex:maxSort()+1,createdAt:new Date().toISOString()});
   SHEET.beforeClose=null;
-  withUndo('Added · '+titleOf(nt),()=>{tasks.push(nt);saveTasks();});
+  withUndo('Added · '+titleOf(nt),()=>{tasks.push(nt);if(nt.readyTill)readyFromTask(nt);saveTasks();});
   play('add');haptic(10);markFresh(nt.id);clearNewDraftCopy();
   if(draft.remind&&draft.remind!=='none')ensureNotifyPermission();
   draft=null;
@@ -7566,7 +7756,6 @@ function openTaskActions(anchor){
   const items=[['dup','Duplicate','copy'],['move','Move to client…','move'],['link','Copy link to task','link'],['sub','Make it a sub-task of…','tosub']];
   if(isParked(t))items.unshift(['unpark','Bring it back to the board','eye'],'-');
   else if(t.rrule||t.status!=='done')items.unshift(['park','Hide for now','eyeoff'],'-');
-  if(t.rrule&&t.subtasks.length)items.push(['reset','Complete and reset checklist','reset']);
   items.push('-',['del','Delete task','trash','danger']);
   openMenu(anchor,items,a=>{
     commitDraft(true);const task=tasks.find(x=>x.id===draft.id);if(!task)return;
@@ -7576,11 +7765,6 @@ function openTaskActions(anchor){
     else if(a==='move')pickClientMenu(anchor,task.client,cid=>{draft.client=cid;commitDraft(true);rerenderSheet();toast('Moved to '+clientOf(cid).name);});
     else if(a==='link')copyTaskLink(task);
     else if(a==='sub'){SHEET.beforeClose=null;closeSheet(true);setTimeout(()=>pickParent(task),320);}
-    else if(a==='reset'){const inst=openTodayInstance(task);const date=inst?inst.date:(nextDue(task,todayStr())||todayStr());
-      withUndo('Completed · checklist reset for next time',()=>{
-        if(!isCompleted(task.id,date)){completions.push({id:uid(),taskId:task.id,date,at:new Date().toISOString()});saveComp();play('done');}
-        task.subtasks.forEach(s=>s.done=false);logAct(task,'Completed and reset the checklist');saveTasks();});
-      SHEET.beforeClose=null;closeSheet(true);render();afterComplete();}
     else if(a==='del'){askDelete('Delete this task?').then(ok=>{if(ok){const id=task.id;SHEET.beforeClose=null;draft=null;closeSheet(true);deleteTask(id);}});}
   });
 }
@@ -8241,7 +8425,7 @@ function renderFocus(){
   $$('[data-famb]',$('#focus')).forEach(b=>b.onclick=()=>{UI.focusAmb=b.dataset.famb;saveUi();setRain(UI.focusAmb==='rain');renderFocus();});
   setRain(amb==='rain');
   $$('[data-fcheck]',$('#focus')).forEach(el=>el.onclick=()=>{const i=Number(el.dataset.fcheck);const s=t.subtasks[i];s.done=!s.done;
-    const end=blockEnd(t.subtasks,i);for(let k=i+1;k<end;k++)t.subtasks[k].done=s.done;
+    const end=blockEnd(t.subtasks,i);for(let k=i+1;k<end;k++)t.subtasks[k].done=s.done;ckTouched(t);
     const st=ckStats(t.subtasks);if(s.done&&st.d===st.n)play('list');else play(s.done?'tick':'untick');saveTasks();renderFocus();});
 }
 function completeFocusTask(){
@@ -8383,6 +8567,8 @@ function onScreenClick(e){
   if((el=T.closest('[data-parktog]'))){UI.showParked=!UI.showParked;saveUi();play('soft');render();return;}
   if((el=T.closest('[data-park]'))){setParked([tasks.find(x=>x.id===el.dataset.park)],true);return;}
   if((el=T.closest('[data-unpark]'))){setParked([tasks.find(x=>x.id===el.dataset.unpark)],false);return;}
+  if((el=T.closest('[data-crdy]'))){openClientReadySheet(el.dataset.crdy);return;}
+  if((el=T.closest('[data-rwadd]'))){openRunwayAdd(el);return;}
   if((el=T.closest('[data-readyedit]'))){openReadySheet(el.dataset.readyedit);return;}
   if((el=T.closest('[data-timeedit]'))){openTimeSheet(el.dataset.timeedit,el.dataset.ym||null);return;}
   if((el=T.closest('[data-tmclient]'))){const c=el.dataset.tmclient;UI.timeClient=UI.timeClient===c?null:c;UI.timeAll=false;saveUi();render();return;}
@@ -8392,6 +8578,7 @@ function onScreenClick(e){
     const[id,i]=el.dataset.rtick.split('|');const t=tasks.find(x=>x.id===id);if(!t)return;
     const list=t.subtasks;const it=list[Number(i)];if(!it)return;it.done=!it.done;
     const end=blockEnd(list,Number(i));for(let k=Number(i)+1;k<end;k++)list[k].done=it.done;
+    ckTouched(t);
     const st=ckStats(list);
     if(it.done&&st.d===st.n){play('list');confetti(.45);if(!t.rrule&&t.status!=='done')setTimeout(()=>toast('Checklist complete',()=>{toggleDone(t,t.due||todayStr(),true);},'Complete task'),200);}
     else play(it.done?'tick':'untick',st.d);
@@ -8567,6 +8754,7 @@ safetyCopy('pn_tb2_preupgrade_v11_done','pn_tb2_preupgrade_v11');
 safetyCopy('pn_tb2_preupgrade_v12_done','pn_tb2_preupgrade_v12');
 safetyCopy('pn_tb2_preupgrade_v13_done','pn_tb2_preupgrade_v13');
 safetyCopy('pn_tb2_preupgrade_v14_done','pn_tb2_preupgrade_v14');
+safetyCopy('pn_tb2_preupgrade_v15_done','pn_tb2_preupgrade_v15');
 loadAll();
 applyAppearance();
 focusClockStop(true);
@@ -8579,6 +8767,7 @@ checkReminders();initDone=true;
 setInterval(checkReminders,30000);
 setInterval(tickMeetings,30000);
 setTimeout(checkMeetings,1600);
+setTimeout(checkRunway,3200);setInterval(checkRunway,60000);
 if(tasks.some(t=>t.remind&&t.remind!=='none'))ensureNotifyPermission();
 syncNow().then(openFromHash);
 setInterval(()=>{if(!document.hidden)syncNow();},15000);

@@ -4,7 +4,19 @@ One self contained HTML file. No build step, no framework, no dependencies beyon
 
 This file is the single source of truth. If an older copy is floating around from an earlier download, replace it with this one.
 
-## What changed in this version (v14)
+## What changed in this version (v15)
+
+**Posts ready is yours to arrange.** The strip on the Board no longer depends on a task carrying the date. Add client, at the right of the strip's heading, lists every client that is not on it yet, with New client at the bottom. Tap any card to change it: +3 days, +1 week, +2 weeks, End of month, a date, or type how many days of posts are ready counting from today. The same sheet has Take off Posts ready, which removes the card only. The client, its tasks and its date are kept, so adding it again brings the date back. Every change has an Undo.
+
+A date set on the strip is the client's date. If one of the client's tasks was carrying the date, that task follows, so a card on the Board never disagrees with the strip, and a date set on a task still reaches the strip. The Calendar marks a client's own date as well.
+
+**Three days left is a warning.** When a client has three days of posts left or fewer, or has run out, the Board shows a notice above the strip: "Pratim, start creating posts now. You are behind the schedule." with each client and what is left. The card turns red and says Start creating now, the client's sheet repeats the line, and a pop-up says it once a day on each device, and again the moment another client slips under the line (with a browser notification where those are allowed). The name comes from Settings.
+
+**A repeating task's checklist starts clean every time.** Completing an occurrence clears the ticks, for every repeating task. The old per-task switch, Reset checklist when it repeats, and the menu item Complete and reset checklist are gone because this is now always the case. The finished occurrence still shows what it was finished with, 5/5 for example, and marking it as not done (or Undo) puts the ticks back. Ticks left over from an occurrence finished before this version are cleared the first time v15 opens.
+
+**Your data.** No storage key changed and nothing is deleted. A client on the strip gains up to two fields (`ready`, `readyOff`), a repeating task you tick gains one (`ckAt`), and a completion of a task with a checklist gains one (`ck`). Every other record saves byte for byte as before. Clearing leftover ticks does not change a task's edit time, so it can never override a newer edit made on another device. As with every version, the app keeps one untouched copy from just before v15 first ran, on the device and in the cloud on the first sync, listed with the other copies as Before v15. Which clients the pop-up has already flagged today is kept per device under `pn_tb2_rdyflag`.
+
+## v14
 
 **The clock starts again every month.** The time on a card or a row now counts the calendar month you are in. On the 1st it goes back to nothing, so the number you see is always what you gave that task this month. Nothing is deleted. Every earlier month stays in the log on Progress, task by task and client by client, and the task sheet has a This month and All time switch above its stretches.
 
@@ -234,6 +246,9 @@ pn_tb2_preupgrade_v8   one untouched local copy taken before v8 first ran
 pn_tb2_preupgrade_v10  one untouched local copy taken before v10 first ran
 pn_tb2_preupgrade_v11  one untouched local copy taken before v11 first ran
 pn_tb2_preupgrade_v12  one untouched local copy taken before v12 first ran
+pn_tb2_preupgrade_v13  one untouched local copy taken before v13 first ran
+pn_tb2_preupgrade_v14  one untouched local copy taken before v14 first ran
+pn_tb2_preupgrade_v15  one untouched local copy taken before v15 first ran
 ```
 
 Data never leaves the device. Backup downloads a JSON file, Restore reads one back, CSV downloads an Excel friendly copy. Small file attachments are stored inside the board as base64, capped at 400 KB each, with a warning when storage is tight. Use links for anything larger.
