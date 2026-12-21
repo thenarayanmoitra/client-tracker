@@ -4,7 +4,19 @@ One self contained HTML file. No build step, no framework, no dependencies beyon
 
 This file is the single source of truth. If an older copy is floating around from an earlier download, replace it with this one.
 
-## What changed in this version (v15)
+## What changed in this version (v16)
+
+**A new look.** The whole app now uses the Ledger design: warm paper, white cards without borders, one ink summary card per screen, and colour that only means something. Green is done, rust is late, butter is due soon or in progress, blue is hours and time. Settings → Appearance has a second scheme, Harbour, and dark mode still works with both. Full list in CHANGELOG.md.
+
+**Plan the whole year.** The Calendar's bar reads Year, Quarter, Month, Week. Set year goals, quarter goals under them, monthly subgoals under those, and weekly tasks at the bottom. Each level links to the one above, and progress rolls up. Month and Week still show the calendar and your tasks, with that month's subgoals or that week's tasks on top. Daily tasks stay on the Board.
+
+**Projects for many projects.** A stage on each project (Planning, Active, On hold), a stage filter, a By client view, and a Goals card on each project that lists every goal linked to it.
+
+**Notes with tags and groups.** Make your own groups (Ideas, Prompts, anything), drag notes between them, and tag notes. The tag bar and search filter by tag.
+
+**Your data (v16).** No existing key changed: tested on a seeded v15 board, all 26 keys stayed byte for byte the same. Goals live under a new key, `pn_tb2_goals`, and merge across devices goal by goal (tombstones `gl:`+id). Notes gain two optional fields (`group`, `tags`), projects gain one (`stage`), and note groups live in `X.noteGroups`. Older builds keep all of these. Update every device: an older build drops goals from the cloud copy when it writes, and any v16 device puts them back on its next sync. Before v16 first runs it keeps one untouched local copy and, on its first sync, one untouched cloud copy (Settings, Earlier copies, Before v16). The colour scheme is per device, under `pn_tb2_scheme`.
+
+## v15
 
 **Posts ready is yours to arrange.** The strip on the Board no longer depends on a task carrying the date. Add client, at the right of the strip's heading, lists every client that is not on it yet, with New client at the bottom. Tap any card to change it: +3 days, +1 week, +2 weeks, End of month, a date, or type how many days of posts are ready counting from today. The same sheet has Take off Posts ready, which removes the card only. The client, its tasks and its date are kept, so adding it again brings the date back. Every change has an Undo.
 
@@ -240,6 +252,8 @@ pn_tb2_notes           written notes (new in v6)
 pn_tb2_time            the time log, one record per stretch in progress (new in v7)
 pn_tb2_life            weigh-ins, workouts and journal entries (new in v8, no screens since v11)
 pn_tb2_projects        projects and their waiting tasks (new in v11)
+pn_tb2_goals           year, quarter and monthly goals and weekly tasks (new in v16)
+pn_tb2_scheme          the colour scheme, Ledger or Harbour (this device only, new in v16)
 pn_tb2_preupgrade_v6   one untouched local copy taken before v6 first ran
 pn_tb2_preupgrade_v7   one untouched local copy taken before v7 first ran
 pn_tb2_preupgrade_v8   one untouched local copy taken before v8 first ran
@@ -249,6 +263,7 @@ pn_tb2_preupgrade_v12  one untouched local copy taken before v12 first ran
 pn_tb2_preupgrade_v13  one untouched local copy taken before v13 first ran
 pn_tb2_preupgrade_v14  one untouched local copy taken before v14 first ran
 pn_tb2_preupgrade_v15  one untouched local copy taken before v15 first ran
+pn_tb2_preupgrade_v16  one untouched local copy taken before v16 first ran
 ```
 
 Data never leaves the device. Backup downloads a JSON file, Restore reads one back, CSV downloads an Excel friendly copy. Small file attachments are stored inside the board as base64, capped at 400 KB each, with a warning when storage is tight. Use links for anything larger.
