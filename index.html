@@ -2906,6 +2906,73 @@ button.ntag{cursor:pointer;min-height:32px}
 .gweek.empty .glist,.gweek.empty .gweek-h .sp,.gweek.empty .gweek-h .cnt{display:none}
 .gweek.empty .gadd{margin:0;flex:1;padding-left:4px}
 @media(max-width:699px){.gweek.empty{flex-wrap:wrap}.gweek.empty .gweek-h{margin-top:6px}}
+/* ================================================================ team: profiles and assigned work. Tokens only */
+.face{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--wealth-tint);color:var(--wealth-deep);font:700 12px/1 var(--font-ui);flex:0 0 auto}
+.face.lg{width:44px;height:44px;font-size:16px}
+.face.xs{width:18px;height:18px;font-size:9px}
+#btnMe .face{width:100%;height:100%;font-size:13px}
+#btnBell b{position:absolute;right:-3px;top:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:var(--r-pill);background:var(--out-deep);color:var(--card);font:700 11px/19px var(--font-ui);text-align:center;font-variant-numeric:tabular-nums}
+#btnBell.ring svg{animation:bellring .7s var(--ease)}
+@keyframes bellring{0%,100%{transform:rotate(0)}20%{transform:rotate(16deg)}45%{transform:rotate(-13deg)}70%{transform:rotate(7deg)}}
+@media(prefers-reduced-motion:reduce){#btnBell.ring svg{animation:none}}
+.crew{display:flex;align-items:center;gap:14px;margin-top:14px;padding:14px 16px;border-radius:var(--r-card);background:var(--card);box-shadow:var(--shadow-card)}
+.crew-m{flex:1;min-width:0}
+.crew-l{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;font-size:13.5px;color:var(--text-2)}
+.crew-l b{font-size:15px;color:var(--text)}
+.crew-l em{font-style:normal;font-weight:600;color:var(--out-deep)}
+.crew-b{height:5px;border-radius:var(--r-pill);background:var(--track);overflow:hidden;margin:7px 0 6px;max-width:420px}
+.crew-b i{display:block;height:100%;border-radius:inherit;background:var(--in-strong);transition:width .5s var(--ease)}
+.crew p{margin:0;font-size:13px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crew u{text-decoration:none;color:var(--text);font-weight:600;cursor:pointer}
+.crew .tool{background:var(--track);box-shadow:none;flex:0 0 auto}
+@media(max-width:699px){.crew{flex-wrap:wrap;gap:12px}.crew .tool{width:100%;justify-content:center;height:44px}}
+.whot{color:var(--wealth-deep);font-weight:600}
+.qchip .face.xs,.chip .face.xs,.prop .face.xs{margin-left:-4px}
+.up-d{font-size:12px;font-weight:600;color:var(--text-2);margin:16px 2px 4px}.up-d:first-child{margin-top:0}
+.up{display:flex;gap:12px;width:100%;padding:11px 10px;border-radius:var(--r-chip);align-items:flex-start}
+.up:hover{background:var(--paper)}
+.up.new{background:var(--in-tint)}
+.up-i{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;background:var(--track);color:var(--text-2)}
+.up-i svg{width:15px;height:15px;stroke-width:2.4}
+.up-i.done{background:var(--in-mid);color:var(--in-deep)}
+.up-i.said{background:var(--wealth-tint);color:var(--wealth-deep)}
+.up-t{flex:1;min-width:0;font-size:14.5px;line-height:1.4}
+.up-t q{display:block;quotes:none;margin-top:3px;color:var(--text-2)}
+.up-t small{display:flex;align-items:center;gap:6px;margin-top:3px;font-size:12px;color:var(--text-2)}
+.up-t .cdot{width:7px;height:7px;border-radius:50%}
+.up.new small,.up.new q{color:var(--in-deep)}
+.mgr .pn{display:block;line-height:1.3}.mgr .pn small{display:block;font-size:12px;font-weight:400;color:var(--text-2)}
+/* a member's screen carries his board and his own menu, nothing that belongs to the master */
+body.member #sideNav,body.member #tabbar,body.member #fab,body.member #btnNew,body.member #btnFocus,body.member #btnSettings,body.member #btnSearch,body.member #btnSearchWide,body.member #btnKarma,body.member #sideFoot,body.member #btnBell,body.member .bc-eye,body.member .hero-chips{display:none !important}
+body.member .page{padding-bottom:60px}
+body.member .toast{bottom:calc(var(--safe-b) + 22px)}
+body.member .mt.ready{pointer-events:none}
+.mb-t{font-family:var(--font-num);font-weight:700;font-size:25px;line-height:1.2;letter-spacing:-.02em;margin:4px 0 12px;text-wrap:balance}
+.mb-t.done{color:var(--text-2);text-decoration:line-through;text-decoration-thickness:1.5px}
+.mbs .prop{cursor:default}
+.mb-n{margin-top:14px;font-size:15.5px;line-height:1.5}
+.mbck{width:100%;text-align:left;min-height:40px;align-items:center}
+.mbck .ck-box{margin-top:0}
+.mbck .ck-text{padding:4px 2px;font-size:15.5px;line-height:1.4}
+#gate{position:fixed;inset:0;z-index:90;background:var(--paper);display:grid;place-items:center;padding:24px;overflow:auto}
+.gate-in{width:min(380px,100%)}
+.gate-in h1{font-family:var(--font-num);font-weight:800;font-size:38px;letter-spacing:-.03em;margin:0}
+.gate-in p{margin:4px 0 18px;color:var(--text-2)}
+.gate-p{display:flex;align-items:center;gap:14px;width:100%;padding:14px 16px;margin-bottom:10px;border-radius:var(--r-tile);background:var(--card);box-shadow:var(--shadow-soft)}
+.gate-p:not(:disabled):hover{box-shadow:var(--shadow-card)}
+.gate-p:disabled{background:transparent;box-shadow:none;cursor:default}.gate-p:disabled .face{opacity:.55}.gate-p:disabled>svg{display:none}
+.gate-p span:not(.face){flex:1}.gate-p b{display:block;font-size:16px}.gate-p small{color:var(--text-2);font-size:13px}
+.gate-p>svg{width:18px;height:18px;color:var(--text-2)}
+.gate-in .hint{margin-top:14px}
+/* fixes a fault in v16: on a phone the picked column pill was paper on white, so its name could not be read */
+.bpager .tab-ind{background:var(--ink);box-shadow:none;border-radius:var(--r-pill)}
+.bpager button.on b{color:var(--text-3)}
+body.member.sheet-up .toast{bottom:auto;top:calc(var(--safe-t) + 14px)}
+.mlist:empty{display:none}
+/* the bell and the profile button take their room from the search box and the karma word, never from the section menu */
+@media(min-width:1180px){.topnav{flex:0 0 auto}}
+@media(min-width:1180px){.top .searchbox{width:40px;padding:0;justify-content:center;gap:0;color:var(--text-2)}.top .searchbox span,.top .searchbox kbd{display:none}}
+@media(min-width:1180px) and (max-width:1379px){.top .kpill .kl{display:none}}
 </style>
 </head>
 <body>
@@ -2925,6 +2992,7 @@ button.ntag{cursor:pointer;min-height:32px}
         <div class="ttl" id="ttl"></div>
         <span class="sp"></span>
         <div class="top-act">
+          <button class="ibtn" id="btnBell" aria-label="Updates" title="Updates from your team"><svg viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><b hidden></b></button>
           <div class="side-foot" id="sideFoot"></div>
           <button class="searchbox" id="btnSearchWide"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><span>Search</span><kbd>/</kbd></button>
           <button class="kpill" id="btnKarma" hidden title="Karma"></button>
@@ -2932,6 +3000,7 @@ button.ntag{cursor:pointer;min-height:32px}
           <button class="ibtn" id="btnFocus" aria-label="Focus" title="Focus mode"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor" stroke="none"/></svg></button>
           <button class="ibtn" id="btnSettings" aria-label="Settings and sync" title="Settings and sync"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.6 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.6a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><i class="syncdot idle" id="syncDot"></i></button>
           <button class="btn-new" id="btnNew"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New task</button>
+          <button class="ibtn" id="btnMe" aria-label="Your profile" title="Your profile"></button>
         </div>
       </div>
     </header>
@@ -2949,6 +3018,15 @@ button.ntag{cursor:pointer;min-height:32px}
 
 <script>
 'use strict';
+/* ---- who uses this device. No accounts: the same link for both, each device is asked once and remembers.
+   Known before anything else loads, because it decides which board this device opens ---- */
+const WHO_KEY='pn_tracker_who',MATE={id:'ranjan',name:'Ranjan'};
+function whoRead(){try{return localStorage.getItem(WHO_KEY)}catch(e){return null}}
+const TEAM={role:'master',who:'',uid:'',people:[MATE],on:false,lastEv:null,seenOnce:false,seenAt:null,open:null,from:'',leaving:false,started:false};
+function whoTake(id){TEAM.role=id===MATE.id?'member':'master';TEAM.who=id===MATE.id?MATE.name:'';TEAM.uid=id===MATE.id?MATE.id:'';}
+whoTake(whoRead());
+/* Ranjan's copy sits under keys of its own, so switching a device from one person to the other never mixes the boards */
+function pk(k){return TEAM.role==='member'?String(k).replace(/^pn_/,'pn_m_'+TEAM.uid+'_'):k}
 /* ============================================================ storage seam
    Every read and write goes through store. Values are mirrored in memory so a full device
    (quota exceeded) never serves a stale copy back to the app. */
@@ -2956,9 +3034,9 @@ const mem={};
 let storageWarned=false;
 const store={
   ok:(()=>{try{localStorage.setItem('__t','1');localStorage.removeItem('__t');return true}catch(e){return false}})(),
-  get(k){if(k in mem)return mem[k];if(this.ok){try{return localStorage.getItem(k)}catch(e){}}return null},
-  set(k,v){mem[k]=v;if(this.ok){try{localStorage.setItem(k,v);return true}catch(e){storageFull();return false}}return true},
-  del(k){delete mem[k];if(this.ok){try{localStorage.removeItem(k)}catch(e){}}}
+  get(k){k=pk(k);if(k in mem)return mem[k];if(this.ok){try{return localStorage.getItem(k)}catch(e){}}return null},
+  set(k,v){if(TEAM.leaving)return true;k=pk(k);mem[k]=v;if(this.ok){try{localStorage.setItem(k,v);return true}catch(e){storageFull();return false}}return true},
+  del(k){k=pk(k);delete mem[k];if(this.ok){try{localStorage.removeItem(k)}catch(e){}}}
 };
 function storageFull(){if(storageWarned)return;storageWarned=true;setTimeout(()=>toast('This device is out of storage space. Your changes still sync to the cloud. Removing large file attachments frees space.'),60)}
 /* a stored value that will not parse is set aside under its own key, never overwritten, so it can still be rescued */
@@ -2966,7 +3044,7 @@ function parseStored(key,fallback){
   const raw=store.get(key);
   if(raw===null)return fallback;
   try{return JSON.parse(raw)}catch(e){
-    try{localStorage.setItem('pn_tb2_corrupt_'+key,raw)}catch(_){}
+    try{localStorage.setItem('pn_tb2_corrupt_'+pk(key),raw)}catch(_){}
     setTimeout(()=>toast('Part of this device\'s copy could not be read. It was set aside, and the cloud copy fills the gap.'),900);
     return fallback;
   }
@@ -3110,7 +3188,7 @@ function hashStr(s){let h=0;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;
 function labelColor(l){return(X.labelColors&&X.labelColors[l])||SWATCHES[hashStr(l)%SWATCHES.length]}
 function isNote(t){return /^\*/.test(t.title||'')}
 function titleOf(t){return isNote(t)?t.title.replace(/^\*\s*/,''):t.title}
-function meName(){return X.me||PEOPLE[0]||'Me'}
+function meName(){if(TEAM.role==='member')return TEAM.who;return X.me||PEOPLE[0]||'Me'}
 function firstName(n){return String(n||'').trim().split(/\s+/)[0]||''}
 function initials(n){return String(n||'?').trim().split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase()}
 function plain(md){return String(md||'').replace(/```[\s\S]*?```/g,' ').replace(/[#>*_`~\[\]]|\(https?:[^)]*\)/g,'').replace(/^\s*[-+]\s+/gm,'').trim()}
@@ -3407,7 +3485,7 @@ function restoreV4Fields(incoming,localTasks){
    Saves compare each record with what was last saved. A record that changed gets a fresh
    updatedAt, a record that disappeared leaves a tombstone. Sync uses those two facts to merge
    devices record by record, so one device can never overwrite another device's edits. */
-const SIG={tasks:new Map(),comp:new Map(),exc:new Map(),cfg:'',x:'',clients:new Set(),rout:'',tmpl:'',meet:'',notes:new Map(),time:new Map(),life:new Map(),proj:new Map(),goals:new Map()};
+const SIG={tasks:new Map(),comp:new Map(),ct:new Map(),exc:new Map(),cfg:'',x:'',clients:new Set(),rout:'',tmpl:'',meet:'',notes:new Map(),time:new Map(),life:new Map(),proj:new Map(),goals:new Map()};
 let localVer=0,dataVer=0;
 function taskSig(t){const o={...t};delete o.updatedAt;return JSON.stringify(o)}
 function noteSig(n){const o={...n};delete o.updatedAt;return JSON.stringify(o)}
@@ -3418,7 +3496,7 @@ function xSig(){const o={...X};delete o.tomb;delete o._sec;return JSON.stringify
 function cfgObj(){return{clients:CLIENTS,people:PEOPLE,workMins:CFG.workMins,archiveDays:CFG.archiveDays,sound:CFG.sound}}
 function rebaseline(){
   SIG.tasks=new Map(tasks.map(t=>[t.id,taskSig(t)]));
-  SIG.comp=new Map(completions.map(c=>[c.id,c.taskId+'|'+c.date]));
+  SIG.comp=new Map(completions.map(c=>[c.id,c.taskId+'|'+c.date]));SIG.ct=new Map(completions.map(c=>[c.id,Number(c.t)||0]));
   SIG.exc=new Map(exceptions.map(e=>[e.id,1]));
   SIG.cfg=JSON.stringify(cfgObj());SIG.x=xSig();SIG.clients=new Set(CLIENTS.map(c=>c.id));
   SIG.rout=JSON.stringify(routines);SIG.tmpl=JSON.stringify(templates);SIG.meet=JSON.stringify(meetings);
@@ -3427,15 +3505,16 @@ function rebaseline(){
   SIG.life=new Map(life.map(r=>[r.id,lifeSig(r)]));
   SIG.proj=new Map(projects.map(p=>[p.id,projSig(p)]));
   SIG.goals=new Map(goals.map(g=>[g.id,goalSig(g)]));
+  teamRebase();
 }
 function tomb(key,ts){if(!(X.tomb[key]>=ts))X.tomb[key]=ts}
 function secStamp(k,ts){X._sec[k]=Math.max(ts,(X._sec[k]||0)+1)}
 function writeX(){store.set(K.x,JSON.stringify(X))}
-function markDirty(){localVer++;dataVer++;store.set(K.dirty,'1');scheduleSync(900);}
+function markDirty(){localVer++;dataVer++;store.set(K.dirty,'1');scheduleSync(900);teamSoon();}
 function saveTasks(){
   const now=Date.now();let ch=false;const seen=new Set();
   tasks.forEach(t=>{if(t.parked===true&&(t.status==='doing'||(!t.rrule&&t.status==='done')))delete t.parked;});
-  const parts=tasks.map(t=>{seen.add(t.id);const s=taskSig(t);
+  const parts=tasks.map(t=>{seen.add(t.id);teamStamp(t,now);const s=taskSig(t);
     if(SIG.tasks.get(t.id)!==s){t.updatedAt=Math.max(now,(t.updatedAt||0)+1);SIG.tasks.set(t.id,s);ch=true;}
     return JSON.stringify(t)});
   for(const id of [...SIG.tasks.keys()])if(!seen.has(id)){SIG.tasks.delete(id);tomb('t:'+id,now);ch=true;}
@@ -3481,6 +3560,8 @@ function trackStatus(){
   tasks.forEach(t=>{
     const doing=t.status==='doing'&&!t.archivedAt&&!isNote(t);
     const o=open.get(t.id);
+    if(!mine(t)){if(o&&!isMember(o.by)){closeSession(o,now);ch=true;}return;}
+    if(o&&isMember(o.by)){closeSession(o,now);ch=true;return;}
     if(doing&&!o){timelog.push(normTime({id:uid(),taskId:t.id,title:titleOf(t),client:t.client,s:now,e:null,by:meName(),src:'status',dev:DEV_ID}));ch=true;}
     else if(!doing&&o&&o.src!=='focus'){closeSession(o,now);ch=true;}
     else if(o&&o.title!==titleOf(t)){o.title=titleOf(t);o.client=t.client;ch=true;}
@@ -3579,8 +3660,8 @@ function saveNotes(){
 }
 function saveComp(){
   const now=Date.now();let ch=false;const ids=new Set();
-  completions.forEach(c=>{ids.add(c.id);if(!SIG.comp.has(c.id)){c.t=now;SIG.comp.set(c.id,c.taskId+'|'+c.date);ch=true;}});
-  for(const [id,key] of [...SIG.comp]){if(!ids.has(id)){SIG.comp.delete(id);if(!completions.some(c=>c.taskId+'|'+c.date===key))tomb('kd:'+key,now);ch=true;}}
+  completions.forEach(c=>{ids.add(c.id);if(!SIG.comp.has(c.id)){c.t=Math.max(now,(X.tomb['kd:'+c.taskId+'|'+c.date]||0)+1);SIG.ct.set(c.id,c.t);SIG.comp.set(c.id,c.taskId+'|'+c.date);ch=true;}});
+  for(const [id,key] of [...SIG.comp]){if(!ids.has(id)){SIG.comp.delete(id);if(!completions.some(c=>c.taskId+'|'+c.date===key))tomb('kd:'+key,Math.max(now,(SIG.ct.get(id)||0)+1));ch=true;}}
   store.set(K.comp,JSON.stringify(completions));
   if(ch){writeX();markDirty();}
 }
@@ -3795,8 +3876,8 @@ function vacationActive(){return manualVacation()||onVacation(todayStr())}
 function isOffDay(d){return X.daysOff.includes(dowOf(d))||onVacation(d)}
 function completionLog(){
   const out=[];const byId=new Map(tasks.map(t=>[t.id,t]));
-  tasks.forEach(t=>{if(!t.rrule&&t.status==='done'&&t.completedAt&&!isNote(t))out.push({day:localDay(t.completedAt),prio:t.priority,id:t.id});});
-  completions.forEach(c=>{const t=byId.get(c.taskId);out.push({day:c.at?localDay(c.at):c.date,prio:t?t.priority:'None',id:c.taskId});});
+  tasks.forEach(t=>{if(mine(t)&&!t.rrule&&t.status==='done'&&t.completedAt&&!isNote(t))out.push({day:localDay(t.completedAt),prio:t.priority,id:t.id});});
+  completions.forEach(c=>{const t=byId.get(c.taskId);if(isOther(c.by)||t&&!mine(t))return;out.push({day:c.at?localDay(c.at):c.date,prio:t?t.priority:'None',id:c.taskId});});
   return out;
 }
 function weekCount(counts,mon){let n=0;for(let i=0;i<7;i++)n+=counts.get(addLocalDays(mon,i))||0;return n}
@@ -3805,7 +3886,7 @@ function overduePenalties(){
   if(vacationActive())return[];
   const out=[];
   tasks.forEach(t=>{
-    if(t.archivedAt||isNote(t)||t.habit)return;
+    if(t.archivedAt||isNote(t)||t.habit||!mine(t))return;
     let d=null;
     if(t.rrule){const inst=openTodayInstance(t);d=inst&&inst.date;}
     else if(t.status!=='done'&&t.due)d=t.due;
@@ -3976,6 +4057,7 @@ function afterComplete(){
   if(openToday===0&&doneTodayList().length&&!celebrated('z'+today)){
     markCelebrated('z'+today);setTimeout(()=>{confetti(1.3,'leaf');play('goal');toast('#TaskZero · everything for today is done');},250);return;
   }
+  if(TEAM.role==='member')return;
   // celebrate only on the completion that crosses a goal, never for one already met earlier
   if(st.today>=X.dailyGoal&&st.today-1<X.dailyGoal&&!celebrated('d'+today)){
     markCelebrated('d'+today);setTimeout(()=>{confetti(1);play('goal');toast('Daily goal reached · '+plural(st.streak,'day')+' streak');},250);return;
@@ -4176,7 +4258,8 @@ function mergeSnap(R,L,first){
   for(const id of ids){
     const r=rMap.get(id),l=lMap.get(id);
     let w;
-    if(r&&l)w=ut(l)>ut(r)?l:r;
+    // work given to someone carries two clocks, so your phone and your laptop merge it field by field
+    if(r&&l)w=r.bAt||l.bAt?teamJoin(r,l,tombs,'peer'):ut(l)>ut(r)?l:r;
     else if(r)w=r;
     else{if(first&&!(ut(l)>0))continue;w=l;}
     const ts=tt('t:'+id);
@@ -4357,6 +4440,8 @@ async function sbGet(q){
 }
 async function syncNow(){
   if(NOSYNC){setSync('local');return;}
+  if(!TEAM.started||TEAM.leaving)return;
+  if(TEAM.role==='member')return teamSync();
   if(SYNC.busy){SYNC.again=true;return}
   if(SYNC.paused&&!SYNC.force)return;
   SYNC.busy=true;
@@ -4399,7 +4484,7 @@ async function syncNow(){
       SYNC.lastSeen=rev;SYNC.force=false;afterSyncOk(ver);break;
     }
   }catch(e){setSync(navigator.onLine===false?'offline':'error',e);}
-  finally{SYNC.busy=false;if(SYNC.again){SYNC.again=false;scheduleSync(300);}}
+  finally{SYNC.busy=false;if(SYNC.again){SYNC.again=false;scheduleSync(300);}teamKick(60);}
 }
 function afterSyncOk(ver){
   SYNC.pushedVer=Math.max(SYNC.pushedVer,ver);
@@ -4429,7 +4514,7 @@ async function sbInsertOnce(id,data){
 /* an untouched copy of the cloud board, kept once per upgrade in a row of its own */
 async function preUpgradeCloudCopy(row){
   if(!row||!row.data||taskCount(row.data)===0)return;
-  for(const v of ['v5','v6','v7','v8','v10','v11','v12','v13','v14','v15','v16']){
+  for(const v of ['v5','v6','v7','v8','v10','v11','v12','v13','v14','v15','v16','v17']){
     if(store.get('pn_tb2_cloud_preupgrade_'+v)==='1')continue;
     try{if(await sbInsertOnce(SB_ROW+'_preupgrade_'+v,{...row.data,_backupOf:row.updated_at}))store.set('pn_tb2_cloud_preupgrade_'+v,'1');}catch(e){}
   }
@@ -4517,7 +4602,7 @@ async function openEarlierCopies(){
   openSheet('<div class="sh-head"><span class="st">Earlier copies</span><button class="sh-x" data-close>Close</button></div><div class="sh-body last"><p class="hint" id="ecMsg" style="margin-top:0">Loading…</p><div id="ecList"></div></div>',{kind:'copies',narrow:true});
   try{
     const rows=(await sbGet('?id=like.'+SB_ROW+'_*')).filter(x=>x.data).sort((a,b)=>(b.data._backupOf||b.updated_at||0)-(a.data._backupOf||a.updated_at||0));
-    const lab=x=>/_wk\d+$/.test(x.id)?'Weekly copy':/_preupgrade_v16$/.test(x.id)?'Before v16 (Ledger look, year plan, note groups)':/_preupgrade_v15$/.test(x.id)?'Before v15 (posts ready clients, clean repeating checklists)':/_preupgrade_v14$/.test(x.id)?'Before v14 (top bar, month clocks, hide for now)':/_preupgrade_v13$/.test(x.id)?'Before v13 (red pen look)':/_preupgrade_v12$/.test(x.id)?'Before v12 (project checklists update)':/_preupgrade_v11$/.test(x.id)?'Before v11 (projects and meetings update)':/_preupgrade_v10$/.test(x.id)?'Before v10 (post ready and time editing update)':/_preupgrade_v8$/.test(x.id)?'Before v8 (life tracker update)':/_preupgrade_v7$/.test(x.id)?'Before v7 (time and away update)':/_preupgrade_v6$/.test(x.id)?'Before v6 (notes update)':/_preupgrade_v5$/.test(x.id)?'Before v5':/_preupgrade_v4$/.test(x.id)?'Before v4':/_bak_before_restore$/.test(x.id)?'Before last restore':'Daily copy';
+    const lab=x=>/_wk\d+$/.test(x.id)?'Weekly copy':/_preupgrade_v17$/.test(x.id)?'Before v17 (shared tasks with Ranjan)':/_preupgrade_v16$/.test(x.id)?'Before v16 (Ledger look, year plan, note groups)':/_preupgrade_v15$/.test(x.id)?'Before v15 (posts ready clients, clean repeating checklists)':/_preupgrade_v14$/.test(x.id)?'Before v14 (top bar, month clocks, hide for now)':/_preupgrade_v13$/.test(x.id)?'Before v13 (red pen look)':/_preupgrade_v12$/.test(x.id)?'Before v12 (project checklists update)':/_preupgrade_v11$/.test(x.id)?'Before v11 (projects and meetings update)':/_preupgrade_v10$/.test(x.id)?'Before v10 (post ready and time editing update)':/_preupgrade_v8$/.test(x.id)?'Before v8 (life tracker update)':/_preupgrade_v7$/.test(x.id)?'Before v7 (time and away update)':/_preupgrade_v6$/.test(x.id)?'Before v6 (notes update)':/_preupgrade_v5$/.test(x.id)?'Before v5':/_preupgrade_v4$/.test(x.id)?'Before v4':/_bak_before_restore$/.test(x.id)?'Before last restore':'Daily copy';
     $('#ecMsg').textContent=rows.length?'Tap a copy to bring it back. Your current board is saved as an earlier copy first.':'No earlier copies yet. One is saved automatically each day.';
     $('#ecList').innerHTML=rows.map((x,i)=>'<div class="row-link" data-ec="'+i+'"><span>'+esc(new Date(Number(x.data._backupOf||x.updated_at)).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))
       +'<span class="sub">'+lab(x)+'</span></span><span class="num" style="font-size:13px;color:var(--t-soft)">'+taskCount(x.data)+' tasks</span></div>').join('');
@@ -4536,6 +4621,7 @@ function syncLabel(){
   if(s==='paused')return['Sync paused','A change would remove '+(SYNC.paused?SYNC.paused.cloud-SYNC.paused.after:'many')+' tasks from the cloud'];
   if(s==='offline')return['Offline','Changes are saved on this device and sync when you are back online'];
   if(s==='error')return['Not synced yet',(SYNC.err||'The cloud could not be reached')+'. Your changes are safe on this device and will retry'];
+  if(s==='ok'&&TNET.err&&TEAM.role==='master')return['Your board is saved','Your team is not up to date yet. It will retry. '+TNET.err];
   if(s==='ok')return['All changes saved','Synced '+(SYNC.lastOk?new Date(SYNC.lastOk).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):'')];
   return['Connecting…','Reading the cloud copy'];
 }
@@ -4656,7 +4742,7 @@ function setInstDone(t,date,done,opts){
         saveExc();
       }
       const at=opts.at||(target<today&&!opts.smart?target+'T12:00:00':new Date().toISOString());
-      const rec={id:uid(),taskId:t.id,date:target,at};
+      const rec={id:uid(),taskId:t.id,date:target,at,by:meName()};
       if(t.subtasks.length)rec.ck=ckSnap(t);
       completions.push(rec);
       if(t.status==='doing')t.status='todo';
@@ -4675,8 +4761,8 @@ function setInstDone(t,date,done,opts){
     }
   }else{
     if(done===(t.status==='done'))return false;
-    if(done){t.status='done';t.completedAt=new Date().toISOString();}
-    else{t.status='todo';t.completedAt=null;t.archivedAt=null;}
+    if(done){t.status='done';t.completedAt=new Date().toISOString();t.doneBy=meName();}
+    else{t.status='todo';t.completedAt=null;t.archivedAt=null;delete t.doneBy;}
     saveTasks();
   }
   if(!opts.silent)play(done?'done':'untick');
@@ -4837,21 +4923,23 @@ function removeClient(id,moveTo){
 }
 
 /* ============================================================ quick add */
-const QA={client:null,date:'0',prio:'None',text:'',ready:null};
+const QA={client:null,date:'0',prio:'None',text:'',ready:null,who:null};
+function qaWho(){return isMember(QA.who)?QA.who:meName()}
 function qaDate(){if(QA.date==='0')return todayStr();if(QA.date==='1')return addLocalDays(todayStr(),1);if(QA.date==='mon')return addLocalDays(mondayOf(todayStr()),7);return QA.date}
 function qaClient(){return(QA.client&&CLIENTS.some(c=>c.id===QA.client))?QA.client:(UI.view.fClient!=='all'&&CLIENTS.some(c=>c.id===UI.view.fClient)?UI.view.fClient:CLIENTS[0]?.id||'personal')}
 function parseQuick(text){
-  let title=' '+text+' ',client=null,prio=null;
+  let title=' '+text+' ',client=null,prio=null,who=null;
+  title=title.replace(/\s@([^\s@]+)/g,(m,w)=>{const p=teamList().find(p=>p.name.toLowerCase().startsWith(w.toLowerCase()));if(p&&!who){who=p.name;return' ';}return m;});
   title=title.replace(/\s#([^\s#]+)/g,(m,w)=>{const q=w.toLowerCase();const c=CLIENTS.find(c=>c.name.toLowerCase().replace(/\s+/g,'').startsWith(q))||CLIENTS.find(c=>c.name.toLowerCase().includes(q));if(c&&!client){client=c.id;return' ';}return m;});
   title=title.replace(/\s(?:p|!)([1-4])(?=\s)/gi,(m,n)=>{if(!prio){prio=PRIORITIES[Number(n)-1];return' ';}return m;});
-  return{title:title.replace(/\s+/g,' ').trim(),client,prio};
+  return{title:title.replace(/\s+/g,' ').trim(),client,prio,who};
 }
 function quickAdd(){
   const raw=QA.text.trim();if(!raw)return;
   const p=parseQuick(raw);if(!p.title)return;
-  const nt=normTask({id:uid(),title:p.title,client:p.client||qaClient(),assignee:meName(),priority:p.prio||QA.prio||'None',due:qaDate(),readyTill:QA.ready,
+  const nt=normTask({id:uid(),title:p.title,client:p.client||qaClient(),assignee:p.who||qaWho(),priority:p.prio||QA.prio||'None',due:qaDate(),readyTill:QA.ready,
     sortIndex:maxSort()+1,createdAt:new Date().toISOString(),status:'todo'});
-  withUndo('Added · '+titleOf(nt)+(nt.due!==todayStr()?' · '+fmtRel(nt.due):''),()=>{tasks.push(nt);if(nt.readyTill)readyFromTask(nt);saveTasks();});
+  withUndo((mine(nt)?'Added · ':'Given to '+nt.assignee+' · ')+titleOf(nt)+(nt.due!==todayStr()?' · '+fmtRel(nt.due):''),()=>{tasks.push(nt);if(nt.readyTill)readyFromTask(nt);saveTasks();});
   QA.text='';QA.ready=null;play('add');haptic(10);markFresh(nt.id);render();
   const q=$('#qaIn');if(q)q.focus({preventScroll:true});
 }
@@ -4859,12 +4947,13 @@ function quickAdd(){
 /* ============================================================ list builders */
 function todaysTasks(){
   const out=[];
-  tasks.forEach(t=>{if(t.archivedAt||isParked(t))return;const inst=openTodayInstance(t);if(inst)out.push({task:t,date:inst.date,floating:inst.floating})});
+  tasks.forEach(t=>{if(t.archivedAt||isParked(t)||!mine(t))return;const inst=openTodayInstance(t);if(inst)out.push({task:t,date:inst.date,floating:inst.floating})});
   return out.sort(manualCmp);
 }
 function doneTodayList(){
   const today=todayStr();const out=[];
   tasks.forEach(t=>{
+    if(!mine(t))return;
     if(t.rrule&&isCompleted(t.id,today))out.push({task:t,date:today});
     else if(t.rrule){const c=completions.find(c=>c.taskId===t.id&&c.at&&localDay(c.at)===today);if(c)out.push({task:t,date:c.date});}
     else if(t.status==='done'&&!t.archivedAt&&t.completedAt&&localDay(t.completedAt)===today)out.push({task:t,date:t.due||today});
@@ -5010,17 +5099,17 @@ function heroHtml(items,doneAll,st){
 function quickAddHtml(){
   const c=clientOf(qaClient());
   const custom=!['0','1','mon'].includes(QA.date);
-  const ph=QA.date==='0'?'Add a task for today':QA.date==='1'?'Add a task for tomorrow':'Add a task for '+fmtShort(qaDate());
+  const ph=qaWho()!==meName()?'Add a task for '+qaWho()+(QA.date==='0'?', today':QA.date==='1'?', tomorrow':', '+fmtShort(qaDate())):QA.date==='0'?'Add a task for today':QA.date==='1'?'Add a task for tomorrow':'Add a task for '+fmtShort(qaDate());
   return'<div class="qa card"><div class="qa-row"><span class="plus">'+svg('plus')+'</span>'
     +'<input id="qaIn" placeholder="'+esc(ph)+'" enterkeyhint="done" autocomplete="off" autocorrect="on" value="'+esc(QA.text)+'" aria-label="New task title">'
     +'<button class="qa-go" id="qaGo" aria-label="Add task"'+(QA.text.trim()?'':' disabled')+'>'+svg('send')+'</button></div>'
-    +'<div class="qa-chips"><button class="qchip" data-qa="client"><i class="cd" style="background:'+c.color+'"></i>'+esc(c.name)+svg('chevd')+'</button>'
+    +'<div class="qa-chips">'+(teamList().length?'<button class="qchip'+(qaWho()!==meName()?' on':'')+'" data-qa="who">'+(qaWho()!==meName()?face(qaWho(),'xs')+'For '+esc(qaWho()):svg('person')+'For me')+svg('chevd')+'</button>':'')+'<button class="qchip" data-qa="client"><i class="cd" style="background:'+c.color+'"></i>'+esc(c.name)+svg('chevd')+'</button>'
     +[['0','Today'],['1','Tomorrow'],['mon','Next week']].map(([k,l])=>'<button class="qchip'+(QA.date===k?' on':'')+'" data-qadate="'+k+'">'+l+'</button>').join('')
     +'<span class="qchip'+(custom?' on':'')+'">'+svg('calendar')+(custom?esc(fmtShort(QA.date)):'Pick date')+'<input type="date" id="qaDate" value="'+esc(qaDate())+'" aria-label="Pick a date"></span>'
     +'<button class="qchip'+(QA.prio!=='None'?' on':'')+'" data-qa="prio">'+svg('flag')+(QA.prio!=='None'?PRIO_P[QA.prio]:'Priority')+'</button>'
     +'<span class="qchip gold'+(QA.ready?' on':'')+'">'+svg('ready')+(QA.ready?'Ready till '+esc(fmtDM(QA.ready)):'Post ready till')+'<input type="date" id="qaReady" value="'+esc(QA.ready||'')+'" aria-label="Post ready till"></span>'
     +'<button class="qchip" data-qa="full">'+svg('sliders')+'All details</button></div>'
-    +'<p class="qa-hint">Type #client or p1 in the title as a shortcut. Enter adds it.</p></div>';
+    +'<p class="qa-hint">Type #client, @'+(teamList().length?esc(teamList()[0].name.toLowerCase()):'name')+' or p1 in the title as a shortcut. Enter adds it.</p></div>';
 }
 /* ============================================================ time blocks */
 function hourH(){return isPhone()?54:62}
@@ -5161,6 +5250,7 @@ function boardData(){
   tasks.forEach(t=>{
     if(isNote(t)||t.habit||t.archivedAt)return;
     if(fc!=='all'&&t.client!==fc)return;
+    if(!teamPasses(t))return;
     if(!t.rrule&&hiddenNow(t))return;
     const inst=openInstanceUpTo(t,end);
     if(inst){if(skipParked(t))return;cols[t.status==='doing'?'doing':'todo'].push({task:t,date:inst.date});return;}
@@ -5181,7 +5271,7 @@ function cardHtml(o){
     +'<div class="bc-m">'+cardMeta(t,o.date,done)+'</div></article>';
 }
 function cardMeta(t,date,done){
-  let m='';const today=todayStr();
+  let m=whoTag(t,done);const today=todayStr();
   if(!done&&isParked(t))m+='<span class="mt hid">'+svg('eyeoff')+'Hidden</span>';
   if(!done&&t.priority!=='None')m+='<span class="mt '+PRIO_CLS[t.priority]+'">'+svg('flagf')+PRIO_P[t.priority]+'</span>';
   if(date&&!done){if(date<today)m+='<span class="mt late">'+svg('clock')+lateLabel(date)+'</span>';else if(date===today)m+='<span class="mt today">'+svg('calendar')+'Today</span>';else m+='<span class="mt">'+svg('calendar')+esc(fmtRel(date))+'</span>';}
@@ -5210,11 +5300,13 @@ function monthTimeHtml(){
     +'<div class="mtime-l">'+d.clients.map(x=>{const c=clientOf(x.c);return'<button class="mtime-c'+(fc===x.c?' on':'')+'" data-mtclient="'+esc(x.c||'')+'" title="'+esc(c.name)+' in '+esc(monthName(ym))+'. Tap to show only this client"><i style="background:'+c.color+'"></i><span>'+esc(c.name)+'</span><b>'+fmtDur(x.ms)+'</b></button>';}).join('')+'</div></div>';
 }
 function renderBoard(){
+  if(TEAM.role==='member')return renderMemberBoard();
   const today=todayStr();
   const items=todaysTasks().filter(o=>!o.task.habit);
   const doneAll=doneTodayList().filter(o=>!o.task.habit);
   let h=heroHtml(items,doneAll,computeStats());
   h+=quickAddHtml();
+  h+=teamStripHtml();
   h+=awayNoticeHtml();
   const over=items.filter(o=>o.date<today&&!isNote(o.task)&&matchesFilters(o));
   if(over.length)h+='<div class="notice">'+svg('warn')+'<span>'+plural(over.length,'task')+' overdue</span><button data-act="overdue">Move to today</button></div>';
@@ -5224,7 +5316,7 @@ function renderBoard(){
   h+=meetStripHtml();
   h+=monthTimeHtml();
   const cols=boardData();const showP=UI.boardProj;const fc=UI.view.fClient;const fcl=fc!=='all'?clientOf(fc):null;
-  h+='<div class="toolbar"><div class="seg">'+[['today','Today'],['week','This week'],['all','Everything']].map(([k,l])=>'<button data-bscope="'+k+'" class="'+(UI.boardScope===k?'on':'')+'">'+l+'</button>').join('')+'</div><span class="sp"></span>'
+  h+='<div class="toolbar"><div class="seg">'+[['today','Today'],['week','This week'],['all','Everything']].map(([k,l])=>'<button data-bscope="'+k+'" class="'+(UI.boardScope===k?'on':'')+'">'+l+'</button>').join('')+'</div>'+teamSegHtml()+'<span class="sp"></span>'
     +'<button class="tool'+(fcl?' on':'')+'" data-bclientmenu aria-label="Filter by client">'+(fcl?'<i class="cd" style="width:8px;height:8px;border-radius:50%;background:var(--on-brand)"></i>'+esc(fcl.name):svg('filter')+'<span>All clients</span>')+svg('chevd')+'</button>'
     +parkToolHtml(parkedList().filter(t=>fc==='all'||t.client===fc).length)
     +'<button class="tool hide-phone'+(showP?' on':'')+'" data-bprojtog aria-pressed="'+showP+'" title="Show or hide the Projects column">'+svg('projects')+'<span>Projects</span></button>'
@@ -5523,6 +5615,7 @@ function timeMonthData(ym){
   const start=new Date(y,m-1,1).getTime(),end=new Date(y,m,1).getTime(),now=Date.now();
   const byTask=new Map();let total=0,live=false;
   timelog.forEach(r=>{
+    if(isOther(r.by))return;
     const s=Math.max(r.s,start),e=Math.min(r.e==null?now:r.e,end);if(e<=s)return;
     const ms=e-s;total+=ms;const t=tasks.find(x=>x.id===r.taskId);
     const o=byTask.get(r.taskId)||{id:r.taskId,title:t?titleOf(t):(r.title||'Removed task'),client:t?t.client:r.client,exists:!!t,ms:0,n:0,live:false};
@@ -7120,7 +7213,7 @@ function bindTimeEditor(sh){
 }
 /* a clock left running overnight is how most wrong totals start, so the Board says so while it can still be fixed */
 function runawayNoticeHtml(){
-  const now=Date.now(),list=timelog.filter(r=>r.e==null&&now-r.s>=RUNAWAY).sort((a,b)=>a.s-b.s);
+  const now=Date.now(),list=timelog.filter(r=>r.e==null&&now-r.s>=RUNAWAY&&!isOther(r.by)).sort((a,b)=>a.s-b.s);
   if(!list.length)return'';
   const r=list[0],t=tasks.find(x=>x.id===r.taskId);
   return'<div class="notice clk">'+svg('timer')+'<span>'+(list.length>1?plural(list.length,'clock')+' still running, the longest for '+fmtDur(now-r.s):'Clock running for '+fmtDur(now-r.s)+' on '+esc(t?titleOf(t):r.title))+'</span><button data-timeedit="'+esc(r.taskId)+'">Fix it</button></div>';
@@ -7322,7 +7415,7 @@ function render(opts){
   if(DRAG.on||TLDRAG.on||MENU&&opts&&opts.remote){pendingRender=true;return;}
   const ae=document.activeElement;const typing=ae&&(['qaIn','nqIn','nsQ','piIn'].includes(ae.id)?'#'+ae.id:ae.dataset&&ae.dataset.pcktext?'[data-pcktext="'+ae.dataset.pcktext+'"]':null);const caret=typing?ae.selectionStart:null;
   // a change from another device waits until you finish typing in a box on the page
-  if(typing&&opts&&opts.remote){pendingRender=true;return;}
+  if(typing&&opts&&opts.remote){const q=document.activeElement;if(q&&q.id==='qaIn'&&!q.value&&!isPhone()){render();const n=$('#qaIn');if(n)n.focus({preventScroll:true});return;}pendingRender=true;return;}
   pendingRender=false;
   const s=$('#screen');
   const view=UI.tab+(UI.tab==='projects'?'/'+(projOf(UI.projOpen)?UI.projOpen:''):UI.tab==='calendar'?'/'+UI.calView:'');
@@ -7526,6 +7619,7 @@ function draftRule(){
 function effRule(){return(draft.rDirty||!draftOrig||draft.due!==draftOrig.due)?draftRule():(draftOrig.rrule?clone(draftOrig.rrule):null)}
 function draftHasContent(){return!!(draft&&((draft.title||'').trim()||(draft.notes||'').trim()||draft.subtasks.length||draft.attachments.length||(draft.comments||[]).length))}
 function openTaskSheet(id,preset){
+  if(TEAM.role==='member'){if(id)openMemberSheet(id);return;}
   const t=id?tasks.find(x=>x.id===id):null;
   if(id&&!t){toast('That task no longer exists');return;}
   closeMenu();
@@ -7567,12 +7661,13 @@ function propsHtml(){
   h+=propChip('time',svg('clock'),d.dueTime?fmtTime(d.dueTime)+(d.estimate?' · '+fmtMins(d.estimate):''):d.estimate?fmtMins(d.estimate):'Time',!!(d.dueTime||d.estimate));
   h+=propChip('prio',svg('flagf'),d.priority==='None'?'Priority':PRIO_P[d.priority],d.priority!=='None',PRIO_CLS[d.priority]);
   h+=propChip('client','<i class="cd" style="background:'+c.color+'"></i>',esc(c.name),true);
+  if(teamList().length)h+=propChip('who',isMember(d.assignee)?face(d.assignee,'xs'):svg('person'),d.assignee&&d.assignee!==meName()?'For '+esc(d.assignee):'For me',isMember(d.assignee));
   h+=propChip('ready',svg('ready'),d.readyTill?'Ready till '+fmtDM(d.readyTill):'Post ready till',!!d.readyTill,d.readyTill?'ready '+readyState(d.readyTill):'');
   h+=propChip('repeat',svg('repeat'),d.repeatKey?esc(repeatLabel(effRule())):'Repeat',!!d.repeatKey);
   h+=propChip('remind',svg('bell'),d.remind!=='none'?esc((REMIND_PRESETS.find(p=>p[0]===d.remind)||['',''])[1]):'Reminder',d.remind!=='none');
   h+=propChip('labels',svg('tag'),d.labels.length?esc(d.labels.slice(0,2).join(', ')+(d.labels.length>2?' +'+(d.labels.length-2):'')):'Labels',d.labels.length>0);
   h+=propChip('deadline',svg('flag'),d.deadline?'Deadline '+fmtDM(d.deadline):'Deadline',!!d.deadline,d.deadline&&d.deadline<today?'late':'');
-  const more=[d.status==='doing'?'In progress':'',d.assignee&&d.assignee!==meName()?d.assignee:'',d.startDate?'Hidden until '+fmtDM(d.startDate):'',d.type==='post'?'Post':'',d.habit?'Off the board':''].filter(Boolean);
+  const more=[d.status==='doing'?'In progress':'',d.assignee&&d.assignee!==meName()&&!teamList().length?d.assignee:'',d.startDate?'Hidden until '+fmtDM(d.startDate):'',d.type==='post'?'Post':'',d.habit?'Off the board':''].filter(Boolean);
   h+=propChip('more',svg('dots'),more.length?esc(more.join(' · ')):'More',more.length>0);
   h+='</div>';
   if(PROP)h+='<div class="prop-panel" id="propPanel">'+propPanelHtml(PROP)+'</div>';
@@ -7594,6 +7689,7 @@ function propPanelHtml(k){
   if(k==='prio')return head('Priority')+'<div class="prio4">'+PRIORITIES.map(p=>'<button class="'+PRIO_CLS[p]+(d.priority===p?' on':'')+'" data-dprio="'+p+'" title="'+PRIO_NAME[p]+'">'+svg('flagf')+PRIO_P[p]+'</button>').join('')+'</div>';
   if(k==='client')return head('Client')+'<div class="chips">'+CLIENTS.map(c=>'<button class="chip sm'+(d.client===c.id?' on':'')+'" data-dclient="'+esc(c.id)+'"><span class="cd" style="background:'+c.color+'"></span>'+esc(c.name)+'</button>').join('')
     +'<button class="chip sm dash" data-act="newclient">'+svg('plus')+'New client</button></div>';
+  if(k==='who')return head('Who is this for?')+assignPanel(d);
   if(k==='repeat')return head('Repeat')+repeatEditorHtml()
     +(d.repeatKey&&d.subtasks.length?'<p class="hint" style="margin:10px 2px 0">The checklist starts clean every time this task comes round.</p>':'')
     +(d.habit?'<div class="srow" style="padding-bottom:0"><div><div class="k">Kept off the board</div><div class="d">This was a habit. Switch off to show it on the Board like any repeat</div></div><button class="switch on" id="dHabit" aria-label="Keep off the board"><i></i></button></div>':'');
@@ -7614,8 +7710,6 @@ function propPanelHtml(k){
     const ST=[['todo','To do'],['doing','In progress'],['done','Done']];
     return head('More')
       +'<div class="field"><label>Status</label><div class="seg full">'+ST.filter(s=>!(d.repeatKey&&s[0]==='done')).map(([v,lab])=>'<button data-dstatus="'+v+'" class="'+(d.status===v?'on':'')+'">'+lab+'</button>').join('')+'</div></div>'
-      +'<div class="field"><label>Assignee</label><div class="chips"><button class="chip sm'+(!d.assignee?' on':'')+'" data-dassign="">Nobody</button>'
-      +PEOPLE.map(p=>'<button class="chip sm'+(d.assignee===p?' on':'')+'" data-dassign="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div></div>'
       +'<div class="field"><label>Hide until · keeps it off Today before this date</label><div class="twhen"><input class="inp" type="date" id="dStart" value="'+(d.startDate||'')+'">'+(d.startDate?'<button class="clr" id="dStartClr" aria-label="Clear">×</button>':'')+'</div></div>'
       +'<div class="field"><label>Type</label><div class="seg full"><button data-dtype="task" class="'+(d.type!=='post'?'on':'')+'">Task</button><button data-dtype="post" class="'+(d.type==='post'?'on':'')+'">Social post</button></div>'
       +(d.type==='post'?'<div class="chips" style="margin-top:8px">'+POST_STATES.map(s=>'<button class="chip sm'+(d.postStatus===s?' on':'')+'" data-dpost="'+s+'" style="text-transform:capitalize">'+s+'</button>').join('')+'</div>':'')+'</div>'
@@ -8227,7 +8321,7 @@ function onBulkClick(e){
   }else if(a==='client'){
     pickClientMenu(b,null,cid=>{withUndo('Moved '+plural(n,'task')+' to '+clientOf(cid).name,()=>{list.forEach(o=>{if(o.task.client!==cid){o.task.client=cid;logAct(o.task,'Moved to '+clientOf(cid).name);}});saveTasks();});finish();});
   }else if(a==='assign'){
-    openMenu(b,[['','Nobody','person']].concat(PEOPLE.map(p=>[p,p,'person'])),p=>{withUndo(p?'Assigned '+plural(n,'task')+' to '+p:'Unassigned '+plural(n,'task'),()=>{list.forEach(o=>{o.task.assignee=p||null;logAct(o.task,p?'Assigned to '+p:'Unassigned');});saveTasks();});finish();},{title:'Assign to'});
+    openMenu(b,[['','Nobody','person']].concat(teamList().filter(p=>!PEOPLE.includes(p.name)).map(p=>[p.name,p.name,'person']),PEOPLE.map(p=>[p,p,'person'])),p=>{withUndo(p?'Assigned '+plural(n,'task')+' to '+p:'Unassigned '+plural(n,'task'),()=>{list.forEach(o=>{o.task.assignee=p||null;logAct(o.task,p?'Assigned to '+p:'Unassigned');});saveTasks();});finish();},{title:'Assign to'});
   }else if(a==='prio'){
     prioMenu(b,null,p=>{withUndo('Priority '+PRIO_P[p]+' on '+plural(n,'task'),()=>{list.forEach(o=>{o.task.priority=p;logAct(o.task,'Priority changed to '+PRIO_P[p]);});saveTasks();});finish();});
   }else if(a==='done'){
@@ -8688,10 +8782,11 @@ function openSettings(){
     +(X.holidays.length?'<div class="mlist" style="margin-bottom:8px">'+X.holidays.slice().sort((a,b)=>a.date.localeCompare(b.date)).map((h,i)=>'<div class="mgr"><span class="ct" style="min-width:74px">'+esc(fmtDM(h.date))+' '+h.date.slice(0,4)+'</span><span class="nm" style="flex:1">'+esc(h.name)+'</span><button class="del" data-holdel="'+esc(h.date+'|'+h.name)+'" aria-label="Remove">'+svg('trash')+'</button></div>').join('')+'</div>':'')
     +'<div class="holadd"><input class="inp" type="date" id="holDate" aria-label="Date"><input class="inp" id="holName" placeholder="Holiday name" enterkeyhint="done"><button class="chip sm" id="holAdd">'+svg('plus')+'Add</button></div></div>';
   h+='<div class="field"><label>Labels</label><div class="row-link" id="setLabels"><span>Manage labels<span class="sub">'+plural(allLabels().length,'label')+' · rename, recolour or delete</span></span><span class="chev">'+svg('chev')+'</span></div></div>';
-  h+='<div class="field"><label>People</label><div class="mlist">';
-  PEOPLE.forEach((p,i)=>{h+='<div class="mgr"><span class="sw" style="background:var(--brand);display:grid;place-items:center;color:var(--on-brand);font-size:11px;font-weight:700">'+esc(initials(p))+'</span><input class="nm" value="'+esc(p)+'" data-pname="'+i+'" data-pold="'+esc(p)+'" aria-label="Name"><button class="del" data-pdel="'+i+'" aria-label="Remove person">'+svg('trash')+'</button></div>';});
+  h+=teamSettingsHtml();
+  h+='<div class="field"><label>Other people · names only, no profile</label><div class="mlist">';
+  PEOPLE.forEach((p,i)=>{if(isMember(p)||p===meName())return;h+='<div class="mgr"><span class="sw" style="background:var(--brand);display:grid;place-items:center;color:var(--on-brand);font-size:11px;font-weight:700">'+esc(initials(p))+'</span><input class="nm" value="'+esc(p)+'" data-pname="'+i+'" data-pold="'+esc(p)+'" aria-label="Name"><button class="del" data-pdel="'+i+'" aria-label="Remove person">'+svg('trash')+'</button></div>';});
   h+='</div><button class="lnkbtn" id="addPerson" style="margin-top:6px">'+svg('plus')+'Add person</button></div>';
-  h+='<div class="field"><label>You are</label><div class="chips">'+PEOPLE.map(p=>'<button class="chip sm'+(meName()===p?' on':'')+'" data-me="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div>'
+  h+='<div class="field"><label>You are</label><div class="chips">'+PEOPLE.filter(p=>!isMember(p)).map(p=>'<button class="chip sm'+(meName()===p?' on':'')+'" data-me="'+esc(p)+'">'+esc(p)+'</button>').join('')+'</div>'
     +'<p class="hint">Used for the greeting, comments and the default assignee.</p></div>';
   h+='<div class="field"><label>Working window per day</label><div class="chips">'+[240,300,360,420,480,540].map(m=>'<button class="chip sm'+(CFG.workMins===m?' on':'')+'" data-work="'+m+'">'+fmtMins(m)+'</button>').join('')+'</div></div>';
   h+='<div class="field"><label>Hide done tasks after</label><div class="chips">'+[2,4,7,14,30].map(d=>'<button class="chip sm'+(CFG.archiveDays===d?' on':'')+'" data-arch="'+d+'">'+d+' days</button>').join('')+'</div>'
@@ -8752,6 +8847,7 @@ function openSettings(){
   $$('[data-pdel]',sh).forEach(b=>b.onclick=async()=>{const i=Number(b.dataset.pdel);const name=PEOPLE[i];if(PEOPLE.length<2){toast('Keep at least one person');return;}
     if(!await ask({title:'Remove '+name+'?',body:'Their tasks stay, just unassigned.',ok:'Remove',danger:true}))return;
     withUndo('Removed '+name,()=>{PEOPLE.splice(i,1);tasks.forEach(t=>{if(t.assignee===name)t.assignee=null;});saveCfg();saveTasks();});openSettings();});
+  bindTeamSettings();
   $('#addPerson').onclick=async()=>{const n=await askText('Add a person','Name');if(!n)return;if(PEOPLE.includes(n)){toast('Already on the list');return;}PEOPLE.push(n);saveCfg();openSettings();};
   $('#setLabels').onclick=()=>openLabelsManager(false);
   $('#setBackup').onclick=backupData;
@@ -8893,7 +8989,7 @@ function checkReminders(){
   const cutoff=addLocalDays(todayStr(),-1)+'T'+now.slice(11);
   let changed=false;
   tasks.forEach(t=>{
-    if(t.archivedAt)return;
+    if(t.archivedAt||!mine(t))return;
     const at=computeRemindAt(t);if(!at||at>now)return;
     const key=t.id+'|'+at;if(fired.includes(key))return;
     fired.push(key);changed=true;
@@ -9403,7 +9499,9 @@ function tickClicked(b){
   setTimeout(()=>{TICKING.delete(key);if(isDoneInst(t,date)!==want)toggleDone(t,date,smart,true);else render();},want?300:40);
 }
 function onScreenClick(e){
+  if(TEAM.role==='member'){memberClick(e);return;}
   const T=e.target;let el;
+  if(teamClick(T))return;
   if((el=T.closest('[data-bulkon]'))){bulkToggle(!BULK.on);return;}
   if(!BULK.on&&(planClick(e,T)||notesClick(e,T)))return;
   if(!BULK.on&&v11Click(e,T))return;
@@ -9492,8 +9590,9 @@ function screenAct(a,el){
 }
 function qaAct(a,el){
   if(a==='client')pickClientMenu(el,qaClient(),cid=>{QA.client=cid;render();});
+  else if(a==='who')assignMenu(el,qaWho(),w=>{QA.who=w;render();const q=$('#qaIn');if(q&&!isPhone())q.focus({preventScroll:true});});
   else if(a==='prio')prioMenu(el,QA.prio,p=>{QA.prio=p;render();});
-  else if(a==='full'){const p=parseQuick(QA.text);openTaskSheet(null,{title:p.title,due:qaDate(),client:p.client||qaClient(),priority:p.prio||QA.prio,readyTill:QA.ready});QA.text='';QA.ready=null;}
+  else if(a==='full'){const p=parseQuick(QA.text);openTaskSheet(null,{title:p.title,due:qaDate(),client:p.client||qaClient(),assignee:p.who||qaWho(),priority:p.prio||QA.prio,readyTill:QA.ready});QA.text='';QA.ready=null;}
 }
 function setVacation(on){
   const today=todayStr();
@@ -9541,6 +9640,8 @@ function newFromContext(){
 }
 $('#btnNew').addEventListener('click',newFromContext);
 $('#fab').addEventListener('click',newFromContext);
+$('#btnBell').addEventListener('click',openUpdates);
+$('#btnMe').addEventListener('click',e=>openMeMenu(e.currentTarget));
 $('#btnFocus').addEventListener('click',()=>startFocus(null));
 $('#btnSettings').addEventListener('click',openSettings);
 $('#sideFoot').addEventListener('click',openSettings);
@@ -9549,6 +9650,7 @@ $('#btnSearchWide').addEventListener('click',openSearch);
 $('#btnKarma').addEventListener('click',()=>go('progress'));
 document.addEventListener('keydown',e=>{
   if(e.key==='Escape'){if(MENU)closeMenu();else if(!$('#focus').hidden)exitFocus();else if(!$('#sheet').hidden)closeSheet();return;}
+  if(TEAM.role==='member'||document.body.classList.contains('gated'))return;
   if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&$('#sheet').hidden&&$('#focus').hidden){e.preventDefault();openSearch();return;}
   const typing=e.target.closest&&e.target.closest('input,textarea,select,[contenteditable]');
   if(typing||e.metaKey||e.ctrlKey||e.altKey||!$('#sheet').hidden||!$('#focus').hidden)return;
@@ -9597,8 +9699,455 @@ function refreshDate(){
 }
 function openFromHash(){const m=location.hash.match(/^#task=([\w-]+)/);if(m&&tasks.some(t=>t.id===m[1])){openTaskSheet(m[1]);history.replaceState(null,'',location.pathname+location.search);}}
 
+/* ============================================================ WHO USES THIS DEVICE
+   One tap, once. This is a label, not a lock: it decides what a device shows, and anyone with the link can pick either. */
+function askWho(){
+  const g=document.createElement('div');g.id='gate';
+  const row=(id,n,s)=>'<button class="gate-p" data-iam="'+id+'">'+face(n,'lg')+'<span><b>'+n+'</b><small>'+s+'</small></span>'+svg('chev')+'</button>';
+  g.innerHTML='<div class="gate-in"><h1>Tracker</h1><p>Who uses this device?</p>'+row('pratim','Pratim','The whole board')+row(MATE.id,MATE.name,'The tasks Pratim gives you')
+    +'<p class="hint">You are asked once. To change it later, tap your initial at the top right.</p></div>';
+  document.body.appendChild(g);document.body.classList.add('gated');
+  const b=$('#boot');if(b){b.classList.add('out');setTimeout(()=>b.remove(),700);}
+  $$('[data-iam]').forEach(b=>b.onclick=()=>{const id=b.dataset.iam;try{localStorage.setItem(WHO_KEY,id)}catch(e){}
+    whoTake(id);g.remove();document.body.classList.remove('gated');ensureNotifyPermission();startApp();});
+}
+async function switchWho(id){
+  const n=id===MATE.id?MATE.name:'Pratim';closeMenu();
+  if(!await ask({title:'Is this '+n+'’s device?',body:id===MATE.id?'It will show only the tasks given to '+n+'.':'It will show the whole board.',ok:'Yes, '+n}))return;
+  closeSheet();try{await syncNow()}catch(e){} // anything not sent yet stays on this device under the other name, and is sent when you switch back
+  try{localStorage.setItem(WHO_KEY,id)}catch(e){}
+  TEAM.leaving=true;location.reload();
+}
+function bootWho(){if(NOSYNC||whoRead())startApp();else askWho();}
+
+/* ============================================================ TEAM: profiles and assigned work
+   Two kinds of profile.
+     master  Pratim. Has the whole board, gives work to people, hears when it is done.
+     member  Ranjan. His device never receives the board. It receives one small shared slice, holding only
+             the tasks given to him, and sends back only what he does to them.
+   The slice is one more row in the same cloud table the board already uses, so the database needs no change.
+
+   Two people can touch one task at the same moment, so a task carries two clocks. bAt is the brief (title, date,
+   client, notes: the master's), sAt is the state (status, ticks: whoever did it last). Each side of a task merges
+   on its own clock, so an edit to the brief never undoes a tick, and a tick never undoes an edit. */
+const TEAM_STATE=['status','completedAt','doneBy','ckAt'];
+const TSIG=new Map();
+function teamList(){return TEAM.role==='master'?TEAM.people:[]}
+function isMember(n){return!!n&&teamList().some(p=>p.name===n)}
+/* someone who had a profile once. Their finished work stays theirs in the history, it never turns into yours */
+function isOther(n){return isMember(n)||(!!n&&TEAM.role==='master'&&Array.isArray(X.teamPast)&&X.teamPast.includes(n)&&n!==meName())}
+/* counts, streaks, overdue notices and the clock are about your own work. On a member's device everything is his own */
+function mine(t){return TEAM.role==='member'||!isOther(t&&t.assignee)}
+function teamBSig(t){const o={...t};['updatedAt','bAt','sAt','comments','activity','sortIndex','parked'].concat(TEAM_STATE).forEach(k=>delete o[k]);
+  o.subtasks=(t.subtasks||[]).map(s=>{const x={...s};delete x.done;delete x.collapsed;return x});return stableStr(o)}
+function teamSSig(t){return{s:JSON.stringify([t.status,t.completedAt||null,t.doneBy||null]),k:new Map((t.subtasks||[]).map(s=>[s.id,!!s.done]))}}
+/* adding, removing or rewording a step is a change to the brief. Only a tick that turned counts as state */
+function teamSDiff(p,n){if(p.s!==n.s)return true;for(const[id,d]of n.k)if(p.k.has(id)?p.k.get(id)!==d:d)return true;return false}
+/* called for every task on every save, just before it is compared with what was last saved */
+function teamStamp(t,now){
+  // a task that was once given away keeps its clocks after you take it back, or an older device could hand it over again
+  if(TEAM.role==='master'&&!isMember(t.assignee)&&!t.bAt){TSIG.delete(t.id);return;}
+  const b=teamBSig(t),s=teamSSig(t),p=TSIG.get(t.id);
+  if(TEAM.role==='master'&&(!p||p.b!==b))t.bAt=Math.max(now,(t.bAt||0)+1);
+  if(p?teamSDiff(p.s,s):!t.sAt)t.sAt=Math.max(now,(t.sAt||0)+1);
+  TSIG.set(t.id,{b,s});
+}
+function teamRebase(){TSIG.clear();tasks.forEach(t=>{if(TEAM.role==='member'||isMember(t.assignee)||t.bAt)TSIG.set(t.id,{b:teamBSig(t),s:teamSSig(t)})})}
+
+/* ---- merge. Pure, no reading or writing ----
+   how: 'master' merges a member's work into the board, 'member' merges the slice into a member's device,
+   'peer' merges two of the master's own devices, where a tie goes to the newer copy so both land on the same answer */
+function teamJoin(r,l,cmTombs,how){
+  const newer=(Number(r.updatedAt)||0)>=(Number(l.updatedAt)||0)?r:l;
+  const pick=(a,b,tie)=>a===b?tie:a>b?r:l;
+  const base=how==='master'?l:how==='member'?r:pick(r.bAt||0,l.bAt||0,newer);
+  const st=pick(r.sAt||0,l.sAt||0,how==='master'?l:how==='member'?r:newer);
+  const one=how==='master'?l:how==='member'?r:newer,two=one===r?l:r;
+  const out={...base};
+  TEAM_STATE.forEach(k=>{if(st[k]===undefined)delete out[k];else out[k]=st[k]});
+  const ticks=new Map((st.subtasks||[]).map(s=>[s.id,!!s.done]));
+  out.subtasks=(base.subtasks||[]).map(s=>ticks.has(s.id)?{...s,done:ticks.get(s.id)}:s);
+  out.sAt=Math.max(r.sAt||0,l.sAt||0);out.updatedAt=Math.max(r.updatedAt||0,l.updatedAt||0);
+  const cm=new Map();[...(one.comments||[]),...(two.comments||[])].forEach(c=>{if(c&&c.id&&!cm.has(c.id)&&!(cmTombs&&cmTombs['cm:'+c.id]))cm.set(c.id,c)});
+  out.comments=[...cm.values()].sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));
+  const ac=new Map();[...(l.activity||[]),...(r.activity||[])].forEach(a=>{if(a)ac.set(a.at+'|'+(a.by||'')+'|'+a.what,a)});
+  out.activity=[...ac.values()].sort((a,b)=>String(a.at||'').localeCompare(String(b.at||''))).slice(-80);
+  return out;
+}
+function teamTombs(a,b){const o={...(a||{})};for(const k in b||{})if(!(o[k]>=b[k]))o[k]=b[k];return o}
+function teamJoinComps(R,L,tb){
+  const m=new Map();[...(R||[]),...(L||[])].forEach(c=>{if(!c||!c.id)return;const k=c.taskId+'|'+c.date;if((tb['kd:'+k]||0)>=(Number(c.t)||0)&&tb['kd:'+k])return;
+    const p=m.get(k);if(!p||String(c.at||'')<String(p.at||''))m.set(k,c)});
+  return[...m.values()].sort((a,b)=>String(a.at||'').localeCompare(String(b.at||'')));
+}
+function teamJoinIds(R,L,tb,pre,clock){
+  const m=new Map();[...(R||[]),...(L||[])].forEach(x=>{if(!x||!x.id)return;const ts=tb[pre+x.id];if(ts&&ts>=(Number(x[clock])||0))return;
+    const p=m.get(x.id);if(!p||(Number(x[clock])||0)>(Number(p[clock])||0))m.set(x.id,x)});
+  return[...m.values()].sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+}
+/* what counts as a change worth sending. Each person keeps their own card order and folded steps */
+function teamCanon(S){
+  if(!S)return'';
+  const by=(a,b)=>String(a.id).localeCompare(String(b.id));
+  return stableStr([(S.tasks||[]).map(normTask).map(t=>{const o={...t};delete o.sortIndex;delete o.updatedAt;delete o.parked;o.subtasks=o.subtasks.map(s=>{const x={...s};delete x.collapsed;return x});return o}).sort(by),
+    (S.completions||[]).slice().sort(by),(S.exceptions||[]).slice().sort(by),(S.timelog||[]).map(normTime).sort(by),(S.clients||[]).slice().sort(by),S.tomb||{}]);
+}
+
+/* ---- the master's side ----
+   Whatever arrives from a member's login is treated as text typed by a stranger. Only the few fields a member may
+   change are read, each is checked, and everything else is dropped. Without this, someone holding that login could put
+   code in a comment and have it run on the master's screen, next to the whole board. */
+const TEAM_ACTS=['Status changed to in progress','Status changed to to do','Checklist reset for the next time'];
+function teamClean(R,name){
+  R=R&&typeof R==='object'?R:{};
+  const now=Date.now(),lim=now+26*3600000;
+  const list=(v,n)=>Array.isArray(v)?v.filter(x=>x&&typeof x==='object').slice(-n):[];
+  const id=v=>typeof v==='string'&&/^[\w-]{1,80}$/.test(v),day=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\d$/.test(v);
+  const iso=v=>typeof v==='string'&&/^\d{4}-\d\d-\d\dT\d\d:\d\d(:\d\d(\.\d{1,6})?)?(Z|[+-]\d\d:\d\d)?$/.test(v)&&Date.parse(v)>0;
+  const past=v=>Date.parse(v)>now?new Date(now).toISOString():v,clk=v=>Math.min(lim,Math.max(0,Number(v)||0));
+  const his=new Map(tasks.filter(t=>t.assignee===name).map(t=>[t.id,t]));
+  const lc=new Map(completions.map(c=>[c.id,c])),le=new Map(exceptions.map(e=>[e.id,e])),lt=new Map(timelog.map(r=>[r.id,r]));
+  const out={tasks:[],completions:[],exceptions:[],timelog:[],tomb:{},rawTomb:R.tomb&&typeof R.tomb==='object'?R.tomb:{},ids:new Set()};
+  list(R.tasks,5000).forEach(t=>{
+    if(!his.has(t.id))return;
+    list(t.comments,1000).forEach(c=>{if(id(c.id))out.ids.add('cm:'+c.id)});
+    const o={id:t.id,sAt:clk(t.sAt),status:['todo','doing','done'].includes(t.status)?t.status:'todo',completedAt:iso(t.completedAt)?past(t.completedAt):null,
+      subtasks:list(t.subtasks,1000).filter(s=>typeof s.id==='string').map(s=>({id:s.id,done:!!s.done})),
+      comments:list(t.comments,1000).filter(c=>c.author===name&&id(c.id)&&iso(c.at)&&typeof c.text==='string'&&c.text.trim()).map(c=>({id:c.id,at:past(c.at),author:name,text:c.text.slice(0,5000),reactions:{}})),
+      activity:list(t.activity,80).filter(a=>a.by===name&&iso(a.at)&&Date.parse(a.at)<lim&&TEAM_ACTS.includes(a.what)).map(a=>({at:a.at,by:name,what:a.what}))};
+    if(o.status==='done'){if(!o.completedAt)o.completedAt=new Date(now).toISOString();o.doneBy=name;}else o.completedAt=null;
+    if(Number(t.ckAt)>0)o.ckAt=clk(t.ckAt);
+    out.tasks.push(o);
+  });
+  list(R.completions,20000).forEach(c=>{
+    if(lc.has(c.id)){out.completions.push(lc.get(c.id));return;}
+    if(!id(c.id)||!his.has(c.taskId)||!day(c.date)||!iso(c.at))return;
+    const o={id:c.id,taskId:c.taskId,date:c.date,at:past(c.at),by:name,t:clk(c.t)};
+    if(c.ck===1)o.ck=1;else if(Array.isArray(c.ck))o.ck=c.ck.filter(Number.isInteger).slice(0,1000);
+    out.completions.push(o);
+  });
+  list(R.exceptions,20000).forEach(e=>{
+    if(id(e.id))out.ids.add('e:'+e.id);
+    if(le.has(e.id)){out.exceptions.push(le.get(e.id));return;}
+    // finishing a late repeat skips the days it missed. Moving a day is not a member's to do
+    if(id(e.id)&&his.has(e.taskId)&&e.action==='skip'&&day(e.date)&&iso(e.at))out.exceptions.push({id:e.id,taskId:e.taskId,action:'skip',date:e.date,at:past(e.at),by:name,t:clk(e.t)});
+  });
+  list(R.timelog,20000).forEach(r=>{
+    if(id(r.id))out.ids.add('tl:'+r.id);
+    const l=lt.get(r.id);if(!id(r.id)||!his.has(r.taskId)||r.by!==name||(l&&l.by!==name))return;
+    const t=his.get(r.taskId),s=Number(r.s)||0,e=r.e==null?null:Number(r.e)||0;if(s<=0||s>lim||(e!==null&&(e<s||e>lim)))return;
+    out.timelog.push({id:r.id,taskId:r.taskId,title:titleOf(t),client:t.client,s,e,by:name,src:'status',dev:'',u:clk(r.u)});
+  });
+  // a removal counts only for something that was his to remove
+  for(const k in out.rawTomb){const v=clk(out.rawTomb[k]),x=k.slice(k.indexOf(':')+1);if(!v)continue;
+    if(k.startsWith('kd:')?his.has(x.split('|')[0]):k.startsWith('e:')?(le.get(x)||{}).by===name:k.startsWith('tl:')?(lt.get(x)||{}).by===name:false)out.tomb[k]=v;}
+  return out;
+}
+/* takes the member's row, updates the board, and returns what the row should hold from now on, or null if it already does */
+function teamPullFrom(name,raw,note){
+  const R=teamClean(raw,name);const rm=new Map(R.tasks.map(t=>[t.id,t]));
+  const now=Date.now(),changed=new Set();
+  const tb=teamTombs(X.tomb,R.tomb);
+  tasks=tasks.map(t=>{
+    if(t.assignee!==name)return t;
+    const r=rm.get(t.id);if(!r)return t;
+    // the brief always comes from this board. Whatever a member's device sends, only status, ticks and comments are taken
+    const j=normTask(teamJoin(r,t,tb,'master'));
+    const a={...j},b={...t};delete a.updatedAt;delete b.updatedAt;
+    if(stableStr(a)===stableStr(b))return t;
+    j.updatedAt=Math.max(now,(t.updatedAt||0)+1);changed.add(t.id);return j;
+  });
+  const ids=new Set(tasks.filter(t=>t.assignee===name).map(t=>t.id));
+  const old=now-TOMB_DAYS*86400000;
+  // of the board's own removals he is told only about things he holds
+  const known={};for(const k in tb){if(!(tb[k]>old))continue;
+    if(k.startsWith('kd:')?ids.has(k.slice(3).split('|')[0]):/^(cm|e|tl):/.test(k)&&(R.ids.has(k)||k in R.rawTomb))known[k]=tb[k];}
+  // his own removals of things this board never saw are handed back as they are, so the two sides agree
+  for(const k in R.rawTomb){const v=Number(R.rawTomb[k])||0;if(!(k in known)&&v>old&&v<now+26*3600000&&/^(cm|e|tl):[\w-]{1,80}$/.test(k))known[k]=v;}
+  const cs=teamJoinComps((R.completions||[]).filter(c=>ids.has(c.taskId)),completions.filter(c=>ids.has(c.taskId)),tb);
+  const es=teamJoinIds((R.exceptions||[]).filter(e=>ids.has(e.taskId)),exceptions.filter(e=>ids.has(e.taskId)),tb,'e:','t');
+  const ls=teamJoinIds((R.timelog||[]).filter(r=>r.by===name),timelog.filter(r=>r.by===name),tb,'tl:','u');
+  const put=(cur,inIt,next,key)=>{const was=cur.filter(inIt);const f=stableStr;const s=l=>l.map(f).sort().join();
+    if(s(was)===s(next))return cur;const had=new Set(was.map(f));next.forEach(x=>{if(!had.has(f(x)))changed.add(x[key])});if(next.length<was.length)changed.add('-');return cur.filter(x=>!inIt(x)).concat(next)};
+  completions=put(completions,c=>ids.has(c.taskId),cs,'taskId');
+  exceptions=put(exceptions,e=>ids.has(e.taskId),es,'taskId');
+  timelog=put(timelog,r=>r.by===name,ls,'taskId').map(normTime);
+  for(const k in R.tomb)if(!(X.tomb[k]>=R.tomb[k])){tomb(k,R.tomb[k]);changed.add('-');}
+  if(changed.size){countEndMemo.clear();writeAllRaw();rebaseline();markDirty();}
+  // and what he should hold from now on: his tasks, the names of their clients, nothing else
+  const his=tasks.filter(t=>ids.has(t.id)&&!t.archivedAt);const cl=new Set(his.map(t=>t.client)),live=new Set(his.map(t=>t.id));
+  const S={v:1,member:name,from:meName(),tasks:his.map(t=>{const o={...t};['project','projectId','parked','readyTill','origin'].forEach(k=>delete o[k]);o.subtasks=(o.subtasks||[]).map(s=>{const x={...s};delete x.origin;return x});return o}),
+    completions:cs.filter(c=>live.has(c.taskId)),exceptions:es.filter(e=>live.has(e.taskId)),timelog:ls.filter(r=>live.has(r.taskId)),
+    clients:CLIENTS.filter(c=>cl.has(c.id)).map(c=>({id:c.id,name:c.name,color:c.color})),tomb:known};
+  changed.forEach(x=>note.add(x));
+  return teamSame(S,raw)?null:S;
+}
+function teamSame(S,R){try{return teamCanon(S)===teamCanon(R)&&(S.from||'')===((R&&R.from)||'')}catch(e){return false}}
+/* ---- a member's side. The slice decides which tasks exist here, so taking a task back takes it off his board ---- */
+function teamPullMine(R,note){
+  R=R&&typeof R==='object'&&Array.isArray(R.tasks)?R:{tasks:[]};
+  const tb=teamTombs(X.tomb,R.tomb);const lm=new Map(tasks.map(t=>[t.id,t]));const changed=new Set();
+  const next=R.tasks.map(r=>{
+    const l=lm.get(r.id);if(!l){changed.add(r.id);return normTask(r)}
+    const j=normTask(teamJoin(r,l,tb,'member'));j.sortIndex=l.sortIndex; // the brief is never his to change
+    if(stableStr({...j,updatedAt:0})===stableStr({...l,updatedAt:0}))return l;changed.add(r.id);return j});
+  if(next.length!==tasks.length)changed.add('-');
+  const ids=new Set(next.map(t=>t.id));
+  const cs=teamJoinComps(R.completions,completions,tb).filter(c=>ids.has(c.taskId));
+  const es=teamJoinIds(R.exceptions,exceptions,tb,'e:','t').filter(e=>ids.has(e.taskId));
+  const ls=teamJoinIds(R.timelog,timelog,tb,'tl:','u').filter(r=>ids.has(r.taskId)).map(normTime);
+  const s=l=>l.map(stableStr).sort().join();
+  if(s(cs)!==s(completions)||s(es)!==s(exceptions)||s(ls)!==s(timelog))changed.add('-');
+  const fresh=TEAM.seenOnce?next.filter(t=>!lm.has(t.id)):[];
+  const said=TEAM.seenOnce?next.reduce((out,t)=>{const l=lm.get(t.id);if(l)(t.comments||[]).forEach(c=>{if(c.author!==TEAM.who&&!(l.comments||[]).some(x=>x.id===c.id))out.push(t)});return out},[]):[];
+  TEAM.seenOnce=true;TEAM.from=R.from||'';
+  tasks=next;completions=cs;exceptions=es;timelog=ls;X.tomb=tb;
+  if(Array.isArray(R.clients)&&R.clients.length)CLIENTS=R.clients.map(c=>({...c}));
+  if(changed.size){countEndMemo.clear();writeAllRaw();rebaseline();dataVer++;trackStatus();}
+  const S={...R,tasks:tasks.map(t=>({...t})),completions,exceptions,timelog,tomb:{}};
+  const old=Date.now()-TOMB_DAYS*86400000;for(const k in tb)if(tb[k]>old&&(k.startsWith('kd:')?ids.has(k.slice(3).split('|')[0]):/^(cm|e|tl):/.test(k)))S.tomb[k]=tb[k];
+  if(fresh.length){fresh.forEach(t=>markFresh(t.id));const m=fresh.length===1?(R.from||'New')+' gave you · '+titleOf(fresh[0]):plural(fresh.length,'new task')+' from '+(R.from||'your lead');toast(m,()=>openMemberSheet(fresh[0].id),'Open');notify('New task',m);}
+  else if(said.length){const m=(R.from||'')+' commented on · '+titleOf(said[0]);toast(m,()=>openMemberSheet(said[0].id),'Open');notify('New comment',m);}
+  changed.forEach(x=>note.add(x));
+  return teamSame(S,R)?null:S;
+}
+
+/* ---- the loop ---- */
+/* ---- the loop ----
+   Order matters. The member's row is read first and the board second, so the board is never older than the row. A row is
+   written only from a board that the cloud already holds, so a device that was asleep can never undo newer work. Each
+   write lands only if the row has not moved since it was read; if it has, everything is read again. */
+const TNET={busy:false,again:false,dirty:true,rev:{},sent:{},err:'',at:0};
+let teamTimer=null;
+function teamSoon(ms){if(!TEAM.on)return;TNET.dirty=true;teamKick(ms==null?(TEAM.role==='member'?500:1100):ms)}
+function teamKick(ms){if(!TEAM.on||NOSYNC)return;if(TNET.busy){if(TNET.dirty)TNET.again=true;return;}clearTimeout(teamTimer);teamTimer=setTimeout(teamSync,ms)}
+/* if the same answer to the same row has been given three times and it still comes back, stop: two versions of the app
+   that disagree would otherwise write to each other for ever */
+function teamArgued(uid,S,raw){
+  const str=teamCanon(S)+'|'+JSON.stringify(raw===undefined?null:raw);let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))|0;
+  const k=uid+'|'+h+'|'+str.length;TNET.sent[k]=(TNET.sent[k]||0)+1;return TNET.sent[k]>3;
+}
+/* the name does not start like the board's own row, so it never shows up among the board's earlier copies */
+function teamRow(uid){return'pn_team_'+uid+'_9c6b2f'}
+async function teamPut(uid,S,rev,raw){
+  if(teamArgued(uid,S,raw))return true;
+  const next=Math.max(Date.now(),(Number(rev)||0)+1);
+  const url=SB_URL+'/rest/v1/'+SB_TABLE,body=JSON.stringify({id:teamRow(uid),data:S,updated_at:next});
+  const r=rev==null?await fetch(url,{method:'POST',headers:sbHeaders(),body}):await fetch(url+'?id=eq.'+teamRow(uid)+'&updated_at=eq.'+rev,{method:'PATCH',headers:sbHeaders(),body});
+  if(r.status===409)return false; // the other device made the row first
+  if(!r.ok)throw new Error('Cloud write failed ('+r.status+')');
+  const rows=await r.json();if(!Array.isArray(rows)||!rows.length)return false;
+  TNET.rev[uid]=next;return true;
+}
+async function teamMasterRound(ch){
+  if(SYNC.paused||!SYNC.inited)return;
+  // tasks that already said his name before this version get their clocks once
+  if(tasks.some(t=>isMember(t.assignee)&&!t.bAt)){tasks.forEach(t=>{if(isMember(t.assignee)&&!t.bAt)TSIG.delete(t.id)});saveTasks();}
+  for(let i=0;i<6;i++){
+    if(isDirty()){await syncNow();if(isDirty()||SYNC.status!=='ok'){TNET.dirty=true;return;}}
+    const heads=[];for(const p of TEAM.people)heads.push((await sbGet('?id=eq.'+teamRow(p.id)+'&select=updated_at'))[0]||null);
+    if(!TNET.dirty&&heads.every((h,k)=>h&&TNET.rev[TEAM.people[k].id]===h.updated_at))return;
+    TNET.dirty=false;
+    const rows=[];for(const p of TEAM.people)rows.push([p,(await sbGet('?id=eq.'+teamRow(p.id)+'&select=data,updated_at'))[0]||{data:null,updated_at:null}]);
+    const main=await sbGet('?id=eq.'+SB_ROW+'&select=updated_at');
+    if(!main.length||String(main[0].updated_at)!==String(SYNC.lastSeen)){TNET.dirty=true;await syncNow();continue;}
+    if(isDirty()||DRAG.on||TLDRAG.on){TNET.dirty=true;if(DRAG.on||TLDRAG.on)return;continue;}
+    // from here to the end of the loop nothing waits, so the board cannot move while it is read
+    const puts=[];
+    rows.forEach(([p,r])=>{TNET.rev[p.id]=r.updated_at;const S=teamPullFrom(p.name,r.data,ch);if(S)puts.push([p,r,S]);});
+    let all=true;for(const [p,r,S] of puts)if(!await teamPut(p.id,S,r.updated_at,r.data))all=false;
+    if(all)return;TNET.dirty=true;
+  }
+}
+async function teamMemberRound(ch){
+  const q='?id=eq.'+teamRow(TEAM.uid)+'&select=';
+  for(let i=0;i<6;i++){
+    const head=await sbGet(q+'updated_at');
+    if(!head.length)return; // nothing has been given to him yet
+    if(!TNET.dirty&&TNET.rev[TEAM.uid]===head[0].updated_at)return;
+    if(DRAG.on||TLDRAG.on)return;
+    TNET.dirty=false;
+    const row=(await sbGet(q+'data,updated_at'))[0];if(!row)return;
+    const ver=localVer,S=teamPullMine(row.data,ch);TNET.rev[TEAM.uid]=row.updated_at;
+    if(!S||await teamPut(TEAM.uid,S,row.updated_at,row.data)){SYNC.pushedVer=Math.max(SYNC.pushedVer,ver);if(localVer<=SYNC.pushedVer)store.set(K.dirty,'0');return;}
+    TNET.dirty=true;
+  }
+}
+async function teamSync(){
+  if(!TEAM.on||NOSYNC||TEAM.leaving)return;
+  if(TNET.busy){TNET.again=true;return;}
+  if(DRAG.on||TLDRAG.on){teamKick(400);return;}
+  clearTimeout(teamTimer);TNET.busy=true;const ch=new Set(),member=TEAM.role==='member';let bad=null;
+  try{if(member){if(TNET.dirty)setSync('syncing');await teamMemberRound(ch);}else await teamMasterRound(ch);TNET.err='';}
+  catch(e){bad=e;TNET.dirty=true;TNET.err=String(e&&e.message||e);}
+  finally{TNET.busy=false}
+  if(TEAM.leaving)return;
+  if(member){if(!bad){SYNC.lastOk=Date.now();SYNC.inited=true;}setSync(bad?(navigator.onLine===false?'offline':'error'):'ok',bad);}
+  else renderSyncDot();
+  if(TNET.again||(TNET.dirty&&!bad&&member)){TNET.again=false;teamKick(300);}
+  teamShow(ch);
+}
+function teamShow(ch){
+  if(TEAM.role==='master')teamTell();
+  if(!ch.size)return;
+  render({remote:true});
+  if(TEAM.role==='member'){if(SHEET.kind==='member'&&TEAM.open){if(tasks.some(t=>t.id===TEAM.open))openMemberSheet(TEAM.open);else closeSheet(true);}return;}
+  if(SHEET.kind==='updates')openUpdates(true);
+  // a task open in front of you picks up what just happened to it, unless you are typing in it
+  if(SHEET.kind==='task'&&draft&&draft.id&&ch.has(draft.id)){const a=document.activeElement;
+    if(!(a&&a.closest&&a.closest('#sheet')&&a.matches('input,textarea'))){commitDraft(false);const t=tasks.find(x=>x.id===draft.id);if(t){draft=taskToDraft(t);draftOrig=clone(t);rerenderSheet();}}}
+}
+
+/* ---- what Pratim gets to know. Read straight from the tasks, so nothing extra is stored and no device disagrees ---- */
+function teamEvents(){
+  const out=[];const byId=new Map(tasks.map(t=>[t.id,t]));
+  tasks.forEach(t=>{
+    if(!t.rrule&&t.status==='done'&&t.completedAt&&isMember(t.doneBy))out.push({k:'done',at:Date.parse(t.completedAt),who:t.doneBy,t});
+    (t.comments||[]).forEach(c=>{if(isMember(c.author))out.push({k:'said',at:Date.parse(c.at),who:c.author,t,text:c.text})});
+    (t.activity||[]).forEach(a=>{if(isMember(a.by)&&/in progress$/.test(a.what))out.push({k:'began',at:Date.parse(a.at),who:a.by,t})});
+  });
+  completions.forEach(c=>{const t=byId.get(c.taskId);if(t&&isMember(c.by))out.push({k:'done',at:Date.parse(c.at),who:c.by,t})});
+  return out.filter(e=>e.at>0).sort((a,b)=>b.at-a.at);
+}
+function teamUnread(){const s=Number(X.teamSeen)||0;return teamEvents().filter(e=>e.k!=='began'&&e.at>s)}
+function teamLine(e){return e.k==='done'?' finished ':e.k==='said'?' commented on ':' started '}
+function teamTell(){
+  const ev=teamEvents().filter(e=>e.k!=='began');const top=ev.length?ev[0].at:0;
+  const news=TEAM.lastEv===null?[]:ev.filter(e=>e.at>TEAM.lastEv);
+  TEAM.lastEv=Math.max(TEAM.lastEv||0,top);
+  renderBell();
+  if(!news.length)return;
+  const e=news[0];const m=news.length===1?e.who+teamLine(e)+titleOf(e.t):plural(news.length,'update')+' from '+[...new Set(news.map(x=>x.who))].join(' and ');
+  toast(m,()=>news.length===1?openTaskSheet(e.t.id):openUpdates(),'See it');notify(m,e.k==='said'?e.text:clientOf(e.t.client).name);play('remind');
+  const b=$('#btnBell');if(b){b.classList.remove('ring');void b.offsetWidth;b.classList.add('ring');}
+}
+function openUpdates(keep){
+  const seen=keep===true&&TEAM.seenAt!=null?TEAM.seenAt:Number(X.teamSeen)||0;TEAM.seenAt=seen;
+  const ev=teamEvents().slice(0,60);let day='',h='<div class="sh-head"><span class="st">Updates</span><button class="sh-x" data-close>Done</button></div><div class="sh-body last">';
+  if(!ev.length)h+='<p class="hint">Nothing yet. When someone starts, finishes or comments on a task you gave them, it shows here.</p>';
+  ev.forEach(e=>{const iso=new Date(e.at).toISOString();const d=localDay(iso);if(d!==day){day=d;h+='<div class="up-d">'+esc(d===todayStr()?'Today':d===addLocalDays(todayStr(),-1)?'Yesterday':fmtShort(d))+'</div>';}
+    h+='<button class="up'+(e.at>seen&&e.k!=='began'?' new':'')+'" data-upopen="'+e.t.id+'"><span class="up-i '+e.k+'">'+svg(e.k==='done'?'check':e.k==='said'?'chat':'focus')+'</span><span class="up-t"><span><b>'+esc(e.who)+'</b>'+teamLine(e)+esc(titleOf(e.t))+'</span>'
+      +(e.text?'<q>'+esc(e.text)+'</q>':'')+'<small><i class="cdot" style="background:'+clientOf(e.t.client).color+'"></i>'+esc(clientOf(e.t.client).name)+' · '+new Date(e.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})+'</small></span></button>';});
+  openSheet(h+'</div>',{kind:'updates',narrow:true,onClose:()=>{TEAM.seenAt=null}});
+  $$('[data-upopen]').forEach(b=>b.onclick=()=>openTaskSheet(b.dataset.upopen));
+  if(ev.length){X.teamSeen=Math.max(Number(X.teamSeen)||0,ev[0].at);saveX();}
+  renderBell();
+}
+function renderBell(){const b=$('#btnBell');if(!b)return;const n=TEAM.role==='master'?teamUnread().length:0;const c=b.querySelector('b');c.textContent=n>9?'9+':n;c.hidden=!n;b.setAttribute('aria-label',n?plural(n,'new update'):'Updates');}
+function face(n,cls){return'<span class="face'+(cls?' '+cls:'')+'" title="'+esc(n)+'">'+esc(initials(n))+'</span>'}
+
+/* ---- the master's board ---- */
+function teamDay(name){
+  const today=todayStr();const open=[],done=[];
+  tasks.forEach(t=>{if(t.assignee!==name||t.archivedAt||isNote(t)||t.habit)return;
+    const c=t.rrule?completions.find(c=>c.taskId===t.id&&c.at&&localDay(c.at)===today):null;
+    if(c)done.push({task:t,at:c.at});else if(!t.rrule&&t.status==='done'&&t.completedAt&&localDay(t.completedAt)===today)done.push({task:t,at:t.completedAt});
+    const i=openTodayInstance(t);if(i&&!isParked(t))open.push({task:t,date:i.date});});
+  done.sort((a,b)=>String(b.at).localeCompare(String(a.at)));
+  return{open,done,late:open.filter(o=>o.date<today),doing:open.filter(o=>o.task.status==='doing')};
+}
+function teamStripHtml(){
+  return teamList().map(p=>{
+    const d=teamDay(p.name),n=d.open.length+d.done.length,pct=n?Math.round(d.done.length/n*100):0;
+    const ses=d.doing.length?openSession(d.doing[0].task.id):null;
+    const now=d.doing.length?'Working on <u data-open="'+d.doing[0].task.id+'">'+esc(titleOf(d.doing[0].task))+'</u>'+(ses?' since '+fmtClockTime(ses.s):'')
+      :d.done.length?'Last finished <u data-open="'+d.done[0].task.id+'">'+esc(titleOf(d.done[0].task))+'</u> at '+new Date(d.done[0].at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})
+      :n?'Nothing started yet today':'No tasks for today';
+    return'<section class="crew">'+face(p.name,'lg')+'<div class="crew-m"><div class="crew-l"><b>'+esc(p.name)+'</b><span>'+(n?d.done.length+' of '+n+' done today':'free today')+'</span>'
+      +(d.late.length?'<em>'+plural(d.late.length,'task')+' late</em>':'')+'</div><div class="crew-b"><i style="width:'+pct+'%"></i></div><p>'+now+'</p></div>'
+      +'<button class="tool" data-crewnew="'+esc(p.name)+'">'+svg('plus')+'<span>Give '+esc(p.name)+' a task</span></button></section>';}).join('');
+}
+function teamWho(){const w=UI.view.fWho||'all';return w==='all'||w==='me'||isMember(w)?w:'all'}
+function teamPasses(t){if(TEAM.role==='member')return true;const w=teamWho();return w==='all'||(w==='me'?mine(t):t.assignee===w)}
+function teamSegHtml(){if(!teamList().length)return'';const w=teamWho();
+  return'<div class="seg who" aria-label="Whose tasks to show">'+[['all','Everyone'],['me','Mine']].concat(teamList().map(p=>[p.name,p.name])).map(([k,l])=>'<button data-who="'+esc(k)+'" class="'+(w===k?'on':'')+'">'+esc(l)+'</button>').join('')+'</div>'}
+function whoTag(t,done){
+  if(TEAM.role==='member'||!isMember(t.assignee))return'';
+  const by=done&&t.rrule?(completions.filter(c=>c.taskId===t.id).sort((a,b)=>String(b.at).localeCompare(String(a.at)))[0]||{}):{by:t.doneBy,at:t.completedAt};
+  return'<span class="mt whot">'+face(t.assignee,'xs')+(done?'Done by '+esc(by.by||t.assignee)+(by.at?', '+new Date(by.at).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'}):''):esc(t.assignee))+'</span>';
+}
+function assignMenu(anchor,cur,cb){openMenu(anchor,[[meName(),'Me','person',cur===meName()?'on':'']].concat(teamList().map(p=>[p.name,p.name,face(p.name,'xs'),cur===p.name?'on':''])),cb,{title:'Who is this for?'})}
+function assignPanel(d){
+  return'<div class="chips">'+[meName()].concat(teamList().map(p=>p.name),PEOPLE.filter(p=>p!==meName()&&!isMember(p))).map(p=>'<button class="chip sm'+(d.assignee===p?' on':'')+'" data-dassign="'+esc(p)+'">'+(isMember(p)?face(p,'xs'):'')+(p===meName()?'Me':esc(p))+'</button>').join('')+'</div>'
+    +(isMember(d.assignee)?'<p class="hint">'+esc(d.assignee)+' sees everything in this task, including its comments. You are told when it is done.</p>':'<p class="hint">Only you see this task.</p>');
+}
+function teamClick(T){let el;
+  if((el=T.closest('[data-who]'))){UI.view.fWho=el.dataset.who;saveUi();render();return true;}
+  if((el=T.closest('[data-crewnew]'))){openTaskSheet(null,{assignee:el.dataset.crewnew});return true;}
+  if((el=T.closest('.crew u[data-open]'))){openTaskSheet(el.dataset.open);return true;}
+  return false;
+}
+function teamSettingsHtml(){
+  return'<div class="field" id="setTeam"><label>Who uses this device</label><div class="chips"><button class="chip sm on">Pratim</button>'+teamList().map(p=>'<button class="chip sm" data-iam2="'+p.id+'">'+esc(p.name)+'</button>').join('')
+    +'</div><p class="hint">'+esc(MATE.name)+'’s device shows only the tasks you give '+esc(MATE.name)+'. Anyone with the link can choose either name.</p></div>';
+}
+function bindTeamSettings(){$$('[data-iam2]').forEach(b=>b.onclick=()=>switchWho(b.dataset.iam2))}
+
+/* ---- a member's board: his tasks, nothing else ---- */
+function renderMemberBoard(){
+  const items=todaysTasks(),done=doneTodayList();const late=items.filter(o=>o.date<todayStr()).length;
+  let h=heroHtml(items,done,{karma:0,level:'',streak:0});
+  if(late)h+='<div class="notice">'+svg('warn')+'<span>'+plural(late,'task')+(late===1?' is':' are')+' late. Start there.</span></div>';
+  const cols=boardData();
+  h+='<div class="toolbar"><div class="seg">'+[['today','Today'],['week','This week'],['all','Everything']].map(([k,l])=>'<button data-bscope="'+k+'" class="'+(UI.boardScope===k?'on':'')+'">'+l+'</button>').join('')+'</div></div>';
+  h+='<div class="bpager" role="tablist" aria-label="Columns"><span class="tab-ind" aria-hidden="true"></span>'+BCOLS.map(([k,l,col],i)=>'<button data-bcol="'+i+'" class="'+(k==='todo'?'on':'')+'" style="--c:'+col+'"><i></i>'+l+'<b>'+cols[k].length+'</b></button>').join('')+'</div>';
+  const none={todo:'Nothing waiting for you',doing:'Drag a task here when you start it',done:'Finished tasks land here'};
+  return h+'<div class="board" data-hscroll>'+BCOLS.map(([k,l,col])=>'<section class="bcol"><div class="bcol-h" style="--c:'+col+'"><span class="bdot"></span><span class="bt">'+l+'</span><span class="bc" data-bump="c-'+k+'">'+cols[k].length+'</span></div>'
+    +'<div class="bcards" data-sort="board" data-status="'+k+'">'+cols[k].map(cardHtml).join('')+(cols[k].length?'':'<div class="bempty" data-sort-end>'+none[k]+'</div>')+'</div></section>').join('')+'</div>';
+}
+function memberClick(e){const T=e.target;let el;
+  if((el=T.closest('[data-tick]'))){e.stopPropagation();tickClicked(el);return;}
+  if((el=T.closest('[data-bscope]'))){UI.boardScope=el.dataset.bscope;saveUi();render();return;}
+  if((el=T.closest('[data-open]'))){openMemberSheet(el.dataset.open);return;}
+  if((el=T.closest('[data-row]')))openMemberSheet(el.dataset.tid);
+}
+function openMemberSheet(id){
+  const t=tasks.find(x=>x.id===id);if(!t){toast('That task is no longer with you');return;}
+  const same=SHEET.kind==='member'&&TEAM.open===id,old=same&&$('#mbCm')?$('#mbCm').value:'',foc=same&&document.activeElement&&document.activeElement.id==='mbCm',top=same&&$('#mbBody')?$('#mbBody').scrollTop:0;
+  TEAM.open=id;
+  const today=todayStr(),c=clientOf(t.client),inst=openTodayInstance(t)||{},date=inst.date||(t.rrule?(isCompleted(t.id,today)?today:nextDue(t,today)||today):t.due||today),done=isDoneInst(t,date),st=ckStats(t.subtasks);
+  const chips=[t.due||t.rrule?'<span class="prop'+(!done&&date<today?' late':'')+'">'+svg('calendar')+'<span>'+esc(!done&&date<today?'Was due '+fmtDM(date):fmtRel(date))+'</span></span>':'',
+    t.dueTime?'<span class="prop">'+svg('clock')+'<span>'+fmtTime(t.dueTime)+'</span></span>':'',t.priority!=='None'?'<span class="prop '+PRIO_CLS[t.priority]+'">'+svg('flagf')+'<span>'+PRIO_P[t.priority]+'</span></span>':'',
+    t.rrule?'<span class="prop">'+svg('repeat')+'<span>'+esc(repeatLabel(t.rrule))+'</span></span>':'',t.deadline?'<span class="prop">'+svg('flag')+'<span>Deadline '+fmtDM(t.deadline)+'</span></span>':''].join('');
+  let h='<div class="sh-head"><span class="crumb"><i class="dot" style="background:'+c.color+'"></i><span class="n">'+esc(c.name)+'</span></span><button class="sh-x" data-close>Close</button></div><div class="sh-body mbs" id="mbBody">'
+    +'<h2 class="mb-t'+(done?' done':'')+'">'+esc(titleOf(t))+'</h2>'+(chips?'<div class="props">'+chips+'</div>':'')+(t.notes?'<div class="md mb-n">'+md(t.notes)+'</div>':'');
+  if(st.n)h+='<div class="tsec"><div class="tsec-h"><h4>Checklist</h4><span class="cnt">'+st.d+'/'+st.n+'</span></div><div class="cklist">'+t.subtasks.map((s,i)=>'<button class="ck mbck'+(s.done?' done':'')+'" style="--d:'+(s.depth||0)+'" data-mbck="'+i+'"><span class="ck-box'+(s.done?' on':'')+'">'+svg('check')+'</span><span class="ck-text">'+esc(s.text)+'</span></button>').join('')+'</div></div>';
+  if(t.attachments.length)h+='<div class="tsec"><div class="tsec-h"><h4>Attachments</h4></div>'+t.attachments.map(a=>'<div class="attach">'+svg(a.kind==='file'?'clip':'link','ai')+'<a href="'+esc(a.kind==='file'?a.url:safeUrl(a.url)||'#')+'"'+(a.kind==='file'?' download="'+esc(a.name)+'"':' target="_blank" rel="noopener"')+'>'+esc(a.name)+'</a></div>').join('')+'</div>';
+  h+='<div class="tsec"><div class="tsec-h"><h4>Comments</h4></div>'+(t.comments||[]).map(m=>'<div class="cm"><div class="av">'+esc(initials(m.author))+'</div><div class="cm-b"><div class="cm-h"><b>'+esc(m.author||'')+'</b><span class="t">'+esc(fmtStamp(m.at))+'</span></div>'+(m.text?'<div class="cm-t md">'+md(m.text)+'</div>':'')+(m.file&&m.file.url?'<div class="attach">'+svg('clip','ai')+'<a href="'+esc(m.file.url)+'" download="'+esc(m.file.name)+'">'+esc(m.file.name)+'</a></div>':'')+(m.voice&&m.voice.url?'<audio controls preload="none" src="'+esc(m.voice.url)+'"></audio>':'')+'</div></div>').join('')
+    +'<div class="composer"><textarea id="mbCm" rows="2" placeholder="Ask a question or leave a note for '+esc(TEAM.from||'your lead')+'"></textarea><div class="comp-bar"><span class="sp"></span><button class="post" id="mbPost">Comment</button></div></div></div></div>'
+    +'<div class="sh-foot">'+(done?'<button class="btn ghost" id="mbUndo">Mark as not done</button>':'<button class="btn ghost" id="mbGo">'+(t.status==='doing'?'Pause':'Start')+'</button><button class="btn primary" id="mbDone">'+svg('check')+'Mark done</button>')+'</div>';
+  openSheet(h,{kind:'member',tall:true,onClose:()=>{TEAM.open=null}});
+  const again=()=>{render();openMemberSheet(id)};const q=$('#mbCm');q.value=old;if(foc)q.focus({preventScroll:true});$('#mbBody').scrollTop=top;
+  $$('[data-mbck]').forEach(b=>b.onclick=()=>{const i=Number(b.dataset.mbck),s=t.subtasks[i];s.done=!s.done;const end=blockEnd(t.subtasks,i);for(let k=i+1;k<end;k++)t.subtasks[k].done=s.done;ckTouched(t);play(s.done?'tick':'untick');saveTasks();again();});
+  $('#mbPost').onclick=()=>{const v=q.value.trim();if(!v)return;t.comments=(t.comments||[]).concat({id:uid(),at:new Date().toISOString(),author:meName(),text:v,reactions:{}});q.value='';play('tick');saveTasks();again();};
+  const g=$('#mbGo');if(g)g.onclick=()=>{const on=t.status!=='doing';setTaskStatus(t,on?'doing':'todo',date);play(on?'start':'stop');again();};
+  const dn=$('#mbDone');if(dn)dn.onclick=()=>{closeSheet(true);toggleDone(t,date,true);};
+  const un=$('#mbUndo');if(un)un.onclick=()=>{setInstDone(t,date,false);again();};
+}
+
+/* a member's first visit: nothing of the master's setup, not even the client list, until the slice brings what he needs */
+function memberSeed(){
+  if(store.get(K.tasks)!==null)return;
+  const put=(k,v)=>store.set(k,JSON.stringify(v));
+  put(K.ui,{boardScope:'week',boardProj:false,meetHint:false});put(K.tasks,[]);put(K.tmpl,[]);put(K.rout,[]);put(K.x,{karmaOn:false});
+  put(K.cfg,{clients:[{id:'personal',name:'Personal',color:'#6B665C'}],people:[TEAM.who],sound:true});
+}
+function renderMe(){
+  document.body.classList.toggle('member',TEAM.role==='member');
+  const b=$('#btnMe');if(b)b.innerHTML=face(meName());renderBell();
+}
+function openMeMenu(a){
+  const m=TEAM.role==='master';
+  const it=(m?[['set','Settings','sliders']]:[['theme',document.documentElement.dataset.mode==='dark'?'Light mode':'Dark mode','moon']]).concat(['-',['who','This is '+(m?MATE.name:'Pratim')+'’s device','person']]);
+  openMenu(a,it,k=>{if(k==='set')openSettings();else if(k==='who')switchWho(m?MATE.id:'pratim');else if(k==='theme'){UI.theme=UI.theme==='dark'?'light':'dark';saveUi();applyAppearance();}},{title:(m?'Pratim':MATE.name)+' · '+syncLabel()[0]});
+}
+
 /* ============================================================ start */
 let initDone=false;
+function startApp(){
+TEAM.started=true;
+if(TEAM.role==='member')memberSeed();
+else{
 safetyCopy('pn_tb2_preupgrade_v5_done','pn_tb2_preupgrade_v5');
 safetyCopy('pn_tb2_preupgrade_v6_done','pn_tb2_preupgrade_v6');
 safetyCopy('pn_tb2_preupgrade_v7_done','pn_tb2_preupgrade_v7');
@@ -9610,24 +10159,30 @@ safetyCopy('pn_tb2_preupgrade_v13_done','pn_tb2_preupgrade_v13');
 safetyCopy('pn_tb2_preupgrade_v14_done','pn_tb2_preupgrade_v14');
 safetyCopy('pn_tb2_preupgrade_v15_done','pn_tb2_preupgrade_v15');
 safetyCopy('pn_tb2_preupgrade_v16_done','pn_tb2_preupgrade_v16');
+safetyCopy('pn_tb2_preupgrade_v17_done','pn_tb2_preupgrade_v17');
+}
 loadAll();
 applyAppearance();
 focusClockStop(true);
 trackStatus();
 if(UI.startTab!=='last')UI.tab=UI.startTab;
 render();
+renderMe();
 hideBoot();
 refreshDate();setInterval(refreshDate,60000);
 checkReminders();initDone=true;
 setInterval(checkReminders,30000);
 setInterval(tickMeetings,30000);
 setTimeout(checkMeetings,1600);
-setTimeout(checkRunway,3200);setInterval(checkRunway,60000);
+if(TEAM.role==='master'){setTimeout(checkRunway,3200);setInterval(checkRunway,60000);}
 if(tasks.some(t=>t.remind&&t.remind!=='none'))ensureNotifyPermission();
-syncNow().then(openFromHash);
-setInterval(()=>{if(!document.hidden)syncNow();},15000);
+TEAM.on=true;syncNow().then(openFromHash);
+// a tab in the background still looks once a minute, so you hear about finished work while you do something else
+let beat=0;setInterval(()=>{if(!document.hidden||++beat%4===0)syncNow();},15000);
 window.addEventListener('hashchange',openFromHash);
-setTimeout(offerDraftRestore,1200);
+if(TEAM.role==='master')setTimeout(offerDraftRestore,1200);
+}
+bootWho();
 </script>
 </body>
 </html>
