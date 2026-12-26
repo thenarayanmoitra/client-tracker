@@ -3022,6 +3022,111 @@ body.member.sheet-up .toast{bottom:auto;top:calc(var(--safe-t) + 14px)}
 @media(min-width:1180px){.topnav{flex:0 0 auto}}
 @media(min-width:1180px){.top .searchbox{width:40px;padding:0;justify-content:center;gap:0;color:var(--text-2)}.top .searchbox span,.top .searchbox kbd{display:none}}
 @media(min-width:1180px) and (max-width:1379px){.top .kpill .kl{display:none}}
+/* ================================================================ v19 · priority you can see
+   Open columns are stacks, P1 on top. The colour steps down with the priority: rust, butter, an outline, then nothing,
+   and so does the size of the title. One badge (.pb) is used wherever a priority shows. Looks only. */
+:root{--on-strong:#141311} /* text on the strong rust and butter, the same in every scheme and in dark mode */
+.pb,.mt.p1,.mt.p2,.mt.p3{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;min-width:27px;height:20px;padding:0 6px;border-radius:7px;
+  font-family:var(--font-num);font-style:normal;font-weight:800;font-size:12px;line-height:1;letter-spacing:-.01em;color:var(--on-strong)}
+.pb.p1,.mt.p1{background:var(--out-strong);color:var(--on-strong)}
+.pb.p2,.mt.p2{background:var(--due-strong);color:var(--on-strong)}
+.pb.p3,.mt.p3{background:transparent;box-shadow:inset 0 0 0 1.5px var(--text-2);color:var(--text)}
+.pb.p4{background:transparent;box-shadow:inset 0 0 0 1.5px var(--track);color:var(--text-2)}
+.mt.p1 svg,.mt.p2 svg,.mt.p3 svg{display:none}
+
+/* ---- the stacks. They run edge to edge in the column, so the column itself reads as a scale from hot to calm */
+.pstks{margin:0 -10px -10px}
+.pstk.bcards{border-radius:0;padding:10px;min-height:0}
+.pstk:last-child{border-radius:0 0 var(--r-card) var(--r-card)}
+.pstk.p1{background:var(--out-tint)}
+.pstk.p2{background:var(--due-tint)}
+.pstk.p3{background:var(--hair)}
+.pstk.p4{background:transparent}
+.pstks.plain .pstk{padding-top:0}
+.pstk-h{display:flex;align-items:center;gap:8px;min-height:24px;padding:0 4px;font-size:14px;color:var(--text)}
+.pstk-h b{font-weight:700}
+.pstk-h span{margin-left:auto;font-family:var(--font-num);font-weight:700;font-variant-numeric:tabular-nums}
+.pstk.p1 .pstk-h{color:var(--out-deep)}
+.pstk.p2 .pstk-h{color:var(--due-deep)}
+.pstk.p4 .pstk-h{color:var(--text-2)}
+.pstk.p1 .pstk-h{font-size:16px}
+.pstk.p1 .pstk-h .pb{height:26px;min-width:36px;font-size:16px;border-radius:9px}
+.bcard:not(.done):has(.tick.p1) .bc-t{font-size:16px;font-weight:700} /* read from the tick, so a card keeps its size while you drag it */
+.bcard:not(.done):has(.tick.p3) .bc-t{font-size:14px}
+.bcard:not(.done):has(.tick.p4) .bc-t{font-size:14px;font-weight:500}
+/* a card can be dropped anywhere in a column and lands in its own stack, so the column lights up, not one stack */
+.pstk.sort-over{box-shadow:none !important}
+.pstk.p1.sort-over{background:var(--out-tint)}.pstk.p2.sort-over{background:var(--due-tint)}.pstk.p3.sort-over{background:var(--hair)}.pstk.p4.sort-over{background:transparent}
+.bcol:has(.pstk.sort-over),.pjb-col:has(.pstk.sort-over){outline:2px solid var(--text-2);outline-offset:-1px}
+
+/* ---- ticks: the box takes the priority, a finished one is green whatever it was */
+.tick.p1{border:2px solid var(--out-deep)}
+.tick.p2{border:2px solid var(--due-deep)}
+.tick.p3{border:1.5px solid var(--text-2)}
+.tick.on.p1,.tick.on.p2,.tick.on.p3,.tick.on.p4{background:var(--in-strong);border-color:var(--in-strong)}
+
+/* ---- the banner: today by priority, beside what is next */
+.bhero .hprio{flex:0 0 auto;width:210px;background:var(--ink-2);border-radius:var(--r-tile);padding:16px 18px 10px;color:var(--paper)}
+.bhero .hprio h4{margin:0 0 4px;line-height:1.2;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-3)}
+.hp-r{display:flex;align-items:center;gap:10px;min-height:34px;font-size:14px;font-weight:600}
+.hp-r b{margin-left:auto;font-family:var(--font-num);font-weight:800;font-size:20px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hp-r.nil{opacity:.45}
+.bhero .pb.p3{color:var(--paper);box-shadow:inset 0 0 0 1.5px var(--text-3)}
+.bhero .un-i .m{display:flex;align-items:center;gap:7px;margin-top:4px}
+/* on a phone the summary is one line, and the column has no heading of its own, so the first stack is the top of it */
+@media(max-width:699px){
+  .bhero .hprio{width:auto;display:flex;padding:8px 6px}
+  .bhero .hprio h4,.hp-r>span,.hp-r:has(>span:first-child){display:none}
+  .hp-r{flex:1;justify-content:center;gap:9px}
+  .hp-r b{margin-left:0}
+  .bcol:has(.pstks:not(.plain)){padding-top:0}
+  .bcol .pstk:first-child{border-radius:var(--r-card) var(--r-card) 0 0}
+  .bcol .pstk:last-child{border-radius:0 0 var(--r-card) var(--r-card)}
+  .bcol .pstk:only-child{border-radius:var(--r-card)}
+}
+@media(hover:none),(max-width:699px){.bc-top .bc-cl{flex:1;min-width:0}} /* on a phone the drag handle keeps its corner */
+
+/* ---- choosing a priority looks like the priority you choose */
+.qchip.on.p1,.prop.p1{background:var(--out-strong);border-color:transparent;color:var(--on-strong)}
+.qchip.on.p2,.prop.p2{background:var(--due-strong);border-color:transparent;color:var(--on-strong)}
+.qchip.on.p3,.prop.p3{background:var(--card);border-color:transparent;box-shadow:inset 0 0 0 1.5px var(--text-2);color:var(--text)}
+.qchip.on.p1 svg,.qchip.on.p2 svg{stroke:var(--on-strong)}.qchip.on.p3 svg{stroke:var(--text)}
+.prop.p1 svg,.prop.p2 svg{color:var(--on-strong);fill:var(--on-strong)}.prop.p3 svg{color:var(--text);fill:var(--text)}
+.prio4 button{border-color:transparent;font-family:var(--font-num);font-weight:800;font-size:15px}
+.prio4 .p1{background:var(--out-tint);color:var(--out-deep)}
+.prio4 .p2{background:var(--due-tint);color:var(--due-deep)}
+.prio4 .p3{background:var(--hair);color:var(--text)}
+.prio4 .p4{background:transparent;box-shadow:inset 0 0 0 1.5px var(--track);color:var(--text-2)}
+.prio4 button.on{border-color:transparent}
+.prio4 .p1.on{background:var(--out-strong);color:var(--on-strong);box-shadow:none}
+.prio4 .p2.on{background:var(--due-strong);color:var(--on-strong);box-shadow:none}
+.prio4 .p3.on,.prio4 .p4.on{background:var(--card);color:var(--text);box-shadow:inset 0 0 0 2px var(--text)}
+.bc-m .mt.p1,.bc-m .mt.p2,.bc-m .mt.p3{order:-1} /* the priority is always the first thing under a title */
+.hp-r>span:first-child{margin-left:37px} /* no badge, so the word lines up with the ones above */
+@media(min-width:700px) and (max-width:1023px){.bhero{gap:14px}.bhero .hprio{width:168px;padding:16px 14px 10px}.bhero .upnext{width:220px}}
+/* ================================================================ v20 · the board first */
+.toolbar{scroll-margin-top:84px}
+.board~.crew,.board~.runway,.board~.meets,.board~.mtime{margin-top:22px}
+/* a late card carries it across the top, in the one dark rust nothing else on the board uses */
+.bcard{--py:11px;--px:12px}
+body.compact .bcard{--py:8px;--px:10px}
+.bc-late{display:flex;align-items:center;gap:6px;margin:calc(-1*var(--py)) calc(-1*var(--px)) 9px;padding:5px var(--px);background:var(--out-deep);color:var(--out-tint);font-size:12.5px;font-weight:700}
+.bc-late svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.bcard.live:has(.bc-late){outline:1.5px solid var(--in-strong);outline-offset:-1.5px} /* the running clock's green edge goes over the strip */
+/* the banner: P1s by name, one line each */
+.bhero .upnext .un-h{display:flex;align-items:center;gap:8px;margin:10px 0 2px}
+.bhero .un-l{align-items:center;gap:10px;padding:4px 0;border-top:0!important}
+.bhero .un-l .bar{margin-top:0}
+.bhero .un-l .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bhero .un-l .l{flex:0 0 auto;font-size:12px;font-weight:600;color:var(--out-mid)}
+.bhero .un-l .l.tm{color:var(--text-3)}
+@media(min-width:1200px){.bhero .upnext{width:360px}}
+.bhero .un-more{margin:2px 0 4px;font-size:12px;color:var(--text-3)}
+/* fixes a fault in v16: the project page's launch date was dark text on the dark block */
+.pj-stats.hero .pj-launch b{color:var(--paper)}
+.pj-stats.hero .pj-launch.none{border-color:var(--text-3)}
+.alerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 12px;align-items:stretch}
+@media(min-width:700px) and (max-width:1023px){.bhero .hprio{width:164px}.hp-r>span{white-space:nowrap}.bhero .upnext{width:294px;padding-left:14px;padding-right:14px}}
 </style>
 </head>
 <body>
@@ -3130,6 +3235,9 @@ const PRIORITIES=['High','Medium','Low','None'];
 const PRIO_P={High:'P1',Medium:'P2',Low:'P3',None:'P4'};
 const PRIO_CLS={High:'p1',Medium:'p2',Low:'p3',None:'p4'};
 const PRIO_NAME={High:'P1 · Urgent',Medium:'P2 · High',Low:'P3 · Medium',None:'P4 · None'};
+const PRIO_WORD={High:'Urgent',Medium:'High',Low:'Medium',None:'No priority'};
+/* v19: the one badge every screen uses for a priority */
+function prioBadge(p){return'<i class="pb '+PRIO_CLS[p]+'">'+PRIO_P[p]+'</i>'}
 const POST_STATES=['draft','scheduled','posted'];
 const SWATCHES=['#1E7F66','#3E7BD6','#DD8530','#D14B4B','#7B5CC4','#C99A2E','#2E8FA3','#B0552F','#5E8C31','#C2558C','#6B665C','#2F6B5E','#8A742C','#3E5C94'];
 const REPEAT_PRESETS=[
@@ -4730,6 +4838,8 @@ function manualCmp(a,b){
   const x=a.task||a,y=b.task||b;
   return((x.sortIndex||0)-(y.sortIndex||0))||(prioIdx(x)-prioIdx(y))||String(x.createdAt||'').localeCompare(String(y.createdAt||''));
 }
+/* v20: the order of the stacks, for every list that is not a stack: P1 first, then the order you dragged them into */
+function stackCmp(a,b){return(prioIdx(a.task)-prioIdx(b.task))||manualCmp(a,b)}
 function maxSort(){return tasks.reduce((m,t)=>Math.max(m,t.sortIndex||0),0)}
 function applyOrder(ids,movedId,pool){
   const T=new Map((pool||tasks).map(t=>[t.id,t]));
@@ -5005,7 +5115,7 @@ function quickAdd(){
 function todaysTasks(){
   const out=[];
   tasks.forEach(t=>{if(t.archivedAt||isParked(t)||!mine(t))return;const inst=openTodayInstance(t);if(inst)out.push({task:t,date:inst.date,floating:inst.floating})});
-  return out.sort(manualCmp);
+  return out.sort(stackCmp);
 }
 function doneTodayList(){
   const today=todayStr();const out=[];
@@ -5032,6 +5142,7 @@ function tasksOnDay(dateStr,withDeadlines){
   });
   out.sort((a,b)=>{
     const da=isDoneInst(a.task,a.date)?1:0,db=isDoneInst(b.task,b.date)?1:0;if(da!==db)return da-db;
+    const p=prioIdx(a.task)-prioIdx(b.task);if(p)return p;
     const at=a.task.dueTime||'99',bt=b.task.dueTime||'99';if(at!==bt)return at.localeCompare(bt);
     return manualCmp(a,b);
   });
@@ -5124,6 +5235,12 @@ const PEN_U='<svg class="mark__u" viewBox="0 0 300 14" preserveAspectRatio="none
 function penMark(s){return'<span class="mark">'+s+PEN_U+'</span>'}
 let HERO_PCT=null; // the banner's bar grows from where it was, not from nothing
 const ZERO_ART='<svg class="art" viewBox="0 0 160 110" fill="none" stroke-linecap="round" stroke-linejoin="round"><rect x="18" y="16" width="124" height="80" rx="4" style="stroke:var(--text-muted)" stroke-width="1.5"/><path d="M18 34h124" style="stroke:var(--text-muted)" stroke-width="1.5"/><circle cx="31" cy="25" r="2.5" style="fill:var(--text-muted)"/><circle cx="41" cy="25" r="2.5" style="fill:var(--text-muted)"/><circle cx="51" cy="25" r="2.5" style="fill:var(--text-muted)"/><path d="M65 60l10 10 21-23" stroke="currentColor" stroke-width="5"/><path class="pen" d="M59 84C68 81.4 80 85.6 91 83.4S98 82.6 103 83.6" stroke-width="3"/></svg>';
+/* one task, one line in the banner: its client's dot, the title, then its time or how late it is */
+function upLine(o,tag){
+  const t=o.task,late=o.date<todayStr();
+  return'<div class="un-i un-l" data-open="'+t.id+'" title="'+esc(titleOf(t))+'" style="--c:'+clientOf(t.client).color+'"><span class="bar"></span><span class="t">'+esc(titleOf(t))+'</span>'
+    +(tag&&t.priority!=='None'?prioBadge(t.priority):'')+(late?'<span class="l">'+lateDays(o.date)+'</span>':t.dueTime?'<span class="l tm">'+fmtTime(t.dueTime)+'</span>':'')+'</div>';
+}
 function heroHtml(items,doneAll,st){
   const today=todayStr();const hr=new Date().getHours();
   const sky=hr>=18||hr<5?' sky-eve':hr>=12?' sky-day':'';
@@ -5149,7 +5266,14 @@ function heroHtml(items,doneAll,st){
     +meetHeroChip()+launchHeroChip()
     +(holidaysOn(today).length?'<span class="hchip">'+svg('sun')+esc(holidaysOn(today)[0].name)+' today</span>':'')
     +'<button class="hchip hide-phone" data-act="focus">'+svg('focus')+'Focus</button></div></div>';
-  if(next.length)h+='<div class="upnext"><h4>'+upTitle+'</h4>'+next.map(o=>'<div class="un-i" data-open="'+o.task.id+'" style="--c:'+clientOf(o.task.client).color+'"><span class="bar"></span><div><div class="t">'+esc(titleOf(o.task))+'</div><div class="m">'
+  const byP=PRIORITIES.map(p=>[p,items.filter(o=>!isNote(o.task)&&o.task.priority===p).length]);
+  if(byP.some(([p,n])=>n&&p!=='None'))h+='<div class="hprio"><h4>By priority</h4>'+byP.filter(([p,n])=>p!=='None'||n).map(([p,n])=>'<div class="hp-r'+(n?'':' nil')+'">'+(p==='None'?'':prioBadge(p))+'<span>'+PRIO_WORD[p]+'</span><b>'+n+'</b></div>').join('')+'</div>';
+  const hot=items.filter(o=>!isNote(o.task)&&o.task.priority==='High'&&!next.includes(o));
+  const urgent=hot.length?'<h4 class="un-h">'+prioBadge('High')+'Urgent</h4>'+hot.slice(0,3).map(o=>upLine(o)).join('')
+    +(hot.length>3?'<p class="un-more">and '+(hot.length-3)+' more</p>':''):'';
+  // with P1s to name, every row is one line, so the banner stays as low as it was
+  if(hot.length)h+='<div class="upnext"><h4>'+upTitle+'</h4>'+next.map(o=>upLine(o,true)).join('')+urgent+'</div>';
+  else if(next.length)h+='<div class="upnext"><h4>'+upTitle+'</h4>'+next.map(o=>'<div class="un-i" data-open="'+o.task.id+'" style="--c:'+clientOf(o.task.client).color+'"><span class="bar"></span><div><div class="t">'+esc(titleOf(o.task))+'</div><div class="m">'+(o.task.priority!=='None'?prioBadge(o.task.priority):'')
     +(o.task.dueTime?fmtTime(o.task.dueTime)+(o.task.estimate?' – '+fmtTime(addMinsToTime(o.task.dueTime,o.task.estimate)):''):esc(clientOf(o.task.client).name))+'</div></div></div>').join('')+'</div>';
   return h+'</section>';
 }
@@ -5163,7 +5287,7 @@ function quickAddHtml(){
     +'<div class="qa-chips">'+(teamList().length?'<button class="qchip'+(qaWho()!==meName()?' on':'')+'" data-qa="who">'+(qaWho()!==meName()?face(qaWho(),'xs')+'For '+esc(qaWho()):svg('person')+'For me')+svg('chevd')+'</button>':'')+'<button class="qchip" data-qa="client"><i class="cd" style="background:'+c.color+'"></i>'+esc(c.name)+svg('chevd')+'</button>'
     +[['0','Today'],['1','Tomorrow'],['mon','Next week']].map(([k,l])=>'<button class="qchip'+(QA.date===k?' on':'')+'" data-qadate="'+k+'">'+l+'</button>').join('')
     +'<span class="qchip'+(custom?' on':'')+'">'+svg('calendar')+(custom?esc(fmtShort(QA.date)):'Pick date')+'<input type="date" id="qaDate" value="'+esc(qaDate())+'" aria-label="Pick a date"></span>'
-    +'<button class="qchip'+(QA.prio!=='None'?' on':'')+'" data-qa="prio">'+svg('flag')+(QA.prio!=='None'?PRIO_P[QA.prio]:'Priority')+'</button>'
+    +'<button class="qchip'+(QA.prio!=='None'?' on '+PRIO_CLS[QA.prio]:'')+'" data-qa="prio">'+svg('flag')+(QA.prio!=='None'?PRIO_P[QA.prio]:'Priority')+'</button>'
     +'<span class="qchip gold'+(QA.ready?' on':'')+'">'+svg('ready')+(QA.ready?'Ready till '+esc(fmtDM(QA.ready)):'Post ready till')+'<input type="date" id="qaReady" value="'+esc(QA.ready||'')+'" aria-label="Post ready till"></span>'
     +'<button class="qchip" data-qa="full">'+svg('sliders')+'All details</button></div>'
     +'<p class="qa-hint">Type #client, @'+(teamList().length?esc(teamList()[0].name.toLowerCase()):'name')+' or p1 in the title as a shortcut. Enter adds it.</p></div>';
@@ -5232,7 +5356,7 @@ function renderWeekView(){
     if(list.length)h+='<div class="rows" data-day="'+d+'">'+list.map(o=>rowHtml(o,'day')).join('')+'</div>';
     else h+='<div class="rows rows-empty" data-day="'+d+'"><div class="quiet" data-sort-end>Nothing planned. Drop a task here.</div></div>';
   });
-  h+='<p class="hint" style="margin:14px 4px 0">Drag tasks between days, or onto a date in the strip above, to move them. Drag within a day to reorder.</p>';
+  h+='<p class="hint" style="margin:14px 4px 0">Drag tasks between days, or onto a date in the strip above, to move them. Drag within a priority to reorder.</p>';
   return h;
 }
 
@@ -5289,7 +5413,7 @@ function renderCalendar(){
   if(readyOn[sel])dp+=readyOn[sel].map(cid=>'<div class="dprdy" data-crdy="'+esc(cid)+'">'+svg('ready')+'<span>Posts ready till this day · <b>'+esc(clientOf(cid).name)+'</b></span></div>').join('');
   dp+=meetsOn(sel).map(m=>'<div class="dpmeet" data-meet="'+m.id+'" data-mdate="'+sel+'" role="button" tabindex="0">'+svg('meet')+'<span><b>'+fmtTime(m.time)+'</b> '+esc(meetTitle(m))+'</span></div>').join('');
   if(mode==='schedule')dp+=timelineHtml(sel,{tray:true});
-  else if(list.length)dp+='<div class="rows" data-day="'+sel+'">'+list.map(o=>rowHtml(o,'day')).join('')+'</div><p class="hint" style="margin:10px 4px 0">Drag a task onto any date in the month to move it, or within the day to reorder.</p>';
+  else if(list.length)dp+='<div class="rows" data-day="'+sel+'">'+list.map(o=>rowHtml(o,'day')).join('')+'</div><p class="hint" style="margin:10px 4px 0">Drag a task onto any date in the month to move it, or within its own priority to reorder.</p>';
   else dp+='<div class="quiet arty">'+DAY_ART+'<b>Nothing on this day</b>Tap Add to plan something, or drop a task on the date.</div>';
   dp+='</div>';
   const hl=monthHolidaysHtml(ym);
@@ -5320,9 +5444,24 @@ function boardData(){
   Object.values(cols).forEach(l=>l.sort(manualCmp));
   return cols;
 }
+/* v19: an open column is drawn as stacks, P1 on top. This is only how the column is drawn: inside a stack the cards keep
+   the order you dragged them into, and no task is changed by being shown in a stack */
+function stacksHtml(list,k,empty){
+  const attrs=' data-sort="board" data-status="'+k+'"';
+  if(k==='done'||!list.length)return'<div class="bcards"'+attrs+'>'+list.map(cardHtml).join('')+(list.length?'':'<div class="bempty" data-sort-end>'+empty+'</div>')+'</div>';
+  const st=PRIORITIES.map(p=>[p,list.filter(o=>o.task.priority===p)]).filter(x=>x[1].length);
+  const plain=st.length===1&&st[0][0]==='None'; // nothing has a priority, so there is nothing to tell apart
+  return'<div class="pstks'+(plain?' plain':'')+'">'+st.map(([p,l])=>'<div class="bcards pstk '+PRIO_CLS[p]+'"'+attrs+' role="group" aria-label="'+(p==='None'?'':PRIO_P[p]+' ')+PRIO_WORD[p]+', '+plural(l.length,'task')+'">'
+    +(plain?'':'<div class="pstk-h">'+(p==='None'?'':prioBadge(p))+'<b>'+PRIO_WORD[p]+'</b><span>'+l.length+'</span></div>')
+    +l.map(cardHtml).join('')+'</div>').join('')+'</div>';
+}
+/* a card dropped in a stack is placed among cards of its own priority only */
+function stackMates(to,ids,id,prio){return to.matches('.pstk')?ids.filter(x=>x===id||(tasks.find(t=>t.id===x)||{}).priority===prio):ids}
+function lateDays(d){const n=-dayDiff(d);return n===1?'1 day late':n+' days late'}
 function cardHtml(o){
   const t=o.task,c=clientOf(t.client),done=!!o.done,pk=!done&&isParked(t);
   return'<article class="bcard'+(done?' done':'')+(pk?' parked':'')+(FRESH.has(t.id)?' fresh':'')+(!done&&openSession(t.id)?' live':'')+selCls(t.id)+'" data-row data-tid="'+t.id+'" data-date="'+(o.date||'')+'" data-drag="card" style="--c:'+c.color+'">'
+    +(!done&&o.date&&o.date<todayStr()?'<div class="bc-late">'+svg('clock')+lateDays(o.date)+'</div>':'')
     +'<div class="bc-top"><i class="cdot"></i><span class="bc-cl">'+esc(c.name)+'</span>'
     +(done?'':'<button class="bc-eye" '+(pk?'data-unpark':'data-park')+'="'+t.id+'" aria-label="'+(pk?'Bring it back':'Hide for now')+'" title="'+(pk?'Bring it back':'Hide for now')+'">'+svg(pk?'eye':'eyeoff')+'</button>')
     +'<span class="grip" data-handle aria-label="Drag">'+svg('grip')+'</span></div>'
@@ -5333,7 +5472,7 @@ function cardMeta(t,date,done){
   let m=whoTag(t,done);const today=todayStr();
   if(!done&&isParked(t))m+='<span class="mt hid">'+svg('eyeoff')+'Hidden</span>';
   if(!done&&t.priority!=='None')m+='<span class="mt '+PRIO_CLS[t.priority]+'">'+svg('flagf')+PRIO_P[t.priority]+'</span>';
-  if(date&&!done){if(date<today)m+='<span class="mt late">'+svg('clock')+lateLabel(date)+'</span>';else if(date===today)m+='<span class="mt today">'+svg('calendar')+'Today</span>';else m+='<span class="mt">'+svg('calendar')+esc(fmtRel(date))+'</span>';}
+  if(date&&!done&&date>=today){if(date===today)m+='<span class="mt today">'+svg('calendar')+'Today</span>';else m+='<span class="mt">'+svg('calendar')+esc(fmtRel(date))+'</span>';}
   if(t.dueTime)m+='<span class="mt">'+svg('clock')+fmtTime(t.dueTime)+'</span>';
   if(t.rrule)m+=done?againChip(t):'<span class="mt">'+svg('repeat')+'</span>';
   if(t.deadline&&!done){const d=dayDiff(t.deadline);m+='<span class="mt'+(d<0?' late':d<=1?' soon':'')+'">'+svg('flag')+fmtDM(t.deadline)+'</span>';}
@@ -5365,15 +5504,12 @@ function renderBoard(){
   const doneAll=doneTodayList().filter(o=>!o.task.habit);
   let h=heroHtml(items,doneAll,computeStats());
   h+=quickAddHtml();
-  h+=teamStripHtml();
-  h+=awayNoticeHtml();
+  let al=awayNoticeHtml();
   const over=items.filter(o=>o.date<today&&!isNote(o.task)&&matchesFilters(o));
-  if(over.length)h+='<div class="notice">'+svg('warn')+'<span>'+plural(over.length,'task')+' overdue</span><button data-act="overdue">Move to today</button></div>';
-  h+=runawayNoticeHtml();
-  h+=runwayAlertHtml();
-  h+=runwayHtml();
-  h+=meetStripHtml();
-  h+=monthTimeHtml();
+  if(over.length)al+='<div class="notice">'+svg('warn')+'<span>'+plural(over.length,'task')+' overdue</span><button data-act="overdue">Move to today</button></div>';
+  al+=runawayNoticeHtml();
+  al+=runwayAlertHtml();
+  if(al)h+='<div class="alerts">'+al+'</div>'; // side by side when there is room, so they take one line and not two
   const cols=boardData();const showP=UI.boardProj;const fc=UI.view.fClient;const fcl=fc!=='all'?clientOf(fc):null;
   h+='<div class="toolbar"><div class="seg">'+[['today','Today'],['week','This week'],['all','Everything']].map(([k,l])=>'<button data-bscope="'+k+'" class="'+(UI.boardScope===k?'on':'')+'">'+l+'</button>').join('')+'</div>'+teamSegHtml()+'<span class="sp"></span>'
     +'<button class="tool'+(fcl?' on':'')+'" data-bclientmenu aria-label="Filter by client">'+(fcl?'<i class="cd" style="width:8px;height:8px;border-radius:50%;background:var(--on-brand)"></i>'+esc(fcl.name):svg('filter')+'<span>All clients</span>')+svg('chevd')+'</button>'
@@ -5386,8 +5522,9 @@ function renderBoard(){
   h+='<div class="board'+(showP?' wp':'')+'" data-hscroll>'+(showP?boardProjCol():'')+BCOLS.map(([k,l,col])=>{const list=cols[k];
     return'<section class="bcol"><div class="bcol-h" style="--c:'+col+'"><span class="bdot"></span><span class="bt">'+l+'</span><span class="bc" data-bump="c-'+k+'">'+list.length+'</span>'
       +(k!=='done'?'<button class="ba" data-bnew="'+k+'" aria-label="Add to '+l+'">'+svg('plus')+'</button>':'')+'</div>'
-      +'<div class="bcards" data-sort="board" data-status="'+k+'">'+list.map(cardHtml).join('')
-      +(list.length?'':'<div class="bempty" data-sort-end>'+(k==='done'?'Drop here to complete':'Drop tasks here')+'</div>')+'</div></section>';}).join('')+'</div>';
+      +stacksHtml(list,k,k==='done'?'Drop here to complete':'Drop tasks here')+'</section>';}).join('')+'</div>';
+  // v20: the board comes first, everything you only look up now and then sits under it
+  h+=teamStripHtml()+runwayHtml()+meetStripHtml()+monthTimeHtml();
   return h;
 }
 
@@ -5945,7 +6082,8 @@ function stepListDrop(to,item){
 function dropStep(to,item){
   if(to.matches('.pitems,.pcklist')){stepListDrop(to,item);return;}
   const sid=item.dataset.pck;
-  const ids=[...to.children].filter(k=>k.matches('.bcard,.pck')).map(k=>k===item?sid:k.dataset.tid);
+  const step=stepOf(projOf(item.dataset.pid),sid);
+  const ids=stackMates(to,[...to.children].filter(k=>k.matches('.bcard,.pck')).map(k=>k===item?sid:k.dataset.tid),sid,step&&step.priority);
   sendStep(item.dataset.pid,sid,to.dataset.status,ids);render();
 }
 function addSteps(pid,text,afterId){
@@ -6095,8 +6233,7 @@ function projBoardHtml(p){
   return'<section class="pjb">'+BCOLS.map(([k,l,col])=>{
     let list=cols[k];const more=k==='done'&&!allDone&&list.length>6?list.length-6:0;if(more)list=list.slice(0,6);
     return'<div class="pjb-col"><div class="pjb-h" style="--c:'+col+'"><span class="bdot"></span><b>'+l+'</b><span class="bc">'+cols[k].length+'</span></div>'
-      +'<div class="bcards" data-sort="board" data-status="'+k+'">'+list.map(cardHtml).join('')
-      +(list.length?'':'<div class="bempty" data-sort-end>'+(k==='todo'?'Drag steps here to start them':k==='done'?'Drop here to complete':'Drop tasks here')+'</div>')+'</div>'
+      +stacksHtml(list,k,k==='todo'?'Drag steps here to start them':k==='done'?'Drop here to complete':'Drop tasks here')
       +(more?'<button class="lnkbtn pjb-more" data-pdoneall="'+p.id+'">Show '+more+' more</button>':'')+'</div>';
   }).join('')+'<p class="pc-hint">Drag a task back into the checklist to take it off the board.</p></section>';
 }
@@ -8549,7 +8686,7 @@ function dropCard(to,item,from){
   if(to.matches('.pitems,.pcklist')){stepListDrop(to,item);return;}
   const id=item.dataset.tid;const t=tasks.find(x=>x.id===id);if(!t){render();return;}
   const status=to.dataset.status,was=from.dataset.status;const date=item.dataset.date||todayStr();
-  const ids=[...to.querySelectorAll(':scope > .bcard')].map(r=>r.dataset.tid);
+  const ids=stackMates(to,[...to.querySelectorAll(':scope > .bcard')].map(r=>r.dataset.tid),id,t.priority);
   if(status!==was){
     withUndo(status==='done'?'Completed · '+titleOf(t):status==='doing'?'In progress · '+titleOf(t):'Back to to do · '+titleOf(t),()=>{setTaskStatus(t,status,date);applyOrder(ids,id);saveTasks();});
     if(status==='doing')play('start');else if(was==='doing'&&status==='todo')play('stop');
@@ -8591,7 +8728,8 @@ function startKindDrag(e,el){
 function dropDayRow(to,item){
   const id=item.dataset.tid;const t=tasks.find(x=>x.id===id);if(!t){render();return;}
   const from=item.dataset.date,day=to.dataset.day||from;
-  const ids=[...to.querySelectorAll(':scope > .row')].map(r=>r.dataset.tid);
+  // the day is ordered by priority, then time, so a row only finds its place among rows that share both
+  const ids=[...to.querySelectorAll(':scope > .row')].map(r=>r.dataset.tid).filter(x=>{const y=tasks.find(k=>k.id===x);return x===id||y&&y.priority===t.priority&&(y.dueTime||'')===(t.dueTime||'')});
   if(day&&day!==from)withUndo('Moved to '+fmtRel(day)+(t.rrule?' · this time only':''),()=>{rescheduleInst(t,from,day,true);applyOrder(ids,id);saveTasks();});
   else{applyOrder(ids,id);saveTasks();}
   render();
@@ -8742,7 +8880,7 @@ function pickClientMenu(anchor,current,cb){
   },{title:'Client'});
 }
 function prioMenu(anchor,current,cb){
-  openMenu(anchor,PRIORITIES.map(p=>[p,PRIO_NAME[p],'<svg viewBox="0 0 24 24" style="color:var(--'+PRIO_CLS[p]+')">'+IC.flagf+'</svg>',p===current?'on':'']),cb,{title:'Priority'});
+  openMenu(anchor,PRIORITIES.map(p=>[p,PRIO_WORD[p],prioBadge(p),p===current?'on':'']),cb,{title:'Priority'});
 }
 function rowMenu(anchor,t,date){
   if(!t)return;
@@ -9610,7 +9748,7 @@ function onScreenClick(e){
   if((el=T.closest('[data-bclientmenu]'))){const fc=UI.view.fClient;
     const mt=new Map(timeMonthData(curYm()).clients.map(x=>[x.c,x.ms]));
     openMenu(el,[['all','All clients','list',fc==='all'?'on':'']].concat(CLIENTS.map(c=>[c.id,c.name,dotIcon(c.color),fc===c.id?'on':'',mt.get(c.id)?fmtDur(mt.get(c.id)):''])),k=>{UI.view.fClient=k;saveUi();render();},{title:'Show tasks for'});return;}
-  if((el=T.closest('[data-mtclient]'))){const c=el.dataset.mtclient;if(!c||!CLIENTS.some(x=>x.id===c))return;UI.view.fClient=UI.view.fClient===c?'all':c;saveUi();render();return;}
+  if((el=T.closest('[data-mtclient]'))){const c=el.dataset.mtclient;if(!c||!CLIENTS.some(x=>x.id===c))return;UI.view.fClient=UI.view.fClient===c?'all':c;saveUi();render();const b=$('#screen .toolbar');if(b)b.scrollIntoView({block:'start',behavior:reducedMotion()?'auto':'smooth'});return;}
   if((el=T.closest('[data-mtopen]'))){UI.timeMonth=curYm();UI.timeClient=null;saveUi();go('progress');return;}
   if((el=T.closest('[data-bnew]'))){openTaskSheet(null,{status:el.dataset.bnew});return;}
   if((el=T.closest('[data-goal]'))){const[k,v]=el.dataset.goal.split('|');
@@ -10167,13 +10305,13 @@ function renderMemberBoard(){
   const items=todaysTasks(),done=doneTodayList();const late=items.filter(o=>o.date<todayStr()).length;
   let h=heroHtml(items,done,{karma:0,level:'',streak:0});
   if(late)h+='<div class="notice">'+svg('warn')+'<span>'+plural(late,'task')+(late===1?' is':' are')+' late. Start there.</span></div>';
-  h+=runawayNoticeHtml()+myHoursHtml();
+  h+=runawayNoticeHtml();
   const cols=boardData();
   h+='<div class="toolbar"><div class="seg">'+[['today','Today'],['week','This week'],['all','Everything']].map(([k,l])=>'<button data-bscope="'+k+'" class="'+(UI.boardScope===k?'on':'')+'">'+l+'</button>').join('')+'</div></div>';
   h+='<div class="bpager" role="tablist" aria-label="Columns"><span class="tab-ind" aria-hidden="true"></span>'+BCOLS.map(([k,l,col],i)=>'<button data-bcol="'+i+'" class="'+(k==='todo'?'on':'')+'" style="--c:'+col+'"><i></i>'+l+'<b>'+cols[k].length+'</b></button>').join('')+'</div>';
   const none={todo:'Nothing waiting for you',doing:'Press Start on a task, or drag it here. Your hours count while it is here',done:'Finished tasks land here'};
   return h+'<div class="board" data-hscroll>'+BCOLS.map(([k,l,col])=>'<section class="bcol"><div class="bcol-h" style="--c:'+col+'"><span class="bdot"></span><span class="bt">'+l+'</span><span class="bc" data-bump="c-'+k+'">'+cols[k].length+'</span></div>'
-    +'<div class="bcards" data-sort="board" data-status="'+k+'">'+cols[k].map(cardHtml).join('')+(cols[k].length?'':'<div class="bempty" data-sort-end>'+none[k]+'</div>')+'</div></section>').join('')+'</div>';
+    +stacksHtml(cols[k],k,none[k])+'</section>').join('')+'</div>'+myHoursHtml();
 }
 function memberClick(e){const T=e.target;let el;
   if((el=T.closest('[data-tick]'))){e.stopPropagation();tickClicked(el);return;}
