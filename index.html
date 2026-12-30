@@ -4139,7 +4139,10 @@ function openSession(taskId){return timelog.find(r=>r.taskId===taskId&&r.e==null
 /* v14: the clock on a card counts the calendar month you are in and starts again on the 1st.
    Nothing is removed from the log: earlier months stay, task by task and client by client, on Progress */
 function curYm(){return todayStr().slice(0,7)}
-function timeThisMonth(taskId){return tmSum(taskId,curYm())}
+/* v23: work given to someone is counted by the day. Every morning the clock on each of those tasks reads zero, on his
+   device and on yours. Nothing is removed: every earlier day stays in his hours and under All time. Your own tasks keep the month */
+function byDay(t){return TEAM.role==='member'||isMember(t&&t.assignee)}
+function clockSpan(t){return byDay(t)?todayStr():curYm()}
 function monthName(ym){const[y,m]=ym.split('-').map(Number);return new Date(Date.UTC(y,m-1,1,12)).toLocaleDateString('en-GB',{month:'long',timeZone:'UTC'})}
 function fmtDur(ms){
   const m=Math.round(ms/60000);
@@ -4158,7 +4161,7 @@ function tickLiveTime(){
   $$('[data-livetime]').forEach(el=>{const id=el.dataset.livetime;const ms=el.dataset.lym?tmSum(id,el.dataset.lym):timeSpent(id);el.textContent=fmtDur(ms);});
   const tot=$('#tmTotal');
   if(tot&&SHEET.kind==='time'&&TE.task)tot.textContent=fmtDur(tmSum(TE.task,TE.ym));
-  else if(tot&&draft&&draft.id)tot.textContent=fmtDur(TE.wide?timeSpent(draft.id):timeThisMonth(draft.id));
+  else if(tot&&draft&&draft.id)tot.textContent=fmtDur(TE.wide?timeSpent(draft.id):tmSum(draft.id,clockSpan(draft)));
   const mt=$('#screen .mtime');if(mt&&timelog.some(r=>r.e==null)){const h=monthTimeHtml();if(h)mt.outerHTML=h;}
 }
 setInterval(tickLiveTime,30000);
@@ -5005,12 +5008,43 @@ async function syncNow(){
   }catch(e){setSync(navigator.onLine===false?'offline':'error',e);}
   finally{SYNC.busy=false;if(SYNC.again){SYNC.again=false;scheduleSync(300);}teamKick(60);}
 }
+/* v23: account to account boosting, spelled out. "Han Wong, like every new post" left the thinking to whoever read it. Each of
+   those lines becomes one step per account to like, and the Nurture family steps join the same list. Runs once for the
+   board, on Pratim's device, and only after the cloud holds the untouched copy from before v23.
+     - who likes comes from the lines already in the task, so an account added there is covered as well
+     - a tick already made on a line is kept on its steps, and any other step in the list stays, at the end
+     - the old Nurture task is taken back and hidden, with its history, so nobody does the same work twice */
+const BOOST={main:'2917725d-e164-46aa-991b-91c7b7c5535b',fam:'54944558-ee7f-4c0a-bca9-c9f77cb9716d',hq:'Nurture Wellness Village',branches:['Seda Nuvali','Sol y Viento','Alta D'],line:/^\s*(.+?)\s*,\s*like every new post\s*$/i};
+function boostSteps(old){
+  const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+  // the ids are made from the names, so two devices that do this at the same moment make the same steps
+  const step=(who,act,whom,done)=>({id:'boost-'+slug(who)+'-'+act+'-'+slug(whom),text:who+' '+act+(act==='comment'?' on ':' ')+whom,done:!!done,depth:0});
+  const lines=old.filter(s=>BOOST.line.test(s.text)).map(s=>({name:s.text.match(BOOST.line)[1],done:s.done}));
+  const out=[];
+  lines.forEach(a=>{lines.forEach(b=>{if(b.name!==a.name)out.push(step(a.name,'like',b.name,a.done))});if(a.name!==BOOST.hq)out.push(step(a.name,'like',BOOST.hq));});
+  BOOST.branches.forEach(b=>['like','comment','repost'].forEach(act=>out.push(step(b,act,BOOST.hq))));
+  BOOST.branches.forEach(b=>out.push(step(BOOST.hq,'like',b)));
+  const seen=new Set();
+  return out.concat(old.filter(s=>!BOOST.line.test(s.text))).filter(s=>!seen.has(s.id)&&seen.add(s.id));
+}
+function boostUpgrade(){
+  if(X.boost23||store.get('pn_tb2_cloud_preupgrade_v23')!=='1')return;
+  if(SHEET.kind==='task'&&draft)return; // never under an open task. It is looked at again on the next sync
+  const t=tasks.find(x=>x.id===BOOST.main);if(!t)return;
+  if(t.subtasks.some(s=>BOOST.line.test(s.text)))withUndo('Account to account boosting is now one step per tap',()=>{
+    t.subtasks=boostSteps(t.subtasks);logAct(t,'Checklist spelled out, one step per account');
+    const f=tasks.find(x=>x.id===BOOST.fam);
+    if(f&&!f.archivedAt){if(f.status==='doing')f.status='todo';f.assignee=meName();f.parked=true;logAct(f,'Moved into '+titleOf(t)+', hidden for now');}
+    saveTasks();});
+  X.boost23=Date.now();saveX();render();
+}
 function afterSyncOk(ver){
   SYNC.pushedVer=Math.max(SYNC.pushedVer,ver);
   if(localVer<=SYNC.pushedVer)store.set(K.dirty,'0');
   store.set(K.v5synced,'1');SYNC.inited=true;SYNC.lastOk=Date.now();SYNC.paused=null;setSync('ok');
   // housekeeping that edits tasks runs only once this device is up to date, so it never overrides newer edits
   if(!SYNC.archived){SYNC.archived=true;runArchive();}
+  boostUpgrade();
 }
 function resolvePause(allow){
   if(!SYNC.paused)return;
@@ -5033,7 +5067,7 @@ async function sbInsertOnce(id,data){
 /* an untouched copy of the cloud board, kept once per upgrade in a row of its own */
 async function preUpgradeCloudCopy(row){
   if(!row||!row.data||taskCount(row.data)===0)return;
-  for(const v of ['v5','v6','v7','v8','v10','v11','v12','v13','v14','v15','v16','v17']){
+  for(const v of ['v5','v6','v7','v8','v10','v11','v12','v13','v14','v15','v16','v17','v23']){
     if(store.get('pn_tb2_cloud_preupgrade_'+v)==='1')continue;
     try{if(await sbInsertOnce(SB_ROW+'_preupgrade_'+v,{...row.data,_backupOf:row.updated_at}))store.set('pn_tb2_cloud_preupgrade_'+v,'1');}catch(e){}
   }
@@ -5122,7 +5156,7 @@ async function openEarlierCopies(){
   openSheet('<div class="sh-head"><span class="st">Earlier copies</span><button class="sh-x" data-close>Close</button></div><div class="sh-body last"><p class="hint" id="ecMsg" style="margin-top:0">Loading…</p><div id="ecList"></div></div>',{kind:'copies',narrow:true});
   try{
     const rows=(await sbGet('?id=like.'+SB_ROW+'_*')).filter(x=>x.data).sort((a,b)=>(b.data._backupOf||b.updated_at||0)-(a.data._backupOf||a.updated_at||0));
-    const lab=x=>/_wk\d+$/.test(x.id)?'Weekly copy':/_preupgrade_v17$/.test(x.id)?'Before v17 (shared tasks with Ranjan)':/_preupgrade_v16$/.test(x.id)?'Before v16 (Ledger look, year plan, note groups)':/_preupgrade_v15$/.test(x.id)?'Before v15 (posts ready clients, clean repeating checklists)':/_preupgrade_v14$/.test(x.id)?'Before v14 (top bar, month clocks, hide for now)':/_preupgrade_v13$/.test(x.id)?'Before v13 (red pen look)':/_preupgrade_v12$/.test(x.id)?'Before v12 (project checklists update)':/_preupgrade_v11$/.test(x.id)?'Before v11 (projects and meetings update)':/_preupgrade_v10$/.test(x.id)?'Before v10 (post ready and time editing update)':/_preupgrade_v8$/.test(x.id)?'Before v8 (life tracker update)':/_preupgrade_v7$/.test(x.id)?'Before v7 (time and away update)':/_preupgrade_v6$/.test(x.id)?'Before v6 (notes update)':/_preupgrade_v5$/.test(x.id)?'Before v5':/_preupgrade_v4$/.test(x.id)?'Before v4':/_bak_before_restore$/.test(x.id)?'Before last restore':'Daily copy';
+    const lab=x=>/_wk\d+$/.test(x.id)?'Weekly copy':/_preupgrade_v23$/.test(x.id)?'Before v23 (boosting steps, daily clocks)':/_preupgrade_v17$/.test(x.id)?'Before v17 (shared tasks with Ranjan)':/_preupgrade_v16$/.test(x.id)?'Before v16 (Ledger look, year plan, note groups)':/_preupgrade_v15$/.test(x.id)?'Before v15 (posts ready clients, clean repeating checklists)':/_preupgrade_v14$/.test(x.id)?'Before v14 (top bar, month clocks, hide for now)':/_preupgrade_v13$/.test(x.id)?'Before v13 (red pen look)':/_preupgrade_v12$/.test(x.id)?'Before v12 (project checklists update)':/_preupgrade_v11$/.test(x.id)?'Before v11 (projects and meetings update)':/_preupgrade_v10$/.test(x.id)?'Before v10 (post ready and time editing update)':/_preupgrade_v8$/.test(x.id)?'Before v8 (life tracker update)':/_preupgrade_v7$/.test(x.id)?'Before v7 (time and away update)':/_preupgrade_v6$/.test(x.id)?'Before v6 (notes update)':/_preupgrade_v5$/.test(x.id)?'Before v5':/_preupgrade_v4$/.test(x.id)?'Before v4':/_bak_before_restore$/.test(x.id)?'Before last restore':'Daily copy';
     $('#ecMsg').textContent=rows.length?'Tap a copy to bring it back. Your current board is saved as an earlier copy first.':'No earlier copies yet. One is saved automatically each day.';
     $('#ecList').innerHTML=rows.map((x,i)=>'<div class="row-link" data-ec="'+i+'"><span>'+esc(new Date(Number(x.data._backupOf||x.updated_at)).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))
       +'<span class="sub">'+lab(x)+'</span></span><span class="num" style="font-size:13px;color:var(--t-soft)">'+taskCount(x.data)+' tasks</span></div>').join('');
@@ -5842,9 +5876,9 @@ function cardMeta(t,date,done){
 }
 /* the clock on a card or row: shows once any time is logged, pulses while it runs */
 function timeChip(t){
-  const ym=curYm();const ms=tmSum(t.id,ym);const live=!!openSession(t.id);
+  const ym=clockSpan(t);const ms=tmSum(t.id,ym);const live=!!openSession(t.id);
   if(!ms&&!live)return'';
-  return'<span class="mt tm'+(live?' live':'')+'" title="Time in '+monthName(ym)+'. Starts again on the 1st. Tap to edit" data-timeedit="'+t.id+'" data-ym="'+ym+'">'+svg('timer')+'<span data-livetime="'+t.id+'" data-lym="'+ym+'">'+fmtDur(ms)+'</span></span>';
+  return'<span class="mt tm'+(live?' live':'')+'" title="'+(byDay(t)?'Time today. Starts from zero every day':'Time in '+monthName(ym)+'. Starts again on the 1st')+'. Tap to edit" data-timeedit="'+t.id+'" data-ym="'+ym+'">'+svg('timer')+'<span data-livetime="'+t.id+'" data-lym="'+ym+'">'+fmtDur(ms)+'</span></span>';
 }
 /* the month so far, client by client, in one line on the Board. It starts from nothing on the 1st */
 function monthTimeHtml(){
@@ -6177,7 +6211,7 @@ function timeMonthData(ym){
   return{total,live,tasks:[...byTask.values()].sort((a,b)=>b.ms-a.ms),clients:[...byClient].map(([c,ms])=>({c,ms})).sort((a,b)=>b.ms-a.ms)};
 }
 function shiftYm(ym,n){const[y,m]=ym.split('-').map(Number);const d=new Date(Date.UTC(y,m-1+n,1,12));return d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)}
-function fmtYm(ym){const[y,m]=ym.split('-').map(Number);return MONTHS[m-1]+' '+y}
+function fmtYm(ym){if(ym.length===10)return ym===todayStr()?'Today':fmtDM(ym);const[y,m]=ym.split('-').map(Number);return MONTHS[m-1]+' '+y}
 function timeCardHtml(){
   const cur=todayStr().slice(0,7);if(!UI.timeMonth)UI.timeMonth=cur;
   const ym=UI.timeMonth;const d=timeMonthData(ym);
@@ -7570,7 +7604,8 @@ function openReadySheet(id){
    from the monthly log, even when the task itself is gone. Changes apply as you make them; Undo stays on offer after. */
 const RUNAWAY=8*3600000; // a clock past this long has usually been left running
 const TE={id:null,before:null,added:false,stopped:null,total:false,all:false,task:null,ym:null,wide:false}; // wide: the task sheet shows all time, not the month
-function ymWindow(ym){const[y,m]=ym.split('-').map(Number);return{a:new Date(y,m-1,1).getTime(),b:new Date(y,m,1).getTime()};}
+function ymWindow(ym){if(ym.length===10)return{a:tmJoin(ym,'00:00'),b:tmJoin(addLocalDays(ym,1),'00:00')}; // v23: a single day works too
+  const[y,m]=ym.split('-').map(Number);return{a:new Date(y,m-1,1).getTime(),b:new Date(y,m,1).getTime()};}
 function tmLen(r,win,now){const e=r.e==null?(now||Date.now()):r.e;return win?Math.max(0,Math.min(e,win.b)-Math.max(r.s,win.a)):Math.max(0,e-r.s);}
 function tmRecords(id,ym){const win=ym?ymWindow(ym):null;return timelog.filter(r=>r.taskId===id&&tmLen(r,win)>0).sort((a,b)=>b.s-a.s);}
 function tmSum(id,ym){const win=ym?ymWindow(ym):null,now=Date.now();return tmRecords(id,ym).reduce((s,r)=>s+tmLen(r,win,now),0);}
@@ -8405,19 +8440,19 @@ function taskSheetHtml(){
 }
 /* the time section of the task sheet: total, the running stretch, and every stretch so far */
 function timeHtml(){
-  const d=draft;const ym=TE.wide?null:curYm();
+  const d=draft,dly=byDay(d);const ym=TE.wide?null:clockSpan(d);
   const every=timelog.filter(r=>r.taskId===d.id).length;const ses=tmRecords(d.id,ym);
   const run=openSession(d.id);const doing=d.status==='doing';const tot=timeSpent(d.id);const shown=ym?tmSum(d.id,ym):tot;
   let h='<div class="tsec"><div class="tsec-h"><h4>Time</h4>'+(ses.length?'<span class="cnt">'+stretches(ses.length)+'</span>':'')
-    +(every?'<span class="sp"></span><div class="seg tmscope" role="tablist" aria-label="Which time to show"><button data-tmscope="m" class="'+(ym?'on':'')+'">This month</button><button data-tmscope="a" class="'+(ym?'':'on')+'">All time</button></div>':'')+'</div>';
+    +(every?'<span class="sp"></span><div class="seg tmscope" role="tablist" aria-label="Which time to show"><button data-tmscope="m" class="'+(ym?'on':'')+'">'+(dly?'Today':'This month')+'</button><button data-tmscope="a" class="'+(ym?'':'on')+'">All time</button></div>':'')+'</div>';
   const est=d.estimate;const actM=tot/60000;
   const estLine=est?'<div class="tmest">'+svg('timer')+'Estimated '+fmtMins(est)+(actM>=1?' · actual '+fmtDur(tot)+' · <b class="'+(actM>est*1.15?'over':actM<est*.85&&d.status==='done'?'under':'')+'">'+Math.round(actM/est*100)+'%</b>':'')+'</div>':'';
   h+=estLine;
-  h+='<div class="tmsum"><div><div class="tmbig" id="tmTotal">'+(shown||run?fmtDur(shown):'0m')+'</div><div class="tmsub'+(run?' live':'')+'">'+(run?'Running since '+fmtClockTime(run.s):doing?'Starts counting in a moment':!every?'Nothing logged yet':ym?esc(monthName(ym))+' so far'+(tot-shown>=60000?' · '+fmtDur(tot)+' all time':''):'Every month together')+'</div></div>'
+  h+='<div class="tmsum"><div><div class="tmbig" id="tmTotal">'+(shown||run?fmtDur(shown):'0m')+'</div><div class="tmsub'+(run?' live':'')+'">'+(run?'Running since '+fmtClockTime(run.s):doing?'Starts counting in a moment':!every?'Nothing logged yet':ym?(dly?'Today':esc(monthName(ym)))+' so far'+(tot-shown>=60000?' · '+fmtDur(tot)+' all time':''):'Every month together')+'</div></div>'
     +'<button class="tmbtn'+(doing?' stop':'')+'" id="tmToggle">'+(doing?svg('stop')+'Stop':svg('focus')+'Start the clock')+'</button></div>';
   h+=tmListHtml(d.id,ym);
-  if(!every)h+='<p class="hint" style="margin:8px 2px 0">Moving the task to In progress starts the clock, moving it out stops it. The clock counts the month you are in and starts again on the 1st. Every month is kept in the log on Progress.</p>';
-  else if(ym&&!ses.length)h+='<p class="hint" style="margin:8px 2px 0">Nothing logged in '+esc(monthName(ym))+' yet. Earlier months are under All time.</p>';
+  if(!every)h+='<p class="hint" style="margin:8px 2px 0">Moving the task to In progress starts the clock, moving it out stops it. '+(dly?'The clock starts from zero every day. Every earlier day is kept under All time.':'The clock counts the month you are in and starts again on the 1st. Every month is kept in the log on Progress.')+'</p>';
+  else if(ym&&!ses.length)h+='<p class="hint" style="margin:8px 2px 0">Nothing logged '+(dly?'today yet. Earlier days':'in '+esc(monthName(ym))+' yet. Earlier months')+' are under All time.</p>';
   return h+'</div>';
 }
 function autosize(el){if(!el)return;el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px'}
@@ -10540,6 +10575,19 @@ async function teamMemberRound(ch){
     TNET.dirty=true;
   }
 }
+/* v23: a clock left on overnight. From 4 in the morning a stretch that began on an earlier day is closed at the midnight
+   that ended its day, and the task waits in To do at zero. Until 4 it is left alone, since working past midnight is work.
+   Only his own device does this, and only straight after it has read the cloud, so it never acts on an old copy */
+const NEW_DAY=4*3600000;
+function newDayClocks(){
+  const today=dayStart(todayStr());if(Date.now()-today<NEW_DAY)return;
+  const left=tasks.filter(t=>{if(t.status!=='doing')return false;const o=openSession(t.id);return!!o&&o.s<today});
+  if(!left.length)return;
+  left.forEach(t=>{const o=openSession(t.id);closeSession(o,dayStart(addLocalDays(tmParts(o.s).date,1)));t.status='todo';logAct(t,'Status changed to to do');});
+  saveTime();saveTasks();render();
+  if(SHEET.kind==='member'&&TEAM.open&&left.some(t=>t.id===TEAM.open))openMemberSheet(TEAM.open,TEAM.openDate);
+  toast('New day. '+(left.length===1?titleOf(left[0])+' was':plural(left.length,'task')+' were')+' still running from before, so the clock stopped at midnight');
+}
 async function teamSync(){
   if(!TEAM.on||NOSYNC||TEAM.leaving)return;
   if(TNET.busy){TNET.again=true;return;}
@@ -10549,7 +10597,7 @@ async function teamSync(){
   catch(e){bad=e;TNET.dirty=true;TNET.err=String(e&&e.message||e);}
   finally{TNET.busy=false}
   if(TEAM.leaving)return;
-  if(member){if(!bad){SYNC.lastOk=Date.now();SYNC.inited=true;}setSync(bad?(navigator.onLine===false?'offline':'error'):'ok',bad);}
+  if(member){if(!bad){SYNC.lastOk=Date.now();SYNC.inited=true;newDayClocks();}setSync(bad?(navigator.onLine===false?'offline':'error'):'ok',bad);}
   else renderSyncDot();
   if(TNET.again||(TNET.dirty&&!bad&&member)){TNET.again=false;teamKick(300);}
   teamShow(ch);
@@ -10697,8 +10745,8 @@ function openMemberSheet(id,day){
     t.rrule?'<span class="prop">'+svg('repeat')+'<span>'+esc(repeatLabel(t.rrule))+'</span></span>':'',t.deadline?'<span class="prop">'+svg('flag')+'<span>Deadline '+fmtDM(t.deadline)+'</span></span>':''].join('');
   let h='<div class="sh-head"><span class="crumb"><i class="dot" style="background:'+c.color+'"></i><span class="n">'+esc(c.name)+'</span></span><button class="sh-x" data-close>Close</button></div><div class="sh-body mbs" id="mbBody">'
     +'<h2 class="mb-t'+(done?' done':'')+'">'+esc(titleOf(t))+'</h2>'+(chips?'<div class="props">'+chips+'</div>':'')+(t.notes?'<div class="md mb-n">'+md(t.notes)+'</div>':'');
-  const spent=tmSum(t.id,null),run=openSession(t.id);
-  h+='<div class="mb-time'+(run?' live':'')+'">'+svg('timer')+'<span>'+(run?'On the clock since '+fmtClockTime(run.s):spent?'Time on this so far':'Press Start and your time on this is counted')+'</span>'+(spent?'<b>'+hf(spent)+'</b>':'')+'</div>';
+  const spent=tmSum(t.id,todayStr()),run=openSession(t.id);
+  h+='<div class="mb-time'+(run?' live':'')+'">'+svg('timer')+'<span>'+(run?'On the clock since '+fmtClockTime(run.s):spent?'Time on this today':'Press Start and your time today is counted')+'</span>'+(spent?'<b>'+hf(spent)+'</b>':'')+'</div>';
   if(st.n)h+='<div class="tsec"><div class="tsec-h"><h4>Checklist</h4><span class="cnt">'+st.d+'/'+st.n+'</span></div><div class="cklist">'+t.subtasks.map((s,i)=>'<button class="ck mbck'+(s.done?' done':'')+'" style="--d:'+(s.depth||0)+'" data-mbck="'+i+'"><span class="ck-box'+(s.done?' on':'')+'">'+svg('check')+'</span><span class="ck-text">'+esc(s.text)+'</span></button>').join('')+'</div></div>';
   if(t.attachments.length)h+='<div class="tsec"><div class="tsec-h"><h4>Attachments</h4></div>'+t.attachments.map(a=>'<div class="attach">'+svg(a.kind==='file'?'clip':'link','ai')+'<a href="'+esc(a.kind==='file'?a.url:safeUrl(a.url)||'#')+'"'+(a.kind==='file'?' download="'+esc(a.name)+'"':' target="_blank" rel="noopener"')+'>'+esc(a.name)+'</a></div>').join('')+'</div>';
   h+='<div class="tsec"><div class="tsec-h"><h4>Comments</h4></div>'+(t.comments||[]).map(m=>'<div class="cm"><div class="av">'+esc(initials(m.author))+'</div><div class="cm-b"><div class="cm-h"><b>'+esc(m.author||'')+'</b><span class="t">'+esc(fmtStamp(m.at))+'</span></div>'+(m.text?'<div class="cm-t md">'+md(m.text)+'</div>':'')+(m.file&&m.file.url?'<div class="attach">'+svg('clip','ai')+'<a href="'+esc(m.file.url)+'" download="'+esc(m.file.name)+'">'+esc(m.file.name)+'</a></div>':'')+(m.voice&&m.voice.url?'<audio controls preload="none" src="'+esc(m.voice.url)+'"></audio>':'')+'</div></div>').join('')
@@ -11835,6 +11883,7 @@ safetyCopy('pn_tb2_preupgrade_v14_done','pn_tb2_preupgrade_v14');
 safetyCopy('pn_tb2_preupgrade_v15_done','pn_tb2_preupgrade_v15');
 safetyCopy('pn_tb2_preupgrade_v16_done','pn_tb2_preupgrade_v16');
 safetyCopy('pn_tb2_preupgrade_v17_done','pn_tb2_preupgrade_v17');
+safetyCopy('pn_tb2_preupgrade_v23_done','pn_tb2_preupgrade_v23');
 }
 loadAll();
 gySafety();
